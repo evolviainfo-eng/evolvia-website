@@ -12,7 +12,6 @@ const priorities: Record<string, number> = {
   "/darbai": 0.8,
   "/duk": 0.7,
   "/kontaktai": 0.7,
-  "/darbai/minerda": 0.8,
 };
 
 /** Every indexable page in every language, each entry listing all of its
