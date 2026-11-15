@@ -28,12 +28,12 @@ export const site = {
 } as const;
 
 /** Every indexable page, as a language-neutral path. The English copy of
- *  each lives at the same path under /en. Single source for the sitemap. */
+ *  each lives at the same path under /en. Single source for the sitemap.
+ *  /darbai/minerda is deliberately absent: that page is noindex. */
 export const indexablePaths = [
   "/",
   "/paslaugos",
   "/darbai",
-  "/darbai/minerda",
   "/kainos",
   "/duk",
   "/kontaktai",
