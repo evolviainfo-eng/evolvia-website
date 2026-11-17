@@ -12,12 +12,20 @@ const LINKS = [
 const LINK =
   "text-[1rem] leading-[1.4] transition-opacity duration-150 hover:opacity-60";
 
+/** The sample phone and email on each page. The UK number is from Ofcom's
+ *  range reserved for drama, so it can never ring a real line. */
+const CONTACT: Record<Locale, { tel: string; phone: string; email: string }> = {
+  lt: { tel: "+37060000000", phone: "+370 600 00000", email: "labas@skalsa.demo" },
+  en: { tel: "+441314960000", phone: "0131 496 0000", email: "hello@skalsa.demo" },
+};
+
 /** Parduotuvės pabaiga, giliausia prekės ženklo spalva. Kontaktai,
  *  sąmoningai pavyzdiniai. The wordmark in the serif at a modest 48 px top
  *  left (not a giant signature word), the blurb on the right half, then
  *  plain links and the workshop's details. */
 export function ShopFooter({ locale }: { locale: Locale }) {
   const t = getSkalsaCopy(locale).footer;
+  const contact = CONTACT[locale];
 
   return (
     <footer
@@ -50,16 +58,16 @@ export function ShopFooter({ locale }: { locale: Locale }) {
             <p className="sk-nav text-[rgba(242,239,234,0.68)]">{t.contacts}</p>
             <ul className="mt-4 grid justify-items-start gap-2 text-[1rem] leading-[1.4]">
               <li className="min-w-0">
-                <a href="tel:+37060000000" className={LINK}>
-                  +370 600 00000
+                <a href={`tel:${contact.tel}`} className={LINK}>
+                  {contact.phone}
                 </a>
               </li>
               <li className="min-w-0 break-words">
                 <a
-                  href="mailto:labas@skalsa.demo"
+                  href={`mailto:${contact.email}`}
                   className={`${LINK} break-words`}
                 >
-                  labas@skalsa.demo
+                  {contact.email}
                 </a>
               </li>
               <li className="text-[rgba(242,239,234,0.68)]">{t.workshop}</li>

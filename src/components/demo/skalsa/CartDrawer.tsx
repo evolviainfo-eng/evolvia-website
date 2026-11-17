@@ -11,7 +11,7 @@ import {
 import { motion, useTransform } from "framer-motion";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { useSheetGesture } from "./useSheetGesture";
-import { FREE_SHIPPING_FROM, eur, getCatalog, getProducts } from "./data";
+import { SHIPPING, eur, getCatalog, getProducts } from "./data";
 import { Check } from "./AddToCart";
 import { getSkalsaCopy } from "./copy";
 import { useShop } from "./ShopProvider";
@@ -51,6 +51,7 @@ export function CartDrawer() {
   const locale = useLocale();
   const copy = getSkalsaCopy(locale);
   const t = copy.basket;
+  const freeFrom = SHIPPING[locale].freeFrom;
   const catalog = useMemo(() => getCatalog(locale), [locale]);
   /* Tuščias krepšelis irgi turi ką pasiūlyti, du katalogo įrašai, tos pačios
      kainos, tas pats „pridėti“. Jokių „populiariausių“: tai būtų prasimanytas
@@ -146,7 +147,7 @@ export function CartDrawer() {
 
   const progress = freeShipping
     ? 1
-    : Math.max(0.015, Math.min(subtotal / FREE_SHIPPING_FROM, 1));
+    : Math.max(0.015, Math.min(subtotal / freeFrom, 1));
 
   const stepIndex = STEPS.indexOf(step);
   const title = step === "cart" ? t.dialog.cart : t.dialog.order;
@@ -287,7 +288,7 @@ export function CartDrawer() {
                 {t.empty.title}
               </p>
               <p className="mt-3 max-w-[32ch] text-[0.9375rem] leading-[1.6] text-pretty text-[#7E5A50]">
-                {t.empty.body(FREE_SHIPPING_FROM)}
+                {t.empty.body(freeFrom)}
               </p>
               <a
                 href="#katalogas"
@@ -547,9 +548,9 @@ export function CartDrawer() {
               className="h-[3px] w-full overflow-hidden bg-[#ECE3DA]"
               role="progressbar"
               aria-valuemin={0}
-              aria-valuemax={FREE_SHIPPING_FROM}
-              aria-valuenow={Math.min(Math.round(subtotal), FREE_SHIPPING_FROM)}
-              aria-label={copy.progressLabel(FREE_SHIPPING_FROM)}
+              aria-valuemax={freeFrom}
+              aria-valuenow={Math.min(Math.round(subtotal), freeFrom)}
+              aria-label={copy.progressLabel(freeFrom)}
             >
               <span
                 aria-hidden="true"
@@ -569,7 +570,7 @@ export function CartDrawer() {
                   {t.freeNow}
                 </>
               ) : (
-                t.freeFrom(FREE_SHIPPING_FROM, eur(missing, locale))
+                t.freeFrom(freeFrom, eur(missing, locale))
               )}
             </p>
 

@@ -7,6 +7,7 @@ import { Hero } from "./sections/Hero";
 import { Included } from "./sections/Included";
 import { Works } from "./sections/Works";
 import { Minerda } from "./sections/Minerda";
+import { UkCases } from "./sections/UkCases";
 import { Price } from "./sections/Price";
 import { Faq } from "./sections/Faq";
 import { Cta } from "./sections/Cta";
@@ -31,7 +32,7 @@ export function Home({ locale }: { locale: Locale }) {
         <Hero locale={locale} />
         <Included locale={locale} />
         <Works locale={locale} />
-        <Minerda locale={locale} />
+        {locale === "en" ? <UkCases /> : <Minerda locale={locale} />}
         <Price locale={locale} />
         <Faq locale={locale} />
         <Cta locale={locale} />

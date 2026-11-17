@@ -4,15 +4,18 @@ import type { FormaCopy } from "@/i18n/dictionaries/lt/forma";
    Forma demo, English. Same shape as lt/forma.ts (TypeScript enforces
    it). British spelling, the same short and calm voice, no em dashes.
 
-   Place names keep their Lithuanian spelling. Prices stay in euros with
-   the same figures as the Lithuanian page; only the format changes.
+   The English page speaks to the UK, so the same fictional studio is in
+   London, with London projects and fees in pounds set for that market
+   rather than converted from the euros. "Architect" is a protected title
+   in the UK, so the two founders are interior designers here. The phone
+   number is from Ofcom's range reserved for drama.
    ───────────────────────────────────────────────────────────── */
 
 export const formaEn: FormaCopy = {
   meta: {
-    title: "Forma: interior architecture studio",
+    title: "Forma: interior design studio, London",
     description:
-      "Demo website: the portfolio of an interior architecture studio, with a filterable project index and a full-screen gallery.",
+      "Demo website: the portfolio of a London interior design studio, with a filterable project index and a full-screen gallery.",
   },
 
   sections: {
@@ -26,14 +29,14 @@ export const formaEn: FormaCopy = {
 
   nav: {
     home: "Forma, back to the top",
-    tagline: "Interior architecture",
+    tagline: "Interior design",
     label: "Page sections",
   },
 
   hero: {
-    eyebrow: "Interior architecture studio · Vilnius",
+    eyebrow: "Interior design studio · London",
     lines: ["A space where", "everything is", "in its place."],
-    lead: "Two architects. Flats, private houses and small commercial spaces, from the first plan to the last door handle, with no one in between.",
+    lead: "Two interior designers. Flats, private houses and small commercial spaces, from the first plan to the last door handle, with no one in between.",
     imageAlt: "Bright living room with a panoramic window facing the trees",
     view: "View project",
   },
@@ -65,7 +68,7 @@ export const formaEn: FormaCopy = {
     split: ["Selected", "projects"],
     view: "View",
     title: "The six projects we show first.",
-    lead: "Flats, houses and small commercial spaces in and around Vilnius. Open a project to see a large photograph and a short explanation of the design.",
+    lead: "Flats, houses and small commercial spaces in and around London. Open a project to see a large photograph and a short explanation of the design.",
     filterLabel: "Filter projects by type",
     filters: {
       visi: "All",
@@ -89,43 +92,43 @@ export const formaEn: FormaCopy = {
     },
     items: {
       "p-1": {
-        title: "Flat in Žvėrynas",
-        place: "Vilnius",
+        title: "Flat in Maida Vale",
+        place: "London",
         scope: "Full design · site supervision",
-        note: "A three-room flat in an interwar building. Taking down one partition wall opened up a long living area with a view of the trees in the courtyard. The furniture was made to our design to fit the uneven walls.",
+        note: "A two-bedroom flat in an interwar mansion block. Taking down one partition wall opened up a long living area with a view of the trees in the communal garden. The furniture was made to our design to fit the uneven walls.",
         alt: "Living room in neutral tones with a sofa and daylight",
       },
       "p-5": {
-        title: "House in Sudervė",
-        place: "Near Vilnius",
+        title: "House in Esher",
+        place: "Surrey",
         scope: "Full design · site supervision",
         note: "A house for a family with two children. The fireplace is the only heavy mass in a light space; everything else stands clear of the walls, so the floor reads as one surface.",
         alt: "Bright living room with a fireplace and upholstered furniture",
       },
       "p-2": {
-        title: "Beauty studio in Naujamiestis",
-        place: "Vilnius",
+        title: "Beauty studio in Marylebone",
+        place: "London",
         scope: "Full design",
         note: "A studio on the ground floor of a residential building. Ash floors and a single row of niches along one wall, so the equipment and products stay out of sight and the client sees only the light and herself.",
         alt: "Bright space with wooden floors and large windows",
       },
       "p-3": {
-        title: "Flat in Šnipiškės",
-        place: "Vilnius",
+        title: "Flat in Nine Elms",
+        place: "London",
         scope: "Full design · furniture design",
         note: "A flat in a new-build block, where the kitchen and living room are one space. The island was set at a height that suits the family and became the main table in the home. They never needed a dining table after all.",
         alt: "Kitchen with an island and tall cabinets",
       },
       "p-6": {
-        title: "Guest apartments in Užupis",
-        place: "Vilnius",
+        title: "Guest apartments in Spitalfields",
+        place: "London",
         scope: "Full design · site supervision",
-        note: "Two rental apartments on the edge of the Old Town. A warm palette and textiles instead of decoration: a room has to feel lived in, not like a hotel, and take no more than forty minutes to clean.",
+        note: "Two rental apartments on the edge of the City. A warm palette and textiles instead of decoration: a room has to feel lived in, not like a hotel, and take no more than forty minutes to clean.",
         alt: "Bedroom in a warm palette with textiles",
       },
       "p-4": {
-        title: "House in Balsiai",
-        place: "Vilnius",
+        title: "House in Dulwich",
+        place: "London",
         scope: "Consultation · full design",
         note: "A bedroom with two windows facing opposite ways, one east and one west. The wardrobe is hidden behind panels flush with the wall, so all you see in the room is the bed and the light.",
         alt: "Bedroom with two windows and a calm sleeping area",
@@ -149,7 +152,7 @@ export const formaEn: FormaCopy = {
     items: [
       {
         title: "Full interior design",
-        price: "from €45/m²",
+        price: "from £75/m²",
         body: "Layout, visualisations, working drawings, and specifications for materials and furniture. Your builders get a document they can work from without further questions.",
         points: [
           "Two or three layout options",
@@ -159,7 +162,7 @@ export const formaEn: FormaCopy = {
       },
       {
         title: "Consultation",
-        price: "€180 per visit",
+        price: "£250 per visit",
         body: "Two hours in your space or over your floor plan. Useful when you need to get a few decisions right before work starts, not a whole project.",
         points: [
           "Layout check for mistakes",
@@ -169,7 +172,7 @@ export const formaEn: FormaCopy = {
       },
       {
         title: "Site supervision",
-        price: "from €12/m²",
+        price: "from £20/m²",
         body: "We visit the site, coordinate with contractors, and check the details and the actual dimensions. So that the interior as built matches the one on paper.",
         points: [
           "Visits every two weeks",
@@ -223,10 +226,10 @@ export const formaEn: FormaCopy = {
     lead: "Write a few sentences about your space. We will reply with what we see in it, and what a project like this would cost.",
     sample: "Sample contact details",
     rows: [
-      { label: "Email", value: "labas@forma.demo" },
-      { label: "Phone", value: "+370 600 00000" },
-      { label: "Studio", value: "Naujamiestis, Vilnius" },
-      { label: "Office hours", value: "Mon-Fri 9:00-18:00" },
+      { label: "Email", value: "hello@forma.demo" },
+      { label: "Phone", value: "020 7946 0000" },
+      { label: "Studio", value: "Clerkenwell, London" },
+      { label: "Office hours", value: "Mon-Fri 9am-6pm" },
     ],
   },
 

@@ -5,8 +5,13 @@ import type { SkalsaCopy } from "@/i18n/dictionaries/lt/skalsa";
    it). British spelling and shop words (basket, checkout, delivery), the
    same short and warm voice, no em dashes.
 
-   The shop is in Lithuania, so prices stay in euros with the same
-   figures as the Lithuanian page; only the format changes (€40, €3.50).
+   The English page speaks to the UK, so the same fictional workshop is
+   in Edinburgh and delivers across the UK. It sells in pounds, at prices
+   set for a UK shop rather than converted from the euros: the figures
+   live in data.tsx, and the few amounts written into sentences below
+   must match them (free delivery from £35, the trio's £62.00). The
+   phone number (ShopFooter.tsx) is from Ofcom's range reserved for
+   drama.
    ───────────────────────────────────────────────────────────── */
 
 /** 1 → "1 item", 3 → "3 items". */
@@ -14,9 +19,9 @@ const items = (count: number) => (count === 1 ? "1 item" : `${count} items`);
 
 export const skalsaEn: SkalsaCopy = {
   meta: {
-    title: "Skalsa: handmade candle shop",
+    title: "Skalsa: handmade candle shop, Edinburgh",
     description:
-      "A demo online shop: hand-poured soy wax candles, a working basket and checkout. A fictional company, a real website.",
+      "A demo online shop: soy wax candles hand-poured in Edinburgh, a working basket and checkout. A fictional company, a real website.",
   },
 
   units: {
@@ -32,7 +37,7 @@ export const skalsaEn: SkalsaCopy = {
       dirbtuve: "Workshop",
       pristatymas: "Delivery",
     },
-    freeDelivery: "Free delivery from €40",
+    freeDelivery: "Free delivery from £35",
     basket: "Basket",
     openBasket: (count) =>
       count > 0 ? `Open basket, ${items(count)}` : "Open basket, empty",
@@ -40,12 +45,12 @@ export const skalsaEn: SkalsaCopy = {
 
   hero: {
     line: "Evenings that smell of *home*.",
-    eyebrow: "Handmade candles · poured in Vilnius",
+    eyebrow: "Handmade candles · poured in Edinburgh",
     title: ["Evenings that", "smell of home."],
     lead: "Soy wax, a cotton wick and recycled glass. We pour in small batches, so each candle burns slowly and evenly, with no harsh smoke.",
     shop: "Shop now",
     how: "How we pour",
-    facts: ["Soy wax", "45-hour burn", "Poured in Vilnius"],
+    facts: ["Soy wax", "45-hour burn", "Poured in Edinburgh"],
     imageAlt: "Three lit soy wax candles on a wooden table",
     stillAlt: "Two candles in macramé holders on a wooden table by a white wall",
   },
@@ -114,7 +119,7 @@ export const skalsaEn: SkalsaCopy = {
         name: "Evening trio",
         lead: "Three scents for one week, from a warm start to a calm finish.",
         contains: ["Amber and cedar", "Meadow hay", "Lavender and vanilla"],
-        note: "€68.00 separately",
+        note: "£62.00 separately",
         meta: "Set · 3 candles",
         alt: "A selection of candles, seen from above",
       },
@@ -169,11 +174,11 @@ export const skalsaEn: SkalsaCopy = {
     facts: [
       {
         title: "Dispatched in 1-2 working days",
-        body: "Orders are packed in the morning. Our courier delivers anywhere in Lithuania within 2-4 working days.",
+        body: "Orders are packed in the morning. Our courier delivers anywhere in the UK within 2-4 working days.",
       },
       {
-        title: "Free delivery from €40",
-        body: "Delivery on smaller orders costs €3.50. Collection from the workshop is free.",
+        title: "Free delivery from £35",
+        body: "Delivery on smaller orders costs £3.95. Collection from the workshop is free.",
       },
       {
         title: "14-day returns",
@@ -186,11 +191,11 @@ export const skalsaEn: SkalsaCopy = {
     ],
   },
 
-  progressLabel: (from) => `Progress towards free delivery at €${from}`,
+  progressLabel: (from) => `Progress towards free delivery at £${from}`,
 
   meter: {
     eyebrow: "Your basket",
-    empty: (from) => `Free delivery starts at €${from}.`,
+    empty: (from) => `Free delivery starts at £${from}.`,
     covered: "Delivery is on us.",
     missing: (amount) => `You're ${amount} away from free delivery.`,
     open: "Open basket",
@@ -219,7 +224,7 @@ export const skalsaEn: SkalsaCopy = {
     empty: {
       title: "Your basket is empty for now.",
       body: (from) =>
-        `Every candle is poured by hand, so our batches are small. Free delivery from €${from}.`,
+        `Every candle is poured by hand, so our batches are small. Free delivery from £${from}.`,
       browse: "Browse catalogue",
       suggest: "A good place to start",
     },
@@ -230,7 +235,7 @@ export const skalsaEn: SkalsaCopy = {
 
     freeNow: "Delivery is free.",
     freeFrom: (from, missing) =>
-      `Free delivery from €${from}: ${missing} to go.`,
+      `Free delivery from £${from}: ${missing} to go.`,
     subtotal: "Subtotal",
     delivery: "Delivery",
     deliveryFree: "Free",
@@ -240,13 +245,13 @@ export const skalsaEn: SkalsaCopy = {
     fields: {
       name: "Full name",
       email: "Email",
-      address: "City and delivery address",
+      address: "Delivery address and postcode",
     },
     validation: {
       name: "Please enter your full name.",
       email: "Please enter your email address.",
       emailInvalid: "Please enter a valid email address.",
-      address: "Please enter your city and delivery address.",
+      address: "Please enter your delivery address and postcode.",
     },
     demoNote:
       "This is a demo shop. Pressing ‘Place order’ places no order, takes no payment and sends nothing: no goods are shipped and your details go nowhere.",
@@ -267,7 +272,7 @@ export const skalsaEn: SkalsaCopy = {
 
   footer: {
     blurb:
-      "A small workshop where soy wax candles are poured by hand in small batches. We deliver all over Lithuania.",
+      "A small workshop where soy wax candles are poured by hand in small batches. We deliver all over the UK.",
     navLabel: "Footer",
     shop: "Shop",
     links: {
@@ -277,8 +282,8 @@ export const skalsaEn: SkalsaCopy = {
       pristatymas: "Delivery and returns",
     },
     contacts: "Sample contact details",
-    workshop: "Workshop in Vilnius",
-    hours: "Mon-Fri 10:00-17:00",
+    workshop: "Workshop in Edinburgh",
+    hours: "Mon-Fri 10am-5pm",
     legal: "© 2026 Skalsa · Soy wax, cotton wick, recyclable glass",
     toTop: "Back to top",
   },

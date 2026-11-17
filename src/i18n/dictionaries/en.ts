@@ -5,7 +5,11 @@ import type { Dictionary } from "@/i18n/dictionaries/lt";
 /* ─────────────────────────────────────────────────────────────
    English dictionary. Same shape as lt.ts (TypeScript enforces it).
 
-   British spelling, the same short and plain voice as the Lithuanian.
+   The English site is the UK-market site: websites for UK builders and
+   trades, not a translation of the Lithuanian one. British spelling, the
+   same short and plain voice. Where Evolvia is registered (Kaunas,
+   Lithuania) is said where it is a legal fact: the business details, the
+   privacy notice, the invoice answer and the one FAQ answer about it.
    Every price comes from PRICES_GBP in prices.ts; do not type a £
    figure into this file.
    ───────────────────────────────────────────────────────────── */
@@ -15,20 +19,22 @@ const renewal = gbp(PRICES_GBP.renewalPerYear); // £45
 
 export const en: Dictionary = {
   meta: {
-    title: "Web design in Lithuania · Evolvia",
-    description: `Websites for businesses at ${price}. Bespoke design, copywriting, launch and the first year of maintenance, all in one price. You see the website live before you pay.`,
-    shareDescription: `Websites for businesses at ${price}. You see the website live and pay only once you like it.`,
+    title: "Websites for UK builders and trades · Evolvia",
+    description: `Websites for UK builders and trades, built from your own photos and reviews. ${price}, paid once, with the first year of hosting. You see it live before you pay.`,
+    shareDescription: `Websites for UK trades, built from your own photos and reviews. ${price}, paid once, and you see it live before you pay.`,
     keywords: [
-      "web design",
-      "web design Lithuania",
-      "web design Kaunas",
-      "website design",
-      "website cost",
-      "business website",
-      "online shop development",
+      "website for builders",
+      "roofer website",
+      "website for tradesmen",
+      "web design for trades UK",
+      "small business website UK",
+      "website for plasterers",
+      "bathroom fitter website",
+      "electrician website",
+      "tradesman website cost",
       "evolvia",
     ],
-    ogImageAlt: "evolvia. · web design",
+    ogImageAlt: "evolvia. · websites for UK trades",
   },
 
   shell: {
@@ -196,30 +202,30 @@ export const en: Dictionary = {
     frameAlt: "Screenshot of the {name} demo site",
     items: {
       konstrukta: {
-        sector: "Construction company",
+        sector: "Builder in Manchester",
         tagline:
-          "A construction company website: solid, structured and convincing from the first screen.",
+          "A website for a builder working across Greater Manchester: solid, structured and convincing from the first screen.",
         scope: ["Brochure website", "Project gallery", "Estimate calculator"],
         feature: "Working estimate calculator",
       },
       fume: {
-        sector: "Restaurant · wine bar",
+        sector: "Restaurant and wine bar in Bristol",
         tagline:
-          "A restaurant with table booking and a menu. You feel the atmosphere before you open the door.",
+          "An open-fire restaurant in Stokes Croft with table booking and a menu. You feel the atmosphere before you open the door.",
         scope: ["Menu", "Table booking", "Atmosphere photography"],
         feature: "Working table booking",
       },
       forma: {
-        sector: "Interior design studio",
+        sector: "Interior design studio in London",
         tagline:
           "An interior studio portfolio: a project index where the work speaks for itself.",
         scope: ["Portfolio", "Project filter", "Gallery"],
         feature: "Filterable project index",
       },
       skalsa: {
-        sector: "Online shop",
+        sector: "Candle workshop in Edinburgh",
         tagline:
-          "An online shop for handmade candles: catalogue, basket and checkout in one clean system.",
+          "An online shop for a candle workshop delivering across the UK: catalogue, basket and checkout in one clean system.",
         scope: ["Product catalogue", "Basket", "Checkout flow"],
         feature: "Working basket",
       },
@@ -237,7 +243,7 @@ export const en: Dictionary = {
       summary:
         "One price for all of the work: design, development, copywriting, launch and the first year of maintenance.",
       includes: [
-        "Bespoke design and development",
+        "Design and development from scratch",
         "Copywriting and photo preparation",
         "Domain, launch and migration",
         "Optimisation for Google search",
@@ -272,7 +278,7 @@ export const en: Dictionary = {
     items: [
       {
         q: "How much does a website cost?",
-        a: `A website from Evolvia costs ${price}, paid once. That price covers bespoke design, development, copywriting, photo preparation, optimisation for Google search, launch on your domain and the first year of maintenance with hosting. No monthly fees and no hidden extras. Online shops and larger multi-page sites are priced by scope.`,
+        a: `A website from Evolvia costs ${price}, paid once. That price covers design and development from scratch, copywriting, photo preparation, optimisation for Google search, launch on your domain and the first year of maintenance with hosting. No monthly fees and no hidden extras. Online shops and larger multi-page sites are priced by scope.`,
       },
       {
         q: "What happens after the first year?",
@@ -288,7 +294,7 @@ export const en: Dictionary = {
       },
       {
         q: "What do I need to prepare to get started?",
-        a: "One email with a few sentences about your business is enough to start. We sort out the copy, photos and logo together: if you have your own, great; if not, we help you prepare them. No technical preparation is needed.",
+        a: "To get started with Evolvia you usually need to prepare nothing. If your work is already on Facebook, Instagram, Checkatrade, MyBuilder or Google, send the link: your best photos, your reviews and the way you describe your work go into the first draft of your website. A logo file helps if you have one. No technical preparation is needed.",
       },
       {
         q: "Who looks after the website once it is live?",
@@ -300,11 +306,15 @@ export const en: Dictionary = {
       },
       {
         q: "Are you a registered business, and will I get an invoice?",
-        a: `Yes, Evolvia is a registered business. It is run by ${site.legalName} under Lithuanian self-employment certificate No. ${site.activityNo} (EVRK ${site.nace}, computer programming activities). You receive an invoice for the work, which you can include in your business expenses.`,
+        a: `Yes, Evolvia is a registered business. It is run by ${site.legalName} under Lithuanian self-employment certificate No. ${site.activityNo}, registered for computer programming. You receive an invoice for the work, which you can put through your business accounts as an expense.`,
       },
       {
         q: "Who are Evolvia websites for?",
-        a: "Evolvia builds websites for businesses: from one-person service businesses to companies that need a serious company website or an online shop. Most are in construction, interiors, car services, beauty and other services, and either have no website or have an outdated one.",
+        a: "Evolvia builds websites for UK tradespeople and small firms: builders, roofers, bricklayers, plasterers, bathroom fitters and electricians, especially those whose work is on Facebook or Checkatrade, with no website or an old one.",
+      },
+      {
+        q: "You are based in Lithuania. Does that matter?",
+        a: "Evolvia is run from Kaunas, Lithuania, and builds websites for trades across the UK. It makes no difference to the work: everything happens by email, prices are in pounds, and the website goes live on your own domain, such as a .co.uk. Evolvia's UK clients are Gilt Edged Bathrooms in Essex and Arch Roofing Services in Hull.",
       },
     ],
   },
@@ -364,7 +374,7 @@ export const en: Dictionary = {
       },
       {
         term: "Your rights",
-        body: "You can access, correct or delete your data, or object to its processing. Just write to us. If you are not happy with the reply, you can complain to the State Data Protection Inspectorate of Lithuania (vdai.lrv.lt).",
+        body: "You can access, correct or delete your data, or object to its processing. Just write to us. If you are not happy with the reply, you can complain to the State Data Protection Inspectorate of Lithuania (vdai.lrv.lt). If you are in the UK, you can also complain to the Information Commissioner's Office (ico.org.uk).",
       },
       {
         term: "Visitor statistics",
@@ -406,13 +416,13 @@ export const en: Dictionary = {
 
   pages: {
     services: {
-      metaTitle: "Web design services",
+      metaTitle: "Websites for builders and trades",
       metaDescription:
-        "Web design for businesses: bespoke design, development, copywriting, optimisation for Google search, launch and maintenance. One fixed price, one person responsible.",
+        "Websites for UK builders and trades: design from scratch, copy from your own words, set-up for Google search, launch on your own domain and maintenance. One fixed price, one person responsible.",
       crumb: "Services",
       eyebrow: "Services",
       title: "Web design, from start to launch.",
-      lead: "Evolvia is a web design studio based in Kaunas, Lithuania. From the first draft to a working website: design, development, copywriting, launch and maintenance, all in one pair of hands.",
+      lead: "Evolvia builds websites for UK builders and trades, from the first draft to a working website on your own domain: design, development, copy, launch and maintenance, all in one pair of hands.",
       items: [
         {
           title: "Design that looks expensive",
@@ -433,10 +443,10 @@ export const en: Dictionary = {
       ],
       fitsTitle: "Who it is for",
       fits: [
-        "Businesses with no website, or an outdated one.",
-        "Service companies whose customers search Google first and browse on a phone.",
+        "Trades with no website, or an old one.",
+        "Firms whose best work is on Facebook or Checkatrade and nowhere else.",
+        "Businesses whose customers search Google first and look on a phone.",
         "Anyone who wants a clear, fixed price and one person responsible.",
-        "Companies that want to look more serious than their competitors.",
       ],
       priceLine: `A clear price: ${price}, paid once.`,
       priceLink: "See pricing",
@@ -447,11 +457,11 @@ export const en: Dictionary = {
     work: {
       metaTitle: "Work",
       metaDescription:
-        "Minerda: a website for a car body studio in Kaunas, running on the client's server and found on Google. Alongside it, four sample websites you can open and try.",
+        "Gilt Edged Bathrooms in Essex and Arch Roofing Services in Hull: two client websites, live on their own .co.uk domains. Alongside them, four sample websites you can open and try.",
       crumb: "Work",
       eyebrow: "Work",
-      title: "A client website, live at its own address.",
-      lead: "Minerda is a live website: a car body studio in Kaunas uses it, it runs on the client's server and it is found on Google. Below it are four examples you can open and click through.",
+      title: "Two client websites, live on their own domains.",
+      lead: "Gilt Edged Bathrooms in Essex and Arch Roofing Services in Hull are real clients, and both websites are live on their own .co.uk domains. Below them are four examples you can open and click through.",
       clientChip: "Client work",
       examplesEyebrow: "Examples",
       examplesTitle: "Four websites you can try out.",
@@ -488,8 +498,8 @@ export const en: Dictionary = {
     },
 
     pricing: {
-      metaTitle: `Website price: ${price}`,
-      metaDescription: `How much does a website cost? ${price}, paid once, with design, copywriting, launch and the first year of maintenance. After the first year, ${renewal} a year. No monthly fees.`,
+      metaTitle: `Website price for trades: ${price}`,
+      metaDescription: `What a website costs for a UK trade or small firm: ${price}, paid once, with design, copy, launch and the first year of maintenance. After the first year, ${renewal} a year. No monthly fees.`,
       crumb: "Pricing",
       eyebrow: "Pricing",
       title: "A clear price. No surprises.",
@@ -500,13 +510,13 @@ export const en: Dictionary = {
     },
 
     faq: {
-      metaTitle: "Web design: frequently asked questions",
+      metaTitle: "Websites for trades: common questions",
       metaDescription:
-        "Answers about web design: what a website costs, what happens after the first year, how quickly it is ready, who looks after it and whether you will show up on Google.",
+        "Answers for UK trades about a website from Evolvia: what it costs, what happens after the first year, what to prepare, how quickly it is ready, who looks after it and whether you will show up on Google.",
       crumb: "FAQ",
       eyebrow: "FAQ",
       title: "Common questions.",
-      lead: "Everything clients usually ask before they start: price, timings, maintenance and visibility on Google.",
+      lead: "Everything trades usually ask before they start: price, what to prepare, timings, maintenance and visibility on Google.",
     },
 
     contact: {
@@ -560,21 +570,22 @@ export const en: Dictionary = {
 
   schema: {
     businessDescription:
-      "Evolvia builds websites for businesses. Bespoke design, development, copywriting, launch and maintenance for one fixed price.",
+      "Evolvia builds websites for UK builders, trades and small firms, from their own photos, reviews and words. Design, development, copy, launch and maintenance for one fixed price.",
     jobTitle: "Web designer",
     certificate: "Lithuanian self-employment certificate",
-    country: "Lithuania",
+    country: "United Kingdom",
     knowsAbout: [
       "Web design",
+      "Websites for builders and trades",
       "Website design",
       "Online shop development",
       "Search engine optimisation",
       "Website hosting and maintenance",
     ],
-    languages: ["Lithuanian", "English"],
-    serviceName: "Web design",
+    languages: ["English", "Lithuanian"],
+    serviceName: "Web design for trades",
     serviceDescription:
-      "Web design for businesses: bespoke design, development, copywriting, optimisation for Google search, launch and the first year of maintenance.",
+      "Websites for UK builders and trades: design, development, copy from the client's own words, optimisation for Google search, launch on the client's domain and the first year of maintenance.",
     catalogName: "Pricing",
     siteOffered: "Website build",
     renewalSuffix: "After the first year, maintenance costs {price}.",

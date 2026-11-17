@@ -37,6 +37,16 @@
   max-width: 1120px;
   margin-inline: auto;
 }
+/* The English headline is longer (each phrase is about 1160 px wide at
+   76 px): one step smaller, so each phrase still holds one line on a
+   laptop (1040 px at 68 px) and down to the tablet. On a phone the second
+   phrase breaks only between its two sentences (no-break spaces in the
+   copy), at a size that keeps "Only then do you pay." on one line from a
+   320 px screen up; overflow-wrap is only the last guard. */
+.h1.h1Long {
+  font-size: clamp(2.25rem, 0.6rem + 4.7vw, 4.25rem);
+  overflow-wrap: anywhere;
+}
 .sub {
   max-width: 34em;
   margin-top: clamp(14px, 2.4vh, 22px);
@@ -879,6 +889,9 @@
 @media (max-width: 640px) {
   .h1 {
     max-width: 360px;
+  }
+  .h1.h1Long {
+    font-size: min(2.375rem, 9.4vw);
   }
   .actions {
     flex-wrap: nowrap;

@@ -1,8 +1,12 @@
-/* /darbai: the real client case first, then the four demo sites. Facts
+/* /darbai: the real client work first, then the four demo sites. Facts
    only (evolvia-facts.md, dictionaries pages.work, demos, demoNote): every
    demo is labelled Demo or Koncepcija / Concept and none is presented as a
-   client commission. Minerda's phone number and street address never
-   appear. */
+   client commission. The Lithuanian page shows Minerda (minerdaWork below;
+   its phone number and street address never appear); the English page
+   shows the two UK clients from copy/uk-cases.ts. The English demo lines
+   follow the UK relocation of the demos: a builder in Manchester, an
+   open-fire restaurant in Bristol, an interior studio in London and a
+   candle workshop in Edinburgh. */
 
 export type DemoSlug = "konstrukta" | "fume" | "forma" | "skalsa";
 
@@ -13,18 +17,6 @@ type WorkCopy = {
   titleA: string;
   titleB: string;
   lead: string;
-  minerda: {
-    label: string;
-    nameA: string;
-    nameB: string;
-    summary: string;
-    facts: ReadonlyArray<{ a: string; b: string }>;
-    caseLink: string;
-    open: string;
-    newWindow: string;
-    altDesktop: string;
-    altPhone: string;
-  };
   demos: {
     titleA: string;
     titleB: string;
@@ -44,6 +36,20 @@ type WorkCopy = {
   close: { lineA: string; lineB: string; sub: string; prices: string };
 };
 
+/** The Minerda block on the Lithuanian /darbai. */
+type MinerdaWork = {
+  label: string;
+  nameA: string;
+  nameB: string;
+  summary: string;
+  facts: ReadonlyArray<{ a: string; b: string }>;
+  caseLink: string;
+  open: string;
+  newWindow: string;
+  altDesktop: string;
+  altPhone: string;
+};
+
 const lt: WorkCopy = {
   metaTitle: "Darbai",
   metaDescription:
@@ -52,24 +58,6 @@ const lt: WorkCopy = {
   titleA: "Darbai.",
   titleB: "Viena kliento svetainė ir keturios, kurias galite išbandyti.",
   lead: "Minerda yra gyva svetainė: ją naudoja Kauno kėbulo studija, ji veikia kliento serveryje ir yra randama Google. Po ja keturi pavyzdžiai, kuriuos galite atidaryti ir paspaudinėti.",
-  minerda: {
-    label: "Kliento darbas, Kaunas",
-    nameA: "Minerda.",
-    nameB: "Įlenkimų šalinimas be dažymo.",
-    summary:
-      "Veikianti įmonė be svetainės. Svetainė nuo nulio, keturi straipsniai, DUK puslapis, struktūriniai duomenys ir paleidimas kliento serveryje su galiojančiu SSL.",
-    facts: [
-      { a: "Svetainė nuo nulio.", b: "Be šablono ir be konstruktoriaus." },
-      { a: "Keturi straipsniai ir DUK.", b: "Kiekvienas puslapis savo adresu." },
-      { a: "Užklausų forma.", b: "Užklausa ateina į įmonės el. paštą." },
-      { a: "Randama Google.", b: "Search Console prijungta, puslapiai suindeksuoti." },
-    ],
-    caseLink: "Visas projektas",
-    open: "Atidaryti minerda.lt",
-    newWindow: "(atsidaro naujame lange)",
-    altDesktop: "minerda.lt kompiuteryje: įlenkimų šalinimas be dažymo Kaune",
-    altPhone: "minerda.lt telefone",
-  },
   demos: {
     titleA: "Keturios svetainės,",
     titleB: "kurias galite išbandyti.",
@@ -123,32 +111,33 @@ const lt: WorkCopy = {
   },
 };
 
+export const minerdaWork: MinerdaWork = {
+  label: "Kliento darbas, Kaunas",
+  nameA: "Minerda.",
+  nameB: "Įlenkimų šalinimas be dažymo.",
+  summary:
+    "Veikianti įmonė be svetainės. Svetainė nuo nulio, keturi straipsniai, DUK puslapis, struktūriniai duomenys ir paleidimas kliento serveryje su galiojančiu SSL.",
+  facts: [
+    { a: "Svetainė nuo nulio.", b: "Be šablono ir be konstruktoriaus." },
+    { a: "Keturi straipsniai ir DUK.", b: "Kiekvienas puslapis savo adresu." },
+    { a: "Užklausų forma.", b: "Užklausa ateina į įmonės el. paštą." },
+    { a: "Randama Google.", b: "Search Console prijungta, puslapiai suindeksuoti." },
+  ],
+  caseLink: "Visas projektas",
+  open: "Atidaryti minerda.lt",
+  newWindow: "(atsidaro naujame lange)",
+  altDesktop: "minerda.lt kompiuteryje: įlenkimų šalinimas be dažymo Kaune",
+  altPhone: "minerda.lt telefone",
+};
+
 const en: WorkCopy = {
   metaTitle: "Work",
   metaDescription:
-    "Minerda: a website for a car body studio in Kaunas, running on the client's server and found on Google. Alongside it, four sample websites you can open and try.",
+    "Gilt Edged Bathrooms in Essex and Arch Roofing Services in Hull: two client websites, live on their own .co.uk domains. Alongside them, four sample websites you can open and try.",
   crumb: "Work",
   titleA: "Work.",
-  titleB: "One client website and four you can try out.",
-  lead: "Minerda is a live website: a car body studio in Kaunas uses it, it runs on the client's server and it is found on Google. Below it are four examples you can open and click through.",
-  minerda: {
-    label: "Client work, Kaunas",
-    nameA: "Minerda.",
-    nameB: "Paintless dent repair.",
-    summary:
-      "An established business with no website. A site built from scratch, four articles, an FAQ page, structured data and a launch on the client's server with valid SSL.",
-    facts: [
-      { a: "Built from scratch.", b: "No template and no site builder." },
-      { a: "Four articles and an FAQ.", b: "Every page at its own address." },
-      { a: "An enquiry form.", b: "Enquiries land in the company inbox." },
-      { a: "Found on Google.", b: "Search Console connected, pages indexed." },
-    ],
-    caseLink: "The full case",
-    open: "Open minerda.lt",
-    newWindow: "(opens in a new window)",
-    altDesktop: "minerda.lt on a computer: paintless dent repair in Kaunas",
-    altPhone: "minerda.lt on a phone",
-  },
+  titleB: "Two client websites and four you can try out.",
+  lead: "Gilt Edged Bathrooms in Essex and Arch Roofing Services in Hull are real clients, and both websites are live on their own .co.uk domains. Below them are four examples you can open and click through.",
   demos: {
     titleA: "Four websites",
     titleB: "you can try out.",
@@ -160,8 +149,8 @@ const en: WorkCopy = {
         slug: "konstrukta",
         name: "Konstrukta.",
         label: "Concept",
-        sector: "Construction company",
-        tagline: "A construction company website: solid, structured and convincing from the first screen.",
+        sector: "Builder in Manchester",
+        tagline: "A builder working across Greater Manchester: a website that is solid, structured and convincing from the first screen.",
         feature: "A working estimate calculator.",
         scope: ["Brochure website", "Project gallery", "Estimate calculator"],
       },
@@ -169,7 +158,7 @@ const en: WorkCopy = {
         slug: "fume",
         name: "Fumé.",
         label: "Demo",
-        sector: "Restaurant and wine bar in Užupis, Vilnius",
+        sector: "Open-fire restaurant and wine bar in Stokes\u00a0Croft, Bristol",
         tagline: "A 34-seat restaurant with a menu and table booking. You feel the atmosphere before you open the door.",
         feature: "Working table booking.",
         scope: ["Menu", "Table booking", "Atmosphere photography"],
@@ -178,7 +167,7 @@ const en: WorkCopy = {
         slug: "forma",
         name: "Forma.",
         label: "Demo",
-        sector: "Interior architecture studio in Vilnius",
+        sector: "Interior design studio in London",
         tagline: "An interior studio portfolio: a project index where the work speaks for itself.",
         feature: "A filterable project index with a gallery.",
         scope: ["Portfolio", "Project filter", "Gallery"],
@@ -187,8 +176,8 @@ const en: WorkCopy = {
         slug: "skalsa",
         name: "Skalsa.",
         label: "Concept",
-        sector: "Online shop for handmade candles",
-        tagline: "Catalogue, basket and checkout in one clean system.",
+        sector: "Candle workshop in Edinburgh, delivering across the UK",
+        tagline: "Handmade candles online: catalogue, basket and checkout in one clean system.",
         feature: "A working basket and checkout flow.",
         scope: ["Product catalogue", "Basket", "Checkout flow"],
       },

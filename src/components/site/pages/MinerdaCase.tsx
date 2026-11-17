@@ -24,10 +24,9 @@ const SITE = "https://minerda.lt";
 
 export function minerdaCaseMetadata(locale: Locale): Metadata {
   const c = minerdaCase[locale];
+  /* Noindex, follow: as the live site has served it (content/site.ts). */
   return {
     ...pageMetadata({ locale, title: c.metaTitle, description: c.metaDescription, path: PATH }),
-    /* Kept out of search in both languages; links on it are still followed.
-       It is also left out of indexablePaths, so the sitemap skips it. */
     robots: { index: false, follow: true },
   };
 }

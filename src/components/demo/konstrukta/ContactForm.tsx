@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import type { Locale } from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getKonstruktaCopy } from "./copy";
 import { ESTIMATE_EVENT, type EstimatePayload } from "./Estimator";
@@ -13,8 +14,16 @@ const FIELD =
 
 const LABEL = "mb-2 block text-[0.875rem] leading-[1.4] text-[#5E5E5E]";
 
+/** The phone field's hint, written the way a visitor to each page would
+ *  type a number. The UK one is from Ofcom's range reserved for drama. */
+const PHONE_HINT: Record<Locale, string> = {
+  lt: "+370 …",
+  en: "07700 900000",
+};
+
 export function ContactForm() {
-  const copy = getKonstruktaCopy(useLocale());
+  const locale = useLocale();
+  const copy = getKonstruktaCopy(locale);
   const f = copy.form;
   /* The same labels the estimator sends, so its hand-off can preselect one. */
   const kinds = copy.objectTypes;
@@ -126,7 +135,7 @@ export function ContactForm() {
             type="tel"
             required
             autoComplete="tel"
-            placeholder="+370 …"
+            placeholder={PHONE_HINT[locale]}
             className={FIELD}
           />
         </div>

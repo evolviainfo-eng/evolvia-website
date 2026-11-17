@@ -8,7 +8,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { CATALOG, FREE_SHIPPING_FROM, SHIPPING_FEE } from "./data";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { CATALOG, SHIPPING, priceOf } from "./data";
 
 export interface CartLine {
   id: string;
@@ -51,6 +52,7 @@ export function useShop(): ShopValue {
  *  stalčius įdedami puslapyje, o ne čia, kad išvengtume ciklinio importo.
  */
 export function ShopProvider({ children }: { children: ReactNode }) {
+  const locale = useLocale();
   const [lines, setLines] = useState<CartLine[]>([]);
   const [open, setOpen] = useState(false);
 
@@ -98,20 +100,21 @@ export function ShopProvider({ children }: { children: ReactNode }) {
   const closeCart = useCallback(() => setOpen(false), []);
 
   const value = useMemo<ShopValue>(() => {
+    const { freeFrom, fee } = SHIPPING[locale];
     const count = lines.reduce((n, l) => n + l.qty, 0);
     const subtotal = lines.reduce(
-      (sum, l) => sum + (CATALOG[l.id]?.price ?? 0) * l.qty,
+      (sum, l) => sum + priceOf(l.id, locale) * l.qty,
       0,
     );
-    const freeShipping = subtotal >= FREE_SHIPPING_FROM;
-    const shipping = count === 0 || freeShipping ? 0 : SHIPPING_FEE;
+    const freeShipping = subtotal >= freeFrom;
+    const shipping = count === 0 || freeShipping ? 0 : fee;
     return {
       lines,
       count,
       subtotal,
       shipping,
       total: subtotal + shipping,
-      missing: freeShipping ? 0 : FREE_SHIPPING_FROM - subtotal,
+      missing: freeShipping ? 0 : freeFrom - subtotal,
       freeShipping,
       add,
       setQty,
@@ -122,7 +125,7 @@ export function ShopProvider({ children }: { children: ReactNode }) {
       openCart,
       closeCart,
     };
-  }, [lines, open, add, setQty, bump, remove, clear, openCart, closeCart]);
+  }, [locale, lines, open, add, setQty, bump, remove, clear, openCart, closeCart]);
 
   return <ShopContext.Provider value={value}>{children}</ShopContext.Provider>;
 }

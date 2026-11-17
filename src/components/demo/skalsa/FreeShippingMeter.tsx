@@ -1,7 +1,7 @@
 "use client";
 
 import { useLocale } from "@/i18n/LocaleProvider";
-import { FREE_SHIPPING_FROM, eur } from "./data";
+import { SHIPPING, eur } from "./data";
 import { Check } from "./AddToCart";
 import { getSkalsaCopy } from "./copy";
 import { useShop } from "./ShopProvider";
@@ -18,10 +18,11 @@ export function FreeShippingMeter() {
   const locale = useLocale();
   const copy = getSkalsaCopy(locale);
   const t = copy.meter;
+  const freeFrom = SHIPPING[locale].freeFrom;
 
   const progress = freeShipping
     ? 1
-    : Math.max(0.015, Math.min(subtotal / FREE_SHIPPING_FROM, 1));
+    : Math.max(0.015, Math.min(subtotal / freeFrom, 1));
 
   return (
     <div
@@ -41,7 +42,7 @@ export function FreeShippingMeter() {
 
       <p className="mt-[clamp(40px,5vw,72px)] max-w-[30ch] text-[1.375rem] leading-[1.27] text-balance lg:text-[1.75rem] lg:leading-[1.25]">
         {count === 0
-          ? t.empty(FREE_SHIPPING_FROM)
+          ? t.empty(freeFrom)
           : freeShipping
             ? t.covered
             : t.missing(eur(missing, locale))}
@@ -51,9 +52,9 @@ export function FreeShippingMeter() {
         className="mt-8 h-px w-full overflow-hidden bg-[rgba(242,239,234,0.24)]"
         role="progressbar"
         aria-valuemin={0}
-        aria-valuemax={FREE_SHIPPING_FROM}
-        aria-valuenow={Math.min(Math.round(subtotal), FREE_SHIPPING_FROM)}
-        aria-label={copy.progressLabel(FREE_SHIPPING_FROM)}
+        aria-valuemax={freeFrom}
+        aria-valuenow={Math.min(Math.round(subtotal), freeFrom)}
+        aria-label={copy.progressLabel(freeFrom)}
       >
         <span
           aria-hidden="true"

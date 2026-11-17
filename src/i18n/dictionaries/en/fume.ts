@@ -4,10 +4,12 @@ import type { FumeCopy, FumeDate } from "@/i18n/dictionaries/lt/fume";
    Fumé demo, English. Same shape as lt/fume.ts (TypeScript enforces
    it). British spelling, the same short and plain voice, no em dashes.
 
-   Place names in Lithuania keep their Lithuanian spelling; wine, grape
-   and appellation names stay as the producers write them. Prices stay
-   in euros with the same figures as the Lithuanian page; only the
-   format changes ("€24").
+   The English page speaks to the UK, so the same fictional restaurant
+   is in Stokes Croft, Bristol, with menu and wine prices in pounds set
+   for a Bristol restaurant rather than converted from the euros ("£24").
+   Wine, grape and appellation names stay as the producers write them.
+   The phone number (ContactFooter.tsx) is from Ofcom's range reserved
+   for drama.
    ───────────────────────────────────────────────────────────── */
 
 /* Fixed word lists rather than Intl, so the server and every browser
@@ -43,12 +45,12 @@ function longDate(d: FumeDate) {
 
 export const fumeEn: FumeCopy = {
   meta: {
-    title: "Fumé: restaurant and wine bar, Užupis (demo)",
+    title: "Fumé: restaurant and wine bar, Stokes Croft (demo)",
     description:
-      "Demo website: a small open-fire restaurant and wine bar in Užupis, Vilnius. A seasonal menu, a wine list and working table booking.",
+      "Demo website: a small open-fire restaurant and wine bar in Stokes Croft, Bristol. A seasonal menu, a wine list and working table booking.",
   },
 
-  price: (amount: number) => `€${amount}`,
+  price: (amount: number) => `£${amount}`,
 
   nav: {
     label: "Main navigation",
@@ -63,17 +65,17 @@ export const fumeEn: FumeCopy = {
 
   hero: {
     photoAlt: "The Fumé dining room in half-light, with the tables laid",
-    lead: "An open-fire kitchen and a wine bar. Thirty-four seats in Užupis.",
+    lead: "An open-fire kitchen and a wine bar. Thirty-four seats in Stokes Croft.",
     book: "Book a table",
     menu: "Evening menu",
-    meta: ["Užupis, Vilnius", "Tuesday-Sunday", "Doors from 17:00"],
+    meta: ["Stokes Croft, Bristol", "Tuesday-Sunday", "Doors from 17:00"],
   },
 
   intro: {
-    eyebrow: "Užupis, Vilnius",
+    eyebrow: "Stokes Croft, Bristol",
     title: ["An unhurried", "evening."],
     body: [
-      "Fumé is a small restaurant and wine bar in an old blacksmith's workshop in Užupis. Thirty-four seats, one open-fire kitchen and one sitting a night: a booked table is yours until closing.",
+      "Fumé is a small restaurant and wine bar in an old blacksmith's workshop in Stokes Croft. Thirty-four seats, one open-fire kitchen and one sitting a night: a booked table is yours until closing.",
       "The menu changes with the season and with what the farmers bring in that week. You won't find it printed a year in advance: it is less a set menu than a conversation with whatever is best right now.",
     ],
     facts: [
@@ -113,27 +115,27 @@ export const fumeEn: FumeCopy = {
           {
             n: "Coal-grilled bread with bacon butter",
             d: "onion ash, sea salt",
-            p: 6,
+            p: 5,
           },
           {
             n: "Roasted leek hearts",
             d: "smoked cream, toasted hazelnuts",
-            p: 11,
+            p: 9,
           },
           {
             n: "Salt-cured cod",
             d: "beetroot, soured cream, dill oil",
-            p: 12,
+            p: 11,
           },
           {
             n: "Smoked eel tartine",
             d: "rye bread, apple, horseradish",
-            p: 14,
+            p: 13,
           },
           {
             n: "Beef tartare",
             d: "fried bread, bone marrow, capers",
-            p: 15,
+            p: 14,
           },
         ],
       },
@@ -144,17 +146,17 @@ export const fumeEn: FumeCopy = {
           {
             n: "Fire-roasted cabbage",
             d: "lentils, smoked soured cream, walnuts",
-            p: 19,
+            p: 17,
           },
           {
             n: "Salmon grilled over alder coals",
             d: "parsnip, lemon butter sauce",
-            p: 24,
+            p: 23,
           },
           {
             n: "Lamb shoulder, braised for twelve hours",
             d: "white beans, mint oil",
-            p: 28,
+            p: 26,
           },
           {
             n: "Coal-grilled beef rib",
@@ -170,23 +172,23 @@ export const fumeEn: FumeCopy = {
           {
             n: "Burnt sugar cream",
             d: "sea buckthorn, honey cracker",
-            p: 9,
+            p: 8,
           },
           {
             n: "Chocolate cake with smoked salt",
             d: "sweet cream ice cream",
-            p: 10,
+            p: 9,
           },
           {
-            n: "Selection of Lithuanian cheeses",
+            n: "Selection of West Country cheeses",
             d: "honey, nut bread",
-            p: 14,
+            p: 12,
           },
         ],
       },
     ],
     footnote:
-      "Service is not included. The tasting evening, five courses at €58 per person, runs on Wednesdays by advance booking.",
+      "Service is not included. The tasting evening, five courses at £55 per person, runs on Wednesdays by advance booking.",
     plateAlts: [
       "Coal-grilled beef on a black plate",
       "A dish of seasonal vegetables",
@@ -219,18 +221,18 @@ export const fumeEn: FumeCopy = {
       {
         n: "Nerello Mascalese",
         r: "Etna Rosso · Sicily, Italy",
-        g: 9,
+        g: 10,
         b: 46,
       },
-      { n: "Riesling Trocken", r: "Mosel · Germany", g: 8, b: 39 },
+      { n: "Riesling Trocken", r: "Mosel · Germany", g: 9, b: 38 },
       {
         n: "Chenin Blanc",
         r: "Savennières, Loire · France",
-        g: 10,
-        b: 52,
+        g: 12,
+        b: 54,
       },
-      { n: "Blaufränkisch", r: "Burgenland · Austria", g: 8, b: 42 },
-      { n: "Tempranillo Reserva", r: "Rioja Alta · Spain", g: 9, b: 48 },
+      { n: "Blaufränkisch", r: "Burgenland · Austria", g: 9, b: 40 },
+      { n: "Tempranillo Reserva", r: "Rioja Alta · Spain", g: 10, b: 44 },
     ],
     note: "We keep the ten seats at the bar free of bookings, so you can drop in for just a glass of wine.",
     pourAlt: "Red wine being poured into a glass in low light",
@@ -356,15 +358,15 @@ export const fumeEn: FumeCopy = {
 
   footer: {
     eyebrow: "Find us",
-    title: "Užupis, Vilnius",
+    title: "Stokes Croft, Bristol",
     badge: "Demo contact details",
-    address: "Užupis, Vilnius",
+    address: "Stokes Croft, Bristol",
     hoursLabel: "Opening hours",
     hoursCaption: "Fumé's weekly opening hours",
     hours: [
       { d: "Monday", h: "Closed" },
       { d: "Tuesday-Thursday", h: "17:00-23:00" },
-      { d: "Friday-Saturday", h: "17:00-24:00" },
+      { d: "Friday-Saturday", h: "17:00-00:00" },
       { d: "Sunday", h: "17:00-22:00" },
     ],
     hoursNote:
@@ -376,6 +378,6 @@ export const fumeEn: FumeCopy = {
       "Half portions for children",
       "Dogs welcome at the bar",
     ],
-    tagline: "Restaurant and wine bar · Vilnius",
+    tagline: "Restaurant and wine bar · Bristol",
   },
 };

@@ -145,7 +145,10 @@ export function Motion() {
       // Slow and even, like a keynote title card. No blur, no bounce.
       document.fonts.ready.then(() => {
         document.querySelectorAll<HTMLElement>('[data-split="reveal"]').forEach((el) => {
-          const split = SplitText.create(el, { type: "lines", linesClass: "ln-reveal" });
+          // reduceWhiteSpace off: SplitText would otherwise turn the copy's
+          // no-break spaces into plain ones and let a line break where the
+          // copy forbids it. The headlines carry no runs of whitespace.
+          const split = SplitText.create(el, { type: "lines", linesClass: "ln-reveal", reduceWhiteSpace: false });
           const lines = split.lines as HTMLElement[];
           const feather = "linear-gradient(90deg, #000 calc(var(--p) - 28%), transparent var(--p))";
           lines.forEach((ln) => {

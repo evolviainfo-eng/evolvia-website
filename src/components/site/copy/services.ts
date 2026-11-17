@@ -1,9 +1,19 @@
+import { ukCaseBySlug } from "./uk-cases";
+
 /* /paslaugos: the words this page adds to the dictionary. The service
    items, the process steps, the fits and the FAQ answers come from
    src/i18n/dictionaries (pages.services, process, faq); this module holds
    the page's own headings, the captions of the drawn panels and the
    closing. {price} and {renewal} are filled from prices.ts. No dates or
-   durations: the facts give none. */
+   durations: the facts give none.
+
+   The client example is the market's own: Minerda (minerda.lt) on the
+   Lithuanian page; on the English page the two UK clients from
+   copy/uk-cases.ts, the roofer's live home page in the head and the
+   bathroom company's real search result and phone view in the search row. */
+
+const ARCH = ukCaseBySlug("arch-roofing");
+const GILT = ukCaseBySlug("gilt-edged-bathrooms");
 
 export const servicesCopy = {
   lt: {
@@ -12,6 +22,16 @@ export const servicesCopy = {
     pricing: "Žiūrėti kainas",
     shotCaption: "minerda.lt: kliento svetainė, sukurta nuo nulio ir paleista kliento serveryje.",
     shotLink: "Apie projektą",
+    shot: {
+      address: "minerda.lt",
+      src: "/site/minerda-top.webp",
+      width: 1680,
+      height: 1050,
+      alt: "Minerda svetainės pagrindinis puslapis",
+      href: "/darbai/minerda",
+      /** Empty: the stylesheet's crop (a phone keeps the left 30 %). */
+      position: "",
+    },
     what: {
       a: "Viskas vienose rankose.",
       b: "Nuo eskizo iki priežiūros.",
@@ -24,8 +44,13 @@ export const servicesCopy = {
     },
     search: {
       label: "Paieškos rezultatas",
+      site: "Minerda",
+      url: "https://minerda.lt",
+      title: "Minerda | Įlenkimų šalinimas be dažymo Kaune",
+      titleLang: "lt",
       description: "Automobilių kėbulo studija Kaune. Meninis lyginimas (PDR) be dažymo, kėbulo poliravimas ir keraminė nanodanga.",
       checks: ["Pavadinimai ir aprašymai", "Struktūriniai duomenys", "sitemap.xml ir robots.txt", "Greitas krovimasis telefone"],
+      phone: { src: "/site/minerda-top-m.webp", width: 600, height: 1300 },
       phoneAlt: "Minerda svetainė telefone",
     },
     launch: {
@@ -78,8 +103,19 @@ export const servicesCopy = {
     titleA: "Web design,",
     titleB: "from start to launch.",
     pricing: "See pricing",
-    shotCaption: "minerda.lt: a client's website, built from scratch and launched on the client's own server.",
+    shotCaption: "archroofingservices.co.uk: a roofer's website, built from their own job photos and live on their own domain.",
     shotLink: "About the project",
+    shot: {
+      address: ARCH.domain,
+      src: ARCH.desktop.src,
+      width: ARCH.desktop.width,
+      height: ARCH.desktop.height,
+      alt: ARCH.desktop.alt,
+      href: `/darbai/${ARCH.slug}`,
+      /** The roofer's headline starts at the left edge: a phone's 4:3 crop
+       *  keeps the left of the page, not the stylesheet's 30 %. */
+      position: "0 0",
+    },
     what: {
       a: "One pair of hands.",
       b: "From the draft to maintenance.",
@@ -92,12 +128,17 @@ export const servicesCopy = {
     },
     search: {
       label: "Search result",
-      description: "Car body studio in Kaunas. Paintless dent repair (PDR), body polishing and ceramic coating.",
+      site: GILT.name,
+      url: GILT.url,
+      title: GILT.search.title,
+      titleLang: "en-GB",
+      description: GILT.search.description,
       checks: ["Titles and descriptions", "Structured data", "sitemap.xml and robots.txt", "Fast loading on a phone"],
-      phoneAlt: "The Minerda website on a phone",
+      phone: { src: GILT.phone.src, width: GILT.phone.width, height: GILT.phone.height },
+      phoneAlt: "The Gilt Edged Bathrooms website on a phone",
     },
     launch: {
-      address: "your-domain.com",
+      address: "your-business.co.uk",
       title: "Launch",
       rows: [
         "Domain connected",
@@ -124,7 +165,7 @@ export const servicesCopy = {
     },
     fits: {
       b: "And who it suits best.",
-      lead: "Most are in construction, interiors, car services, beauty and other services, and either have no website or have an outdated one.",
+      lead: "Built for builders, roofers, plasterers, bathroom fitters and electricians whose work is on Facebook or Checkatrade, with no website or an old one.",
     },
     faq: {
       a: "Questions about the work.",

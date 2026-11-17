@@ -26,10 +26,14 @@
   padding-top: 0;
 }
 
-/* ── Minerda ───────────────────────────────────────── */
+/* ── Client work (Minerda, or the two UK clients) ──── */
 .case {
   padding-top: 0;
   padding-bottom: clamp(96px, 8vw, 128px);
+}
+/* A second client: the shared hairline above it, then the same air. */
+.case + .case {
+  padding-top: clamp(80px, 7vw, 112px);
 }
 .shot {
   display: block;

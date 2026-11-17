@@ -262,6 +262,10 @@ html[data-tone="light"] .ui-btn[data-focus] { box-shadow: 0 0 0 4px rgba(0, 0, 0
 .foot-col { display: grid; gap: 10px; align-content: start; font-size: 14px; }
 .foot-col h3 { font-size: 13px; font-weight: 500; color: var(--fg); margin-bottom: 4px; }
 .foot-col a, .foot-col span { color: var(--fg-2); text-decoration: none; width: max-content; transition: color 0.12s var(--ease-ui); }
+/* Plain text in a column (the place line) wraps inside its column instead
+   of widening it: "Working with trades across the UK" would otherwise push
+   the phone footer's second column off the screen. */
+.foot-col > span { width: auto; max-width: 100%; text-wrap: balance; }
 .foot-col a:hover { color: var(--fg); }
 .foot-col .dim { color: var(--fg-3); }
 .foot-legal { margin-top: 56px; font-size: 12.5px; color: var(--fg-3); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; }

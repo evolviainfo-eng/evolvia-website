@@ -1,0 +1,8 @@
+/* Additions to MinerdaCase.module.css for the UK case pages. */
+
+/* The closing line starts with the client's domain ("giltedgedbathrooms.co.uk
+   is live."). It stays whole: the balanced wrap breaks around it, and only
+   a screen too narrow for the domain at all (320 px) breaks inside it. */
+.domainLine {
+  overflow-wrap: break-word;
+}

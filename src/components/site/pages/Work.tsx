@@ -5,20 +5,24 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
 import { Arrow, Chapter, External } from "@/components/site/ui/Primitives";
-import { work } from "@/components/site/copy/work";
+import { minerdaWork, work } from "@/components/site/copy/work";
+import { ukCases, ukCasesCopy } from "@/components/site/copy/uk-cases";
 import { Device } from "./work/Device";
 import s from "./Work.module.css";
 
-/* /darbai. The order is the argument: the site a real company paid for and
-   uses comes first, on its own band with its real domain in the window; the
-   four demo sites follow, each labelled Demo or Koncepcija, each with its
-   real first screen, what it is, what to try in it and the link to try it.
-   Then one centred closing line with the enquiry.
+/* /darbai. The order is the argument: the sites real companies paid for
+   and use come first, each on its own band with its real domain in the
+   window (Minerda on the Lithuanian page, the two UK clients on the English
+   one, in the same markup); the four demo sites follow, each labelled Demo
+   or Koncepcija, each with its real first screen, what it is, what to try
+   in it and the link to try it. Then one centred closing line with the
+   enquiry.
 
    Motion: headlines fade up once (data-split), small text enters once
-   (data-in), the demo rows rise with the scroll (data-scrub). The Minerda
-   window is on the first screen, so it only fades in once (a scrubbed panel
-   there would sit half revealed until the visitor scrolls). */
+   (data-in), the demo rows rise with the scroll (data-scrub). The first
+   client window is on the first screen, so it only fades in once (a
+   scrubbed panel there would sit half revealed until the visitor scrolls);
+   the second client's window rises with the scroll like the demo rows. */
 
 const PATH = "/darbai";
 
@@ -29,9 +33,7 @@ export function workMetadata(locale: Locale): Metadata {
 
 export function Work({ locale }: { locale: Locale }) {
   const c = work[locale];
-  const m = c.minerda;
   const en = locale === "en";
-  const caseHref = localizePath("/darbai/minerda", locale);
 
   return (
     <>
@@ -52,52 +54,48 @@ export function Work({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* ── Minerda: the client case ── */}
-        <section className={`sec ${s.case}`} data-tone="dark" aria-labelledby="minerda-h">
-          <div className="wrap">
-            <a className={s.shot} href={caseHref} tabIndex={-1} aria-hidden="true" data-in="fade">
-              <Device
-                address="minerda.lt"
-                ratio="16 / 9"
-                phoneFirst
-                eager
-                desktop={{ src: "/site/minerda-top.webp", width: 1680, height: 1050, alt: m.altDesktop }}
-                phone={{ src: "/site/minerda-top-m.webp", width: 600, height: 1300, alt: m.altPhone }}
-              />
-            </a>
-
-            <div className={s.caseMeta}>
-              <div className={s.caseName} data-in="">
-                <p className={s.label}>{m.label}</p>
-                <h2 id="minerda-h" className="t-h2">
-                  {m.nameA} <span className="dim">{m.nameB}</span>
-                </h2>
-              </div>
-              <div className={s.caseSide} data-in="">
-                <p className="t-lead">{m.summary}</p>
-                <div className={`actions ${s.caseActions}`}>
-                  <a className="btn btn-primary btn-lg" href={caseHref}>
-                    {m.caseLink}
-                    <Arrow />
-                  </a>
-                  <a className={s.ext} href="https://minerda.lt" target="_blank" rel="noopener">
-                    {m.open}
-                    <External />
-                    <span className="sr-only"> {m.newWindow}</span>
-                  </a>
-                </div>
-              </div>
-            </div>
-
-            <ul className={s.facts} data-stagger="0.06">
-              {m.facts.map((f) => (
-                <li key={f.a} className={s.fact} data-in="">
-                  {f.a} <span className="dim">{f.b}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
+        {/* ── The client work: Minerda (lt), the two UK clients (en) ── */}
+        {en ? (
+          ukCases.map((k, i) => (
+            <ClientBlock
+              key={k.slug}
+              id={`${k.slug}-h`}
+              first={i === 0}
+              ratio="16 / 10"
+              caseHref={localizePath(`/darbai/${k.slug}`, locale)}
+              site={k.url}
+              domain={k.domain}
+              desktop={k.desktop}
+              phone={k.phone}
+              label={k.label}
+              nameA={k.nameA}
+              nameB={k.nameB}
+              summary={k.summary}
+              caseLink={ukCasesCopy.caseLink}
+              open={`${ukCasesCopy.openPrefix} ${k.domain}`}
+              newWindow={ukCasesCopy.newWindow}
+              facts={k.facts}
+            />
+          ))
+        ) : (
+          <ClientBlock
+            id="minerda-h"
+            first
+            caseHref={localizePath("/darbai/minerda", locale)}
+            site="https://minerda.lt"
+            domain="minerda.lt"
+            desktop={{ src: "/site/minerda-top.webp", width: 1680, height: 1050, alt: minerdaWork.altDesktop }}
+            phone={{ src: "/site/minerda-top-m.webp", width: 600, height: 1300, alt: minerdaWork.altPhone }}
+            label={minerdaWork.label}
+            nameA={minerdaWork.nameA}
+            nameB={minerdaWork.nameB}
+            summary={minerdaWork.summary}
+            caseLink={minerdaWork.caseLink}
+            open={minerdaWork.open}
+            newWindow={minerdaWork.newWindow}
+            facts={minerdaWork.facts}
+          />
+        )}
 
         {/* ── The four demo sites ── */}
         <section className={`sec ${s.demos}`} data-tone="dark" aria-labelledby="demos-h">
@@ -166,5 +164,96 @@ export function Work({ locale }: { locale: Locale }) {
       </main>
       <Footer path={PATH} />
     </>
+  );
+}
+
+type Shot = { src: string; width: number; height: number; alt: string };
+
+/** One client: the real home page in a window with the phone on its
+ *  corner (on a phone, the phone alone), the label and two-tone name, the
+ *  summary with the case and the live site, and four facts. */
+function ClientBlock({
+  id,
+  first,
+  ratio = "16 / 9",
+  caseHref,
+  site,
+  domain,
+  desktop,
+  phone,
+  label,
+  nameA,
+  nameB,
+  summary,
+  caseLink,
+  open,
+  newWindow,
+  facts,
+}: {
+  id: string;
+  first: boolean;
+  /** The window screen's ratio: Minerda's crop is 16 / 9; the UK
+   *  screenshots are a whole 16 / 10 first screen, buttons included. */
+  ratio?: string;
+  caseHref: string;
+  site: string;
+  domain: string;
+  desktop: Shot;
+  phone: Shot;
+  label: string;
+  nameA: string;
+  nameB: string;
+  summary: string;
+  caseLink: string;
+  open: string;
+  newWindow: string;
+  facts: ReadonlyArray<{ a: string; b: string }>;
+}) {
+  return (
+    <section className={`sec ${s.case}`} data-tone="dark" aria-labelledby={id}>
+      <div className="wrap">
+        <a
+          className={s.shot}
+          href={caseHref}
+          tabIndex={-1}
+          aria-hidden="true"
+          data-in={first ? "fade" : undefined}
+          data-scrub={first ? undefined : ""}
+        >
+          <Device address={domain} ratio={ratio} phoneFirst eager={first} desktop={desktop} phone={phone} />
+        </a>
+
+        <div className={s.caseMeta}>
+          <div className={s.caseName} data-in="">
+            <p className={s.label}>{label}</p>
+            <h2 id={id} className="t-h2">
+              {nameA} <span className="dim">{nameB}</span>
+            </h2>
+          </div>
+          <div className={s.caseSide} data-in="">
+            <p className="t-lead">{summary}</p>
+            <div className={`actions ${s.caseActions}`}>
+              <a className="btn btn-primary btn-lg" href={caseHref}>
+                {caseLink}
+                <Arrow />
+              </a>
+              <a className={s.ext} href={site} target="_blank" rel="noopener">
+                {open}
+                <External />
+                <span className="sr-only"> {newWindow}</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <ul className={s.facts} data-stagger="0.06">
+          {facts.map((f) => (
+            <li key={f.a} className={s.fact} data-in="">
+              {f.a} <span className="dim">{f.b}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
   );
 }

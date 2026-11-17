@@ -7,6 +7,7 @@ import {
   useState,
   useSyncExternalStore,
 } from "react";
+import type { Locale } from "@/i18n/config";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { getFumeCopy } from "./copy";
 import { Body, H2, HAIRLINE, Label, Note, RULE } from "./Type";
@@ -185,6 +186,13 @@ const chipDead =
    the hero and the menu card (`.fume-btn--cu` in FumePage). */
 const submitBtn = "fume-btn fume-btn--cu shrink-0";
 
+/** The phone field's hint, written the way a guest of each page would type
+ *  a number. The UK one is from Ofcom's range reserved for drama. */
+const PHONE_HINT: Record<Locale, string> = {
+  lt: "+370 600 00000",
+  en: "07700 900000",
+};
+
 /* Legends and labels are the page's small spaced capitals. */
 const legendCls = "fume-label mb-3 block";
 const labelCls = "fume-label mb-2 block";
@@ -210,7 +218,8 @@ type Booking = {
 };
 
 export function Reservation() {
-  const copy = getFumeCopy(useLocale()).reservation;
+  const locale = useLocale();
+  const copy = getFumeCopy(locale).reservation;
   const snap = useSyncExternalStore<Snapshot | null>(
     subscribe,
     clientSnapshot,
@@ -675,7 +684,7 @@ export function Reservation() {
                         aria-describedby={
                           errors.phone ? "fume-phone-err" : undefined
                         }
-                        placeholder="+370 600 00000"
+                        placeholder={PHONE_HINT[locale]}
                         className={fieldCls}
                         style={{
                           borderColor: errors.phone

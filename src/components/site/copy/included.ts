@@ -1,9 +1,15 @@
 import { eur, gbp, pricesFor } from "@/i18n/prices";
+import { ukCaseBySlug } from "./uk-cases";
 
 /* Words of the home "what is included" section: the statement, the four
    bento cells and the strings inside their live mini UIs. Prices come from
-   i18n/prices.ts: euros for lt, pounds for en. The search snippet shows
-   Minerda's real Google result, which is in Lithuanian in both languages. */
+   i18n/prices.ts: euros for lt, pounds for en. The search cell shows a
+   client's real search result, in the client's own words: Minerda's
+   (Lithuanian) on the Lithuanian site, Gilt Edged Bathrooms' on the English
+   one (the <title> and meta description of giltedgedbathrooms.co.uk, from
+   copy/uk-cases.ts). */
+
+const GILT = ukCaseBySlug("gilt-edged-bathrooms");
 
 const LT = pricesFor.lt;
 const EN = pricesFor.en;
@@ -15,6 +21,9 @@ export type IncludedCopy = {
   rest: string;
   cells: readonly [Cell, Cell, Cell, Cell];
   phone: { name: string; tag: string; src: string; alt: string };
+  /** The search cell: one real result. `lang` is the language it is
+   *  written in, for the cell's lang attribute. */
+  snippet: { host: string; title: string; desc: string; lang: string };
   launch: { rows: readonly { label: string; chip?: string; value?: string }[]; year1: string; later: string };
 };
 
@@ -32,6 +41,12 @@ const lt: IncludedCopy = {
     },
   ],
   phone: { name: "Konstrukta", tag: "Koncepcija", src: "/work/shot-konstrukta-m.webp", alt: "Konstrukta koncepcija telefono ekrane" },
+  snippet: {
+    host: "minerda.lt",
+    title: "Minerda | Įlenkimų šalinimas be dažymo Kaune",
+    desc: "Meninis lyginimas (PDR) be dažymo, kėbulo poliravimas ir keraminė nanodanga.",
+    lang: "lt",
+  },
   launch: {
     rows: [
       { label: "Domenas", chip: "jūsų-domenas.lt", value: "nukreiptas" },
@@ -48,7 +63,7 @@ const en: IncludedCopy = {
   lead: `One website for ${gbp(EN.site)}, paid once.`,
   rest: "Design and code, copy and photos, domain and launch, Google search, plus hosting and updates for the first year.",
   cells: [
-    { key: "dizainas", title: "Bespoke design and code", desc: "Every website is built from scratch, never from a template." },
+    { key: "dizainas", title: "Designed and coded by hand", desc: "Every website is built from scratch, never from a template." },
     { key: "telefonas", title: "Made for phone and tablet", desc: "The same content, laid out for every screen." },
     { key: "paieska", title: "Ready for Google search", desc: "Titles, descriptions and structured data on every page." },
     {
@@ -58,9 +73,15 @@ const en: IncludedCopy = {
     },
   ],
   phone: { name: "Konstrukta", tag: "Concept", src: "/work/shot-konstrukta-en-m.webp", alt: "The Konstrukta concept on a phone screen" },
+  snippet: {
+    host: GILT.domain,
+    title: GILT.search.title,
+    desc: GILT.search.description,
+    lang: "en-GB",
+  },
   launch: {
     rows: [
-      { label: "Domain", chip: "your-domain.com", value: "connected" },
+      { label: "Domain", chip: "your-business.co.uk", value: "connected" },
       { label: "SSL certificate", value: "Valid" },
       { label: "Google Search Console", value: "Connected" },
       { label: "Website live" },

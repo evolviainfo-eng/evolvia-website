@@ -438,6 +438,16 @@
   color: var(--fg-2);
   text-wrap: pretty;
 }
+/* The English cell shows Gilt Edged Bathrooms' full meta description,
+   longer than a search page shows it: cut at three lines, as a search
+   engine cuts it. (The Lithuanian one is two lines and untouched.) */
+.snip:lang(en) .snipDesc {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  overflow: hidden;
+}
 
 /* ── Cell 4: launch checklist with the year bar under it (520 wide) ── */
 .launch {
@@ -476,6 +486,12 @@
   outline: 1px dashed var(--line-3);
   outline-offset: -1px;
   color: var(--fg-2);
+}
+/* The English labels wrap on a phone ("After that: £45 a year"): balance
+   them so no word is left alone on a line. */
+.barA:lang(en),
+.barB:lang(en) {
+  text-wrap: balance;
 }
 
 /* ── Breakpoints ───────────────────────────────────── */

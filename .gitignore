@@ -42,3 +42,6 @@ next-env.d.ts
 
 # local claude tooling
 .claude/
+
+# film specs, start frames and generated takes (local only, see _film/specs/README.md)
+_film/

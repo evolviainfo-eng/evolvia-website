@@ -14,7 +14,8 @@ import s from "./Services.module.css";
 /* /paslaugos and /en/paslaugos.
 
    1. Head: the two-tone h1, the lead, the enquiry and the price link, and
-      under them the client's live site (minerda.lt) in a window: the
+      under them a client's live site in a window (minerda.lt on the
+      Lithuanian page, archroofingservices.co.uk on the English one): the
       service, start to launch, as one real result.
    2. What we do: the chapter, then four rows that alternate sides, each a
       claim from pages.services.items beside the real thing it is about:
@@ -71,21 +72,22 @@ export function Services({ locale }: { locale: Locale }) {
           />
           <figure className={`wrap ${s.shot}`}>
             <div data-in="fade">
-              <Window address="minerda.lt" className={s.shotWin}>
+              <Window address={c.shot.address} className={s.shotWin}>
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img
                   className={s.shotImg}
-                  src="/site/minerda-top.webp"
-                  width={1680}
-                  height={1050}
-                  alt={d.minerda.homeAlt}
+                  src={c.shot.src}
+                  width={c.shot.width}
+                  height={c.shot.height}
+                  alt={c.shot.alt}
+                  style={c.shot.position ? { objectPosition: c.shot.position } : undefined}
                   fetchPriority="high"
                   decoding="async"
                 />
               </Window>
             </div>
             <figcaption className={s.caption} data-in>
-              {c.shotCaption} <TextLink href={localizePath("/darbai/minerda", locale)}>{c.shotLink}</TextLink>
+              {c.shotCaption} <TextLink href={localizePath(c.shot.href, locale)}>{c.shotLink}</TextLink>
             </figcaption>
           </figure>
         </section>
@@ -130,12 +132,12 @@ export function Services({ locale }: { locale: Locale }) {
                     <div className={s.snipHead}>
                       <span className={s.fav} aria-hidden="true" />
                       <span className={s.snipSite}>
-                        <span>Minerda</span>
-                        <span className={s.snipUrl}>https://minerda.lt</span>
+                        <span>{c.search.site}</span>
+                        <span className={s.snipUrl}>{c.search.url}</span>
                       </span>
                     </div>
-                    <p className={s.snipTitle} lang="lt">
-                      Minerda | Įlenkimų šalinimas be dažymo Kaune
+                    <p className={s.snipTitle} lang={c.search.titleLang}>
+                      {c.search.title}
                     </p>
                     <p className={s.snipDesc}>{c.search.description}</p>
                     <ul className={s.checks}>
@@ -150,9 +152,9 @@ export function Services({ locale }: { locale: Locale }) {
                   <div className={s.phone}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
-                      src="/site/minerda-top-m.webp"
-                      width={600}
-                      height={1300}
+                      src={c.search.phone.src}
+                      width={c.search.phone.width}
+                      height={c.search.phone.height}
                       alt={c.search.phoneAlt}
                       loading="lazy"
                       decoding="async"

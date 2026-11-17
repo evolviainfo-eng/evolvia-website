@@ -19,11 +19,31 @@ import { currencyFor, pricesFor } from "@/i18n/prices";
    and not here, a search result quotes a number the site does not
    charge, and that is worse than having no structured data at all.
    Each language gets its own copy: the English pages quote pounds and
-   English descriptions, the Lithuanian pages euros and Lithuanian.
+   English descriptions, the Lithuanian pages euros and Lithuanian. The
+   area served follows the market each site is for: the English site
+   serves the United Kingdom, the Lithuanian site Lithuania and its
+   cities. The address stays the true one (Kaunas) on both.
    ───────────────────────────────────────────────────────────── */
 
 const SITE_URL = site.url;
 const BUSINESS_ID = `${SITE_URL}/#business`;
+/* One business node per language: the English site serves the UK and the
+   Lithuanian one Lithuania, and nodes that share an @id are merged by search
+   engines, which would mix the two areaServed lists. LT keeps its old @id. */
+const businessId = (locale: Locale) => (locale === "en" ? `${SITE_URL}/en/#business` : BUSINESS_ID);
+
+/** The market each language version is for. */
+function areaServed(locale: Locale, country: string) {
+  if (locale === "en") return [{ "@type": "Country", name: country }];
+  return [
+    { "@type": "Country", name: country },
+    { "@type": "City", name: "Kaunas" },
+    { "@type": "City", name: "Vilnius" },
+    { "@type": "City", name: "Klaipėda" },
+    { "@type": "City", name: "Šiauliai" },
+    { "@type": "City", name: "Panevėžys" },
+  ];
+}
 
 export function businessJsonLd(locale: Locale) {
   const s = getDictionary(locale).schema;
@@ -32,7 +52,7 @@ export function businessJsonLd(locale: Locale) {
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "@id": BUSINESS_ID,
+    "@id": businessId(locale),
     name: "Evolvia",
     legalName: site.legalName,
     description: s.businessDescription,
@@ -59,14 +79,7 @@ export function businessJsonLd(locale: Locale) {
       addressLocality: "Kaunas",
       addressCountry: "LT",
     },
-    areaServed: [
-      { "@type": "Country", name: s.country },
-      { "@type": "City", name: "Kaunas" },
-      { "@type": "City", name: "Vilnius" },
-      { "@type": "City", name: "Klaipėda" },
-      { "@type": "City", name: "Šiauliai" },
-      { "@type": "City", name: "Panevėžys" },
-    ],
+    areaServed: areaServed(locale, s.country),
     knowsAbout: s.knowsAbout,
     knowsLanguage: ["lt", "en"],
     contactPoint: {
@@ -75,7 +88,7 @@ export function businessJsonLd(locale: Locale) {
       email: site.email,
       telephone: site.phone,
       availableLanguage: s.languages,
-      areaServed: "LT",
+      areaServed: locale === "en" ? "GB" : "LT",
     },
     priceRange: `${currency === "GBP" ? "£" : "€"}${prices.site}`,
   };
@@ -90,7 +103,7 @@ export function webSiteJsonLd(locale: Locale) {
     url: home,
     name: "Evolvia",
     inLanguage: localeInfo[locale].intl,
-    publisher: { "@id": BUSINESS_ID },
+    publisher: { "@id": businessId(locale) },
   };
 }
 
@@ -118,7 +131,7 @@ export function serviceJsonLd(locale: Locale) {
     name: d.schema.serviceName,
     serviceType: d.schema.serviceName,
     description: d.schema.serviceDescription,
-    provider: { "@id": BUSINESS_ID },
+    provider: { "@id": businessId(locale) },
     areaServed: { "@type": "Country", name: d.schema.country },
     url: absoluteUrl(localizePath("/kainos", locale)),
     hasOfferCatalog: {

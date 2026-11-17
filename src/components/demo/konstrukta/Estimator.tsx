@@ -10,8 +10,8 @@ import { BAND, BTN_PRIMARY, SectionHead, T_SM, WRAP } from "./ui";
 const LBL = "text-[0.875rem] leading-[1.4]";
 
 /* ── Model ──────────────────────────────────────────────────────────────
-   Every group carries a €/m² band, not a single rate: the output has to
-   be a range, because a real quote is. Multipliers are shown next to the
+   Every group carries a per-m² band (one set per currency, see RATES),
+   not a single rate: the output has to be a range, because a real quote is. Multipliers are shown next to the
    options so the visitor can see what the calculator is doing to them.
    Only numbers live here: every label and note comes from the dictionary,
    keyed by the same ids.
@@ -44,6 +44,23 @@ const WORKS = [
 type TypeId = (typeof TYPES)[number]["id"];
 type FinishId = (typeof FINISHES)[number]["id"];
 type WorkId = (typeof WORKS)[number]["id"];
+type Rate = { readonly id: WorkId; readonly lo: number; readonly hi: number };
+
+/** The bands each page quotes, in its own currency. The Lithuanian page
+ *  uses WORKS in €/m². The English page is the same firm working in
+ *  Greater Manchester, so it quotes UK rates in £/m², set for that market
+ *  rather than converted from the euros. Same ids, same order. */
+const RATES: Record<Locale, readonly Rate[]> = {
+  lt: WORKS,
+  en: [
+    { id: "pamatai", lo: 220, hi: 320 },
+    { id: "karkasas", lo: 420, hi: 620 },
+    { id: "stogas", lo: 190, hi: 290 },
+    { id: "fasadas", lo: 180, hi: 280 },
+    { id: "apdaila", lo: 450, hi: 720 },
+    { id: "inzinerija", lo: 280, hi: 420 },
+  ],
+};
 
 /** The two groups whose €/m² the finish level legitimately moves. Everything
  *  else is structure: its price does not change because the taps got nicer. */
@@ -107,6 +124,7 @@ export function Estimator() {
   const copy = getKonstruktaCopy(locale);
   const c = copy.estimator;
   const workCopy = c.works;
+  const rates = RATES[locale];
   /** "180-260" in the page's number format (a plain hyphen, the same
    *  range mark the dictionaries use). */
   const range = (lo: number, hi: number) =>
@@ -155,7 +173,7 @@ export function Estimator() {
        Each group is rounded FIRST and the totals are the exact sum of those
        rounded lines, so a visitor who adds the breakdown up on paper gets
        the number printed at the top, to the euro. */
-    const chosen = WORKS.filter((w) => works[w.id]).map((w) => {
+    const chosen = rates.filter((w) => works[w.id]).map((w) => {
       const f = FINISH_SCOPED.has(w.id) ? finishMul : 1;
       return {
         id: w.id,
@@ -177,14 +195,14 @@ export function Estimator() {
       totalLo: round100(perLo * area),
       totalHi: round100(perHi * area),
     };
-  }, [works, type, finish, area]);
+  }, [rates, works, type, finish, area]);
 
   const typeLabel = copy.objectTypes[type];
   const finishLabel = c.finishes[finish];
 
   /* The level is only ever part of the quote if one of the groups it prices
      is actually ticked; otherwise the honest answer is "not included". */
-  const finishApplies = WORKS.some(
+  const finishApplies = rates.some(
     (w) => works[w.id] && FINISH_SCOPED.has(w.id),
   );
   const finishSummary = finishApplies ? finishLabel : c.finishNotIncluded;
@@ -295,7 +313,7 @@ export function Estimator() {
                 {c.worksLegend}
               </legend>
               <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                {WORKS.map((w) => {
+                {rates.map((w) => {
                   const on = works[w.id];
                   const t = workCopy[w.id];
                   return (

@@ -16,7 +16,7 @@ export function Hero({ locale = "lt" }: { locale?: Locale } = {}) {
     <section id="hero" className={`sec ${s.hero}`} data-tone="dark" aria-labelledby="hero-title">
       <HeroIntro />
       <div className={`wrap ${s.top}`}>
-        <h1 id="hero-title" className={`t-hero ${s.h1}`} data-split="reveal">
+        <h1 id="hero-title" className={`t-hero ${s.h1} ${locale === "en" ? s.h1Long : ""}`} data-split="reveal">
           {c.h1a}
           <br />
           <span className="dim">{c.h1b}</span>

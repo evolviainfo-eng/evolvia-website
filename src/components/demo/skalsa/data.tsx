@@ -113,21 +113,33 @@ export const BUNDLES: BundleData[] = [
 ];
 
 /** The candles in one language: numbers from here, words from the
- *  dictionary entry with the same id. */
+ *  dictionary entry with the same id, the price in that page's currency. */
 export function getProducts(locale: Locale): Product[] {
   const words = getSkalsaCopy(locale).products;
-  return PRODUCTS.map((p) => ({ ...p, ...words[p.id] }));
+  return PRODUCTS.map((p) => ({
+    ...p,
+    price: priceOf(p.id, locale),
+    ...words[p.id],
+  }));
 }
 
 /** The bundles in one language, the same way. */
 export function getBundles(locale: Locale): Bundle[] {
   const words = getSkalsaCopy(locale).bundles.items;
-  return BUNDLES.map((b) => ({ ...b, ...words[b.id] }));
+  return BUNDLES.map((b) => ({
+    ...b,
+    price: priceOf(b.id, locale),
+    ...words[b.id],
+  }));
 }
 
-/** Nemokamo pristatymo riba ir mokestis mažesniems užsakymams (eurais). */
-export const FREE_SHIPPING_FROM = 40;
-export const SHIPPING_FEE = 3.5;
+/** Free-delivery threshold and the fee below it, in each page's currency:
+ *  euros on the Lithuanian shop, pounds on the English (UK) one. The
+ *  dictionaries repeat these figures in sentences, so change them together. */
+export const SHIPPING: Record<Locale, { freeFrom: number; fee: number }> = {
+  lt: { freeFrom: 40, fee: 3.5 },
+  en: { freeFrom: 35, fee: 3.95 },
+};
 
 export interface CartItemDef {
   price: number;
@@ -165,6 +177,27 @@ export const CATALOG: Record<string, CartItemDef> = {
   },
 };
 
+/** The English page is the same workshop in Edinburgh, selling in pounds at
+ *  prices set for a UK shop rather than converted from the euros above,
+ *  which stay the Lithuanian page's. The trio's "£62.00 separately" in the
+ *  English dictionary is p-1 + p-2 + p-3 here. */
+const GBP: Record<ProductId | BundleId, number> = {
+  "p-1": 22,
+  "p-2": 19,
+  "p-3": 21,
+  "p-4": 26,
+  "p-5": 15,
+  "p-6": 22,
+  "b-1": 56,
+  "b-2": 48,
+};
+
+/** An item's price on a page, in that page's currency. */
+export function priceOf(id: string, locale: Locale): number {
+  if (locale === "en") return GBP[id as ProductId | BundleId] ?? 0;
+  return CATALOG[id]?.price ?? 0;
+}
+
 export interface CartItem extends CartItemDef {
   name: string;
   meta: string;
@@ -179,6 +212,7 @@ export function getCatalog(locale: Locale): Record<string, CartItem> {
   for (const p of getProducts(locale)) {
     items[p.id] = {
       ...CATALOG[p.id],
+      price: p.price,
       name: p.name,
       meta: t.units.specs(p.burn, p.weight),
       alt: p.alt,
@@ -187,6 +221,7 @@ export function getCatalog(locale: Locale): Record<string, CartItem> {
   for (const b of getBundles(locale)) {
     items[b.id] = {
       ...CATALOG[b.id],
+      price: b.price,
       name: b.name,
       meta: b.meta,
       alt: b.alt,
@@ -195,13 +230,14 @@ export function getCatalog(locale: Locale): Record<string, CartItem> {
   return items;
 }
 
-/** 24 → „24,00 €“ (lt), "€24.00" (en).
+/** An amount in the page's currency: 24 → „24,00 €“ (lt), "£24.00" (en).
  *
  *  The Lithuanian format is kept exactly as it always was (no thousands
- *  separator). English leads with the symbol, as British shops write it. */
+ *  separator). The English page is a UK shop and leads with the pound
+ *  sign, as British shops write it. */
 export function eur(value: number, locale: Locale): string {
   if (locale === "en") {
-    return `€${value.toLocaleString(localeInfo.en.intl, {
+    return `£${value.toLocaleString(localeInfo.en.intl, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;

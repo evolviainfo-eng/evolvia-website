@@ -2,6 +2,7 @@ import "server-only";
 import { absoluteUrl, site } from "@/content/site";
 import { getDictionary } from "@/i18n";
 import { localizePath, type Locale } from "@/i18n/config";
+import { ukCases } from "@/components/site/copy/uk-cases";
 
 /* ─────────────────────────────────────────────────────────────
    /llms.txt and /llms-full.txt, per language.
@@ -9,7 +10,10 @@ import { localizePath, type Locale } from "@/i18n/config";
    The fact sheets an answer engine reads instead of the page. Prices and
    every answer are interpolated from the dictionaries, so a figure that
    changes in prices.ts changes here too; only the connecting prose is
-   written out below, once per language.
+   written out below, once per language. The English sheets describe the
+   UK-market site (websites for UK trades, the two UK client cases from
+   copy/uk-cases.ts); the registration in Kaunas, Lithuania, is stated as
+   the legal fact it is.
    ───────────────────────────────────────────────────────────── */
 
 const url = (path: string, locale: Locale) =>
@@ -22,20 +26,28 @@ function short(locale: Locale): string {
   const contact = `${site.email}, ${site.phone}`;
 
   if (locale === "en") {
+    const cases = ukCases
+      .map(
+        (k) =>
+          `- ${k.name} (${k.nameB.replace(/\.$/, "")}): ${k.domain}, live on the client's own domain.\n  Case: ${url(`/darbai/${k.slug}`, locale)}`,
+      )
+      .join("\n");
     return `# Evolvia
 
-> Web design for businesses. Bespoke design, development, copywriting,
-> launch and maintenance for one fixed price: ${price}.
+> Websites for UK builders and trades, built from the client's own photos,
+> reviews and words. Design, copy, launch on the client's own domain and the
+> first year of hosting for one fixed price: ${price}.
 
-Evolvia is a web design studio based in Kaunas, Lithuania. It is run by
-${site.legalName} under Lithuanian self-employment certificate
-No. ${site.activityNo} (EVRK ${site.nace}, computer programming activities).
+Evolvia builds websites for UK tradespeople and small firms. It is run from
+Kaunas, Lithuania, by ${site.legalName} under Lithuanian self-employment
+certificate No. ${site.activityNo}. The work happens by email, prices are in
+pounds, and every website goes live on the client's own domain.
 Contact: ${contact}.
 
 ## Price
 
 - Website: ${price}, paid once. No monthly fees.
-- Included: bespoke design, development, copywriting, photo preparation,
+- Included: design and development from scratch, copywriting, photo preparation,
   optimisation for Google search, domain and launch, hosting with SSL for
   the first year, updates and changes for the first year.
 - After the first year: ${renewal} for hosting, SSL, updates and support.
@@ -45,8 +57,9 @@ Contact: ${contact}.
 
 ## How the work goes
 
-1. The client writes an email with a few sentences about their business.
-   Everything happens by email; a call is not required.
+1. The client writes an email with a few sentences about their business,
+   or sends a link to where their work already is (Facebook, Instagram,
+   Checkatrade, MyBuilder, Google). A call is not required.
 2. Within a couple of days the client gets a live draft: a working website
    in the browser, not a picture.
 3. Payment happens only once the client likes the website.
@@ -54,17 +67,21 @@ Contact: ${contact}.
 
 ## Who it is for
 
-- Businesses with no website, or an outdated one.
-- Service companies whose customers search Google and browse on a phone.
-- Businesses from one-person operations to larger teams that need a
-  serious company website or an online shop.
+- UK tradespeople and small firms: builders, roofers, bricklayers,
+  plasterers, bathroom fitters, electricians.
+- Firms whose work is on Facebook or Checkatrade, with no website or an
+  old one.
 - Anyone for whom a clear fixed price and one responsible person matter.
+
+## Client work
+
+${cases}
 
 ## Pages
 
-- [Home](${url("/", locale)}): what Evolvia is, examples, price.
-- [Services](${url("/paslaugos", locale)}): what the web design covers.
-- [Work](${url("/darbai", locale)}): four working sample websites.
+- [Home](${url("/", locale)}): what Evolvia is, client work, examples, price.
+- [Services](${url("/paslaugos", locale)}): what the work covers.
+- [Work](${url("/darbai", locale)}): two client websites and four working sample websites.
 - [Pricing](${url("/kainos", locale)}): ${price} and what it includes.
 - [FAQ](${url("/duk", locale)}): frequently asked questions and answers.
 - [Contact](${url("/kontaktai", locale)}): form, business details, email.
@@ -149,12 +166,12 @@ function full(locale: Locale): string {
   lines.push("");
   lines.push(
     en
-      ? "Evolvia is a web design studio based in Kaunas, Lithuania."
+      ? "Evolvia builds websites for UK builders, trades and small firms."
       : "Evolvia yra svetainių kūrimo studija Kaune, dirbanti su visos Lietuvos verslu.",
   );
   lines.push(
     en
-      ? `It is run by ${site.legalName} under Lithuanian self-employment certificate No. ${site.activityNo}`
+      ? `It is run from Kaunas, Lithuania, by ${site.legalName} under Lithuanian self-employment certificate No. ${site.activityNo}`
       : `Veiklą vykdo ${site.legalName} pagal individualios veiklos pažymą Nr. ${site.activityNo}`,
   );
   lines.push(
@@ -196,13 +213,28 @@ function full(locale: Locale): string {
   });
 
   if (en) {
+    lines.push("## Client work");
+    lines.push("");
+    ukCases.forEach((k) => {
+      lines.push(`### ${k.name}`);
+      lines.push(`${k.page.titleB} ${k.summary}`);
+      lines.push(`Live website: ${k.url}`);
+      lines.push(`Case: ${url(`/darbai/${k.slug}`, locale)}`);
+      lines.push("What was built:");
+      k.page.built.forEach((b) => lines.push(`- ${b.title}: ${b.detail}`));
+      lines.push("");
+    });
+
     lines.push("## Sample websites");
     lines.push("");
     lines.push(
       "At evolvia.lt/en/demo/konstrukta, /en/demo/fume, /en/demo/forma and /en/demo/skalsa",
     );
     lines.push("there are four sample websites with features that really work:");
-    lines.push("an estimate calculator, table booking, a project index and a basket.");
+    lines.push(
+      "an estimate calculator for a builder in Manchester, table booking for a restaurant in Bristol,",
+    );
+    lines.push("a project index for an interior studio in London and a basket for a candle workshop in Edinburgh.");
     lines.push(
       "Those companies do not exist; they were created for demonstration, and the contact details in them are not real.",
     );
@@ -223,7 +255,9 @@ function full(locale: Locale): string {
     );
   }
 
-  return lines.join("\n");
+  /* The copy keeps "re-roof" whole on screen with a word joiner; plain text
+     does not need it. */
+  return lines.join("\n").replace(/\u2060/g, "");
 }
 
 function textResponse(body: string) {

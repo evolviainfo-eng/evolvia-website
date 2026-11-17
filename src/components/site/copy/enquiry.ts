@@ -99,7 +99,7 @@ export const enquiry = {
     validation: {
       nameMissing: "Please enter your name.",
       emailMissing: "Please enter your email address, so we can reply.",
-      emailInvalid: "This email address looks wrong. Please check it, e.g. name@business.com.",
+      emailInvalid: "This email address looks wrong. Please check it, e.g. name@yourbusiness.co.uk.",
       phoneInvalid: "This phone number looks wrong. You can leave it empty.",
       businessMissing: "Please enter your business name.",
       needMissing: "Please choose one option.",

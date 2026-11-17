@@ -113,14 +113,16 @@ const lt: HeroCopy = {
 };
 
 const en: HeroCopy = {
-  h1a: "Websites that look expensive.",
-  h1b: "See it live. Only then do you pay.",
-  sub: `Design, copy, code and launch for your business. ${gbp(EN.site)}, paid once.`,
+  h1a: "Websites for UK builders and trades.",
+  /* No-break spaces inside each sentence: the line may only break between
+     the two sentences (on a phone), never before "pay." */
+  h1b: "See\u00a0yours\u00a0live. Only\u00a0then\u00a0do\u00a0you\u00a0pay.",
+  sub: `Built from your own photos, reviews and words: design, copy and launch on your own domain, with the first year of hosting. ${gbp(EN.site)},\u00a0paid\u00a0once.`,
   works: "See the work",
   note: "This is the path to your website, from the first email to launch.",
   sr: `How it works: first an enquiry by email, then a live draft that you approve, then payment and launch on your domain, then maintenance. A website costs ${gbp(EN.site)} once, then ${gbp(EN.renewalPerYear)} a year from the second year, and the files stay yours.`,
   win: {
-    address: "your-domain.com",
+    address: "your-business.co.uk",
     railTitle: "The path to your website",
     steps: [
       { n: 1, label: "An enquiry by email", short: "Enquiry", desc: "You write a few sentences about what you do and the website you need." },
@@ -154,7 +156,7 @@ const en: HeroCopy = {
     launch: [
       { l: "Draft approved" },
       { l: "Payment", m: gbp(EN.site) },
-      { l: "Domain", chip: "your-domain.com", m: "connected" },
+      { l: "Domain", chip: "your-business.co.uk", m: "connected" },
       { l: "SSL certificate", m: "Valid" },
       { l: "Google Search Console", m: "Connected" },
       { l: "Website live" },

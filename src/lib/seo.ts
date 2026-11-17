@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl } from "@/content/site";
+import { absoluteUrl, pageLocales } from "@/content/site";
 import { getDictionary } from "@/i18n";
 import {
   defaultLocale,
@@ -16,15 +16,21 @@ const OG_IMAGE = {
 } as const;
 
 /** hreflang alternates for a language-neutral path: one entry per language
- *  plus x-default, which points at the Lithuanian original. */
+ *  the page exists in (content/site.ts, pageLocales), plus x-default, which
+ *  points at the Lithuanian original, only where that original exists. A
+ *  page in one language only lists itself and nothing that would 404. */
 export function languageAlternates(path: string): Record<string, string> {
+  const have = pageLocales(path);
   const languages: Record<string, string> = {};
   for (const locale of locales) {
+    if (!have.includes(locale)) continue;
     languages[localeInfo[locale].hreflang] = absoluteUrl(
       localizePath(path, locale),
     );
   }
-  languages["x-default"] = absoluteUrl(localizePath(path, defaultLocale));
+  if (have.includes(defaultLocale) && have.length > 1) {
+    languages["x-default"] = absoluteUrl(localizePath(path, defaultLocale));
+  }
   return languages;
 }
 
@@ -82,7 +88,7 @@ export function pageMetadata({
       url,
       siteName: "Evolvia",
       locale: localeInfo[locale].ogLocale,
-      alternateLocale: locales
+      alternateLocale: pageLocales(path)
         .filter((l) => l !== locale)
         .map((l) => localeInfo[l].ogLocale),
       type: "website",
@@ -98,7 +104,7 @@ export function pageMetadata({
 }
 
 /** Layout-level defaults: the title template, the site description and the
- *  share card, for pages that set nothing of their own. No canonical here —
+ *  share card, for pages that set nothing of their own. No canonical here:
  *  a canonical inherited from the layout would point every page that forgot
  *  its own at the home page. */
 export function rootMetadata(locale: Locale): Metadata {

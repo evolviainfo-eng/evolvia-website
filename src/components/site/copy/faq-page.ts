@@ -61,8 +61,8 @@ const en: FaqPageCopy = {
     {
       id: "pradzia",
       title: "Before you start",
-      note: "Who it is for, what we need from you and when you see the site.",
-      items: [8, 4, 2, 3],
+      note: "Who it is for, where we work from, what we need from you and when you see the site.",
+      items: [8, 9, 4, 2, 3],
     },
     {
       id: "prieziura",

@@ -1,0 +1,43 @@
+/* UK client work: the Minerda band's stage (Minerda.module.css), twice.
+   Only what differs lives here: the space between the two clients and the
+   mirrored second stage, where the devices come first and the captions sit
+   at the wrap's right edge. The phone keeps the window's right corner: on
+   the left corner it would cover the roofer's headline, which sits at the
+   bottom left of their home page. */
+
+.client + .client {
+  margin-top: 168px;
+}
+
+.name {
+  color: var(--fg);
+}
+
+@media (min-width: 1024px) {
+  .mirror {
+    grid-template-columns: minmax(0, 1fr) 260px;
+    padding-left: var(--gutter);
+    padding-right: max(var(--gutter), calc((100% - 1240px) / 2 + var(--gutter)));
+  }
+  .mirror > :first-child {
+    order: 2;
+  }
+}
+
+@media (min-width: 1024px) and (max-width: 1239px) {
+  .mirror {
+    grid-template-columns: minmax(0, 1fr) 232px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .client + .client {
+    margin-top: 120px;
+  }
+}
+
+@media (max-width: 860px) {
+  .client + .client {
+    margin-top: 96px;
+  }
+}

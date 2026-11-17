@@ -2,6 +2,13 @@ import type { Locale } from "@/i18n/config";
 import { getFumeCopy } from "./copy";
 import { Btn, Frame, H2, HAIRLINE, Label, Note, RULE, Rule, UI } from "./Type";
 
+/** The sample phone and email on each page. The UK number is from Ofcom's
+ *  range reserved for drama, so it can never ring a real line. */
+const CONTACT: Record<Locale, { tel: string; phone: string; email: string }> = {
+  lt: { tel: "+37060000000", phone: "+370 600 00000", email: "labas@fume.demo" },
+  en: { tel: "+441174960000", phone: "0117 496 0000", email: "hello@fume.demo" },
+};
+
 /** The last section of the page: where to find Fumé and when it is open.
  *
  *  Deliberately not a footer. The page is already closed by Evolvia's demo
@@ -13,6 +20,7 @@ import { Btn, Frame, H2, HAIRLINE, Label, Note, RULE, Rule, UI } from "./Type";
  *  phone and the email). No street or house number on purpose. */
 export function ContactFooter({ locale }: { locale: Locale }) {
   const { footer: copy, space } = getFumeCopy(locale);
+  const contact = CONTACT[locale];
 
   return (
     <section
@@ -92,12 +100,12 @@ export function ContactFooter({ locale }: { locale: Locale }) {
           </div>
 
           <div className="mt-10 flex flex-col items-start gap-x-8 gap-y-4 border-t pt-8 sm:flex-row sm:items-center" style={{ borderColor: RULE }}>
-            <Btn href="tel:+37060000000" className="max-sm:w-full">+370 600 00000</Btn>
+            <Btn href={`tel:${contact.tel}`} className="max-sm:w-full">{contact.phone}</Btn>
             <a
-              href="mailto:labas@fume.demo"
+              href={`mailto:${contact.email}`}
               className={`${UI} fume-link inline-flex min-h-11 items-center break-words text-[1rem] text-[#efe7dc] underline decoration-[rgba(184,121,74,0.6)] underline-offset-[6px] transition-colors duration-300 hover:decoration-[#efe7dc]`}
             >
-              labas@fume.demo
+              {contact.email}
             </a>
           </div>
           <Note className="mt-4">{copy.badge}</Note>

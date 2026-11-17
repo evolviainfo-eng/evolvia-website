@@ -46,7 +46,7 @@ const en: NotFoundCopy = {
   indexTitle: "Where next",
   index: [
     { path: "/paslaugos", label: "Services", note: "What a website includes" },
-    { path: "/darbai", label: "Work", note: "Minerda and four examples" },
+    { path: "/darbai", label: "Work", note: "Two client websites and four examples" },
     { path: "/kainos", label: "Pricing", note: `${gbp(PRICES_GBP.site)}, paid once` },
     { path: "/duk", label: "FAQ", note: "Common questions" },
     { path: "/kontaktai", label: "Contact", note: "Enquiry and business details" },

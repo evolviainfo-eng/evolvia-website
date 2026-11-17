@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
 import { LANG_STORAGE_KEY, localizePath } from "@/i18n/config";
-import { site } from "@/content/site";
+import { pathIn, site } from "@/content/site";
 import { chrome } from "./copy/chrome";
 
 /* Links are plain <a>: every page is a full load, so the page motion and
@@ -22,14 +22,16 @@ export function EnquiryLink({ className, children }: { className?: string; child
   );
 }
 
-/** The same page in the other language. Remembers the choice for "/". */
+/** The same page in the other language, or that language's work page when
+ *  the page exists in one language only (a client case: content/site.ts,
+ *  pathIn). Remembers the choice for "/". */
 function LangLink({ path, className }: { path: string; className: string }) {
   const locale = useLocale();
   const o = chrome[locale].other;
   return (
     <a
       className={className}
-      href={localizePath(path, o.lang)}
+      href={localizePath(pathIn(path, o.lang), o.lang)}
       hrefLang={o.lang}
       lang={o.lang}
       aria-label={`${o.code}, ${o.label}`}

@@ -5,16 +5,20 @@ import type { KonstruktaCopy } from "@/i18n/dictionaries/lt/konstrukta";
    enforces it). British spelling, the same short and plain voice, no em
    dashes.
 
-   Place and street names keep their Lithuanian spelling. Prices stay in
-   euros with the same figures as the Lithuanian page; only the format
-   changes (symbol first, comma grouping).
+   The English page speaks to the UK, so the same fictional firm is a
+   builder in Manchester working across Greater Manchester: UK places and
+   project names, UK planning and Building Regulations terms, prices in
+   pounds. The calculator's rates in pounds per m² live in Estimator.tsx
+   next to the euro ones. The phone number is from Ofcom's range reserved
+   for drama, so it can never ring a real line. Floor areas stay in m²,
+   as UK quotes give them.
    ───────────────────────────────────────────────────────────── */
 
 export const konstruktaEn: KonstruktaCopy = {
   meta: {
-    title: "Konstrukta: construction company in Kaunas",
+    title: "Konstrukta: building contractor in Manchester",
     description:
-      "Demo website: a general contractor with a working estimate calculator. The company is fictional, the website is real.",
+      "Demo website: a building contractor in Manchester with a working estimate calculator. The company is fictional, the website is real.",
   },
 
   objectTypes: {
@@ -42,7 +46,7 @@ export const konstruktaEn: KonstruktaCopy = {
     flank: "Timber roof trusses seen from below against a blue sky",
     phases: "A builder tying a reinforcement mesh before the concrete pour",
     svcFrame: "A timber house frame with scaffolding against a blue sky",
-    svcMasonry: "A mason laying a block on mortar",
+    svcMasonry: "A bricklayer laying a block on mortar",
     svcFacade: "A renewed brick façade and roof edge against the sky",
     svcInterior: "A bright finished living room with oak floors",
   },
@@ -54,26 +58,29 @@ export const konstruktaEn: KonstruktaCopy = {
 
   hero: {
     alt: "A finished two-storey house with timber cladding and large windows under a blue sky",
-    eyebrow: "General contractor · Kaunas",
+    eyebrow: "Building contractor · Manchester",
     title: ["We build", "what lasts."],
-    lead: "Timber-frame and masonry construction, renovation, interior finishing. One contractor, one schedule, from excavation to the completion certificate.",
+    lead: "Timber-frame and masonry builds, renovation, interior finishing. One contractor, one schedule, from groundworks to the completion certificate.",
     primary: "Get an estimate",
     secondary: "See our projects",
-    facts: ["Since 2009", "Kaunas County", "40 projects", "Team of 12"],
+    /* "Manchester", not "Greater Manchester": the longer name breaks onto
+       two lines in the phone hero at 360px. The service area is spelled
+       out in the company facts and the contact lead. */
+    facts: ["Since 2009", "Manchester", "40 projects", "Team of 12"],
   },
 
   company: {
     label: "Company",
     title: "One team, one point of responsibility.",
-    lead: "Konstrukta has been building in Kaunas since 2009. We take on each project as the general contractor: we draw up the schedule, hire the subcontractors and answer for it ourselves if anything goes off track. The client has one number to call and one person who knows the whole project.",
+    lead: "Konstrukta has been building in Manchester since 2009. We take on each project as the main contractor: we draw up the schedule, hire the subcontractors and answer for it ourselves if anything goes off track. The client has one number to call and one person who knows the whole project.",
     facts: [
       ["Founded", "2009"],
-      ["Legal form", "Limited company (UAB)"],
-      ["Activity", "General contracting"],
-      ["Service area", "Kaunas · 60 km radius"],
+      ["Legal form", "Limited company"],
+      ["Activity", "Main contracting"],
+      ["Service area", "Greater Manchester"],
       ["Team", "12 permanent staff"],
       ["Projects since 2009", "40"],
-      ["Structural warranty", "5 years"],
+      ["Workmanship guarantee", "5 years"],
       ["Site visit", "Free"],
     ],
     alt: "An exposed concrete column and cantilevered slab against a pale sky",
@@ -86,7 +93,7 @@ export const konstruktaEn: KonstruktaCopy = {
     title: "Four areas, not a ‘we can do that too’ among them.",
     lead: "We only take on work that our own crew or a tried and tested subcontractor can do. A shorter list means fewer surprises in the schedule.",
     alt: "A timber house frame with scaffolding on a building site",
-    caption: "Frame · Ringaudai · 11 working days to a weathertight shell",
+    caption: "Frame · Marple · 11 working days to a weathertight shell",
     items: [
       {
         no: "01",
@@ -97,14 +104,14 @@ export const konstruktaEn: KonstruktaCopy = {
       {
         no: "02",
         title: "Masonry construction",
-        body: "Expanded clay block and clay brick walls with in-situ concrete floor slabs. Heavier and slower, but built to last a century.",
-        specs: ["Expanded clay block", "In-situ slab", "A++ rated"],
+        body: "Brick and block cavity walls with concrete floors. Heavier and slower, but built to last a century.",
+        specs: ["Brick and block", "Insulated cavity", "EPC A"],
       },
       {
         no: "03",
         title: "Renovation and façades",
-        body: "Insulating older houses, rendered and ventilated façade systems, roof replacement. We start with a thermal image, not a catalogue.",
-        specs: ["Render system", "Ventilated façade", "Thermal imaging survey"],
+        body: "Insulating older houses, rendered and rainscreen façades, re-roofing. We start with a thermal image, not a catalogue.",
+        specs: ["Render system", "Rainscreen cladding", "Thermal imaging survey"],
       },
       {
         no: "04",
@@ -121,7 +128,7 @@ export const konstruktaEn: KonstruktaCopy = {
     lead: "Each entry shows what actually matters: area, year, duration and the one technical factor that shaped the solution.",
     items: {
       ringaudai: {
-        title: "Detached house, Ringaudai",
+        title: "Detached house, Marple",
         body: "A timber-frame house with a half-sunken terrace. The plot has a 2.4 m fall, so the foundations were stepped and no soil had to be taken off site.",
         alt: "A detached house with dark timber cladding and a pitched roof",
         specs: [
@@ -133,7 +140,7 @@ export const konstruktaEn: KonstruktaCopy = {
         ],
       },
       domeikava: {
-        title: "House with panoramic windows, Domeikava",
+        title: "House with full-height glazing, Hale",
         body: "A masonry house with a south wall that is almost entirely glass. The floor slab is cast in situ, as nothing else would have carried the 4.8 m span over the living room.",
         alt: "A modern brick house with large windows and a lawn",
         specs: [
@@ -145,7 +152,7 @@ export const konstruktaEn: KonstruktaCopy = {
         ],
       },
       aleksotas: {
-        title: "Office building, Kaunas, Aleksotas",
+        title: "Office building, Ancoats, Manchester",
         body: "A three-storey commercial building for small businesses. The façade is exposed concrete, so the formwork was bought new rather than hired.",
         alt: "An office building: exposed concrete and a pale façade with timber shutters",
         specs: [
@@ -157,7 +164,7 @@ export const konstruktaEn: KonstruktaCopy = {
         ],
       },
       garliava: {
-        title: "In-situ floor slabs, Garliava",
+        title: "In-situ floor slabs, Salford",
         body: "Structural work on another contractor's site. Poured in three stages, each in a single day, so there are no cold joints.",
         alt: "An in-situ concrete frame with floor slabs, photographed from below",
         specs: [
@@ -185,8 +192,8 @@ export const konstruktaEn: KonstruktaCopy = {
       },
       {
         no: "02",
-        title: "Design and permits",
-        body: "Technical design, utility approvals, the building permit. We handle the paperwork; all the client has to do is sign.",
+        title: "Design and approvals",
+        body: "Drawings, planning permission, Building Regulations approval, utility connections. We handle the paperwork; all the client has to do is sign.",
         time: "4-8 weeks",
       },
       {
@@ -204,7 +211,7 @@ export const konstruktaEn: KonstruktaCopy = {
       {
         no: "05",
         title: "Finishing and handover",
-        body: "Interior finishing, tidied grounds, the completion certificate, the keys and a folder with the declarations for every material used.",
+        body: "Interior finishing, tidied grounds, the completion certificate, the keys and a folder with the certificates for every material used.",
         time: "6-10 weeks",
       },
     ],
@@ -221,7 +228,7 @@ export const konstruktaEn: KonstruktaCopy = {
     works: {
       pamatai: {
         label: "Foundations",
-        note: "Excavation, foundation, waterproofing",
+        note: "Excavation, foundations, damp-proofing",
       },
       karkasas: {
         label: "Frame and walls",
@@ -255,24 +262,24 @@ export const konstruktaEn: KonstruktaCopy = {
     resultTitle: "Preliminary estimate",
     from: "from",
     to: "to",
-    emptyTotal: "€ -",
+    emptyTotal: "£ -",
     emptyPrompt: "Tick at least one work package.",
     groups: (n) => (n === 1 ? "1 work package" : `${n} work packages`),
     breakdown: "Breakdown",
-    breakdownUnit: "Your project, €/m²",
+    breakdownUnit: "Your project, £/m²",
     breakdownEmpty:
       "No work package is ticked, so the estimate has no lines yet. Tick one on the left and the range appears straight away.",
     finishNone: "-",
     finishNotIncluded: "Not included",
     disclaimer:
-      "Rates include VAT. The exact price comes after a site visit and a review of the technical design. The figure does not include external works, furniture or design fees.",
+      "Rates include VAT where it applies. The exact price comes after a site visit and a look at the drawings. The figure does not include external works, furniture or design fees.",
     cta: "Get an exact quote",
     ctaDisabledNote: "Tick a work package to continue",
     ctaNote: "Details carry over to the enquiry form",
-    /** "84,200" → "€84,200"; "84,200-128,400" → "€84,200-128,400". */
-    price: (amount) => `€${amount}`,
-    /** "180-260" → "€180-260/m²". */
-    pricePerM2: (amount) => `€${amount}/m²`,
+    /** "262,800" → "£262,800"; "262,800-401,400" → "£262,800-401,400". */
+    price: (amount) => `£${amount}`,
+    /** "220-320" → "£220-320/m²". */
+    pricePerM2: (amount) => `£${amount}/m²`,
     message: (d) =>
       [
         `Property type: ${d.type}`,
@@ -305,7 +312,7 @@ export const konstruktaEn: KonstruktaCopy = {
       truss: {
         alt: "Roof trusses seen from inside",
         caption:
-          "Trusses at 600 mm centres, C24 timber, treated with preservative while still in the warehouse.",
+          "Trusses at 600 mm centres, C24 timber, treated with preservative while still in the yard.",
       },
       scaffold: {
         alt: "Scaffolding against a building façade at dusk",
@@ -318,19 +325,18 @@ export const konstruktaEn: KonstruktaCopy = {
   contact: {
     label: "Contact",
     title: "We start with a site visit, not a contract.",
-    lead: "We visit plots and buildings in Kaunas and within a 60 km radius, free of charge. After the visit you get an itemised quote and a realistic schedule.",
+    lead: "We visit plots and buildings across Greater Manchester, free of charge. After the visit you get an itemised quote and a realistic schedule.",
     tag: "Sample contact details",
     details: [
-      ["Phone", "+370 600 00000"],
+      ["Phone", "0161 496 0000"],
       ["Email", "info@konstrukta.demo"],
-      ["Address", "Savanorių pr. 000, Kaunas"],
-      ["Company code", "000 000 000"],
-      ["VAT number", "LT000000000"],
+      ["Company number", "00000000"],
+      ["VAT number", "GB 000 0000 00"],
     ],
     hoursTitle: "Working hours",
     hours: [
-      ["Mon-Thu", "8:00-17:00"],
-      ["Fri", "8:00-15:00"],
+      ["Mon-Thu", "8am-5pm"],
+      ["Fri", "8am-3pm"],
       ["Sat-Sun", "Closed"],
     ],
     note: "Calls are answered by the site manager, not a receptionist. If you can't get through, it means we're up on a roof. Send us a message and we'll call you back the same day.",
@@ -347,7 +353,7 @@ export const konstruktaEn: KonstruktaCopy = {
     areaLabel: "Area, m²",
     messageLabel: "Your project",
     messagePlaceholder:
-      "Plot, timeline, what you already have (plans, permit, estimate)…",
+      "Plot, timeline, what you already have (drawings, planning permission, a quote)…",
     submit: "Send enquiry",
     demoNote: "Demo form: nothing is sent anywhere.",
     sentEyebrow: "Enquiry prepared",
@@ -359,6 +365,6 @@ export const konstruktaEn: KonstruktaCopy = {
 
   footer: {
     backToTop: "Back to top",
-    contacts: "Sample contact details · +370 600 00000 · info@konstrukta.demo",
+    contacts: "Sample contact details · 0161 496 0000 · info@konstrukta.demo",
   },
 };

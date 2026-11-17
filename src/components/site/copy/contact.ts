@@ -106,7 +106,7 @@ export const contact = {
         },
         {
           term: "Your rights",
-          body: "You can access, correct or delete your data, or object to its processing. Just write to us. If you are not happy with the reply, you can complain to the State Data Protection Inspectorate of Lithuania (vdai.lrv.lt).",
+          body: "You can access, correct or delete your data, or object to its processing. Just write to us. If you are not happy with the reply, you can complain to the State Data Protection Inspectorate of Lithuania (vdai.lrv.lt). If you are in the UK, you can also complain to the Information Commissioner's Office (ico.org.uk).",
         },
         {
           term: "Visitor statistics",

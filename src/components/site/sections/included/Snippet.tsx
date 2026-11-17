@@ -3,14 +3,19 @@
 import { useRef } from "react";
 import { useScene } from "@/components/site/ui/scene";
 import { typeText } from "@/components/site/ui/fx";
+import { useLocale } from "@/i18n/LocaleProvider";
+import { included } from "../../copy/included";
 import s from "../Included.module.css";
 
-/* Cell 3: one search result for minerda.lt, large. The real title types
-   in, then the real description rises in (opacity and 8 px, no blur).
-   No address, no footer. Runs once and holds. */
+/* Cell 3: one real search result, large, in the client's own words:
+   minerda.lt on the Lithuanian site, giltedgedbathrooms.co.uk on the
+   English one (copy/included.ts, snippet). The real title types in, then
+   the real description rises in (opacity and 8 px, no blur). No address,
+   no footer. Runs once and holds. */
 
 export function Snippet() {
   const ref = useRef<HTMLDivElement>(null);
+  const c = included[useLocale()].snippet;
 
   useScene(
     ref,
@@ -26,10 +31,10 @@ export function Snippet() {
   );
 
   return (
-    <div ref={ref} className={`${s.card} ${s.snip}`} aria-hidden="true" lang="lt">
+    <div ref={ref} className={`${s.card} ${s.snip}`} aria-hidden="true" lang={c.lang}>
       <div className={s.snipHead}>
         <span className={s.fav} />
-        <span>minerda.lt</span>
+        <span>{c.host}</span>
         <svg className={s.kebab} viewBox="0 0 3 13">
           <circle cx="1.5" cy="1.5" r="1.2" />
           <circle cx="1.5" cy="6.5" r="1.2" />
@@ -37,10 +42,10 @@ export function Snippet() {
         </svg>
       </div>
       <p className={s.snipTitle} data-title>
-        Minerda | Įlenkimų šalinimas be dažymo Kaune
+        {c.title}
       </p>
       <p className={s.snipDesc} data-desc>
-        Meninis lyginimas (PDR) be dažymo, kėbulo poliravimas ir keraminė nanodanga.
+        {c.desc}
       </p>
     </div>
   );

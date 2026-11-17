@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "name": "ignite",
+  "poster": "/demo/skalsa/film/ignite/poster.jpg?v=af00fdbe80",
+  "d": {
+    "count": 120,
+    "width": 1600,
+    "height": 900,
+    "path": "/demo/skalsa/film/ignite/d",
+    "ext": "webp",
+    "pad": 4,
+    "bytes": 1044410,
+    "rev": "af00fdbe80",
+    "poster": "/demo/skalsa/film/ignite/poster.jpg?v=af00fdbe80",
+    "blur": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAACQBQCdASowABwAPt1aoU2opSMiNVv8ARAbiWIAwrOmgzSHMyz1KhZ4NV5XzsgpVi/wtyZzAAD+9CPD95vZma/ucRQfKLw+eTY2SLPBjBTtIPgS95D8nF1UjCILyOQyqeZ/pDSUGCP0Lv+CxlZWxwY1zoNWIIeLKxf2QHwjWOJh0hwA",
+    "source": {
+      "file": "skalsa-ignite.mp4",
+      "trim": null,
+      "crop": null,
+      "frames": 138,
+      "fps": 25,
+      "quality": 70,
+      "keyQuality": 85
+    }
+  },
+  "m": {
+    "count": 120,
+    "width": 720,
+    "height": 1280,
+    "path": "/demo/skalsa/film/ignite/m",
+    "ext": "webp",
+    "pad": 4,
+    "bytes": 984576,
+    "rev": "f2e0f778b6",
+    "poster": "/demo/skalsa/film/ignite/poster-m.jpg?v=f2e0f778b6",
+    "blur": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAAAQBgCdASobADAAPu1sqlAppiOiqrgMATAdiWQAnTK5A2vMcohpfw5wwW4fzvfNyl35VH/XCfpyhAAA/uc0bAzv5kx5sFq/jf7Jxq1FTis0OwrUyd1/Kdy2N4bo+vm0rmeRw1Vdiw2/eE2xH3r/svJ0SN+Ai1S+oRCWFK2h8jf4awWb5haY5a0YvDvMJSBPopaRCf2u4F88twAA",
+    "source": {
+      "file": "skalsa-ignite.mp4",
+      "trim": null,
+      "crop": {
+        "x": 1233,
+        "y": 0,
+        "w": 1216,
+        "h": 2160
+      },
+      "frames": 138,
+      "fps": 25,
+      "quality": 70,
+      "keyQuality": 85
+    }
+  }
+}
