@@ -46,7 +46,7 @@ export const sitePages: ReadonlyArray<{ path: string; locales: readonly Locale[]
   { path: "/darbai", locales },
   { path: "/darbai/minerda", locales: ["lt"], noindex: true },
   { path: "/darbai/gilt-edged-bathrooms", locales: ["en"] },
-  { path: "/darbai/arch-roofing", locales: ["en"] },
+  { path: "/darbai/af-building-solutions", locales: ["en"] },
   { path: "/kainos", locales },
   { path: "/duk", locales },
   { path: "/kontaktai", locales },

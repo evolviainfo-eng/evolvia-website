@@ -13,7 +13,7 @@ const priorities: Record<string, number> = {
   "/duk": 0.7,
   "/kontaktai": 0.7,
   "/darbai/gilt-edged-bathrooms": 0.8,
-  "/darbai/arch-roofing": 0.8,
+  "/darbai/af-building-solutions": 0.8,
 };
 
 /** Every indexable page in each language it exists in (content/site.ts,

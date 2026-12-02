@@ -3,22 +3,16 @@
    /en/darbai (pages/Work.tsx), the two case pages (pages/ClientCase.tsx),
    the search cell on the home page, /en/paslaugos and /en/llms*.txt. Two
    real clients, live on their own .co.uk domains: a dark, gold-edged
-   bathroom company and a bright, plain-spoken roofer.
+   bathroom company and a bright, plain-spoken bricklayer.
 
    Facts only, each from the client's own facts file:
-   ~/Desktop/code/giltedged/facts.json and ~/Desktop/code/arch-roofing/facts.json,
+   ~/Desktop/code/giltedged/facts.json and ~/Desktop/code/af-building-solutions/brief.json,
    and from the live sites themselves (page titles and descriptions, the
-   project pages in the sitemap, the counts in the galleries: 648 distinct
-   photos in all, 184 of them new roofs (677 entries, but 29 photos sit
-   in two services); four before and after pairs on the Gilt
-   Edged project pages; fifteen places in the roofer's area list). The
-   bungalow re-roof is given no stage count: its page indexes six stages
-   and shows seven. No metric appears that nobody measured, no dates and
-   no durations, and no client phone number or street address is written
-   out.
-
-   "re-roof" carries a word joiner (\u2060) after the hyphen so a phone
-   never breaks it across lines; Geist has no non-breaking hyphen glyph.
+   project pages in the sitemap, the counts on the pages: four before and
+   after pairs on the Gilt Edged project pages; three before and after
+   pairs and seven job pages on afbuildingsolutions.co.uk). No metric
+   appears that nobody measured, no dates and no durations, and no client
+   phone number or street address is written out.
 
    Screenshots: public/site/cases/, captured from the live sites at
    1440x900 DPR 2 and 390x844 DPR 3, true downscale, no upscaling. */
@@ -26,7 +20,7 @@
 export type Shot = { src: string; width: number; height: number; alt: string };
 
 export type UkCase = {
-  slug: "gilt-edged-bathrooms" | "arch-roofing";
+  slug: "gilt-edged-bathrooms" | "af-building-solutions";
   domain: string;
   url: string;
   name: string;
@@ -40,8 +34,7 @@ export type UkCase = {
   /** Four short facts under the case on /darbai. */
   facts: ReadonlyArray<{ a: string; b: string }>;
   /** The home page's real <title> and meta description, as a search engine
-   *  reads them (fetched from the live site). The roofer's description
-   *  stops before its last sentence, the phone number. */
+   *  reads them (fetched from the live site). */
   search: { title: string; description: string };
   desktop: Shot;
   phone: Shot;
@@ -57,7 +50,7 @@ export type UkCase = {
     brief: { titleA: string; titleB: string; lead: string };
     built: ReadonlyArray<{ title: string; detail: string }>;
     /** `path` is what the address bar shows; `href`, where it differs, is
-     *  the link (the roofer's galleries open from the services list). */
+     *  the link (the bricklayer's before and after sits on the home page). */
     pages: ReadonlyArray<{ key: string; path: string; href?: string; shot: Shot; caption: string }>;
     pagesLead: string;
   };
@@ -151,88 +144,88 @@ export const ukCases: readonly UkCase[] = [
     },
   },
   {
-    slug: "arch-roofing",
-    domain: "archroofingservices.co.uk",
-    url: "https://www.archroofingservices.co.uk",
-    name: "Arch Roofing Services",
-    nameA: "Arch Roofing Services.",
-    nameB: "Hull and the East Riding.",
-    label: "Client work, Hull",
+    slug: "af-building-solutions",
+    domain: "afbuildingsolutions.co.uk",
+    url: "https://www.afbuildingsolutions.co.uk",
+    name: "A F Building Solutions",
+    nameA: "A F Building Solutions.",
+    nameB: "Whitworth, Rochdale and Rossendale.",
+    label: "Client work, Whitworth",
     summary:
-      "A family-run roofer with over 21 years on roofs. A bright, direct website where every service opens its own gallery of real job photos, and one re-\u2060roof is shown start to finish.",
+      "Andy Foster, a fully qualified bricklayer who lays the bricks himself. A bright, plain website: his finished work full screen, before and after from his own phone, and every recent job on a page of its own.",
     captions: [
-      { a: "648 job photos, sorted by service.", b: "New roofs, flat roofs, chimneys, leadwork, gutters and repairs: each service opens only its own photos." },
-      { a: "One bungalow, start to finish.", b: "A full re-\u2060roof photographed from the scaffold at every stage." },
-      { a: "Reviews in the customers' words.", b: "From Google and Checkatrade, quoted as the customers wrote them." },
-      { a: "Hull and the East Riding, by name.", b: "The towns the jobs come from, listed on the page." },
+      { a: "Before and after, from his own phone.", b: "Drag the line: two windows in a stone wall become one wide sliding door." },
+      { a: "Seven recent jobs, each with a page.", b: "From a garage extension in Lobden to a retaining wall in Syke, built to an engineer's drawing." },
+      { a: "How a job runs, in customers' words.", b: "Every step quoted from a recommendation on his Facebook page." },
+      { a: "A quote form that takes photos.", b: "Up to six photos of the space, so Andy can price the job before he comes out." },
     ],
     facts: [
-      { a: "648 job photos.", b: "Sorted by service, from new roofs to gutters." },
-      { a: "One re-\u2060roof, start to finish.", b: "Every stage, from the scaffold up." },
-      { a: "Reviews, word for word.", b: "From Google and Checkatrade." },
-      { a: "The area by name.", b: "Hull and fourteen towns and villages around it." },
+      { a: "Three before and after pairs.", b: "From Andy's own phone, drag to compare." },
+      { a: "Seven job pages.", b: "Extensions, walls, paving and gardens." },
+      { a: "Reviews, word for word.", b: "From his Facebook recommendations." },
+      { a: "Quotes with photos.", b: "Up to six photos with every enquiry." },
     ],
     search: {
-      title: "Arch Roofing Services · Roofers in Hull and the East Riding",
+      title: "A F Building Solutions | Bricklayer and builder in Whitworth, Rochdale and Rossendale",
       description:
-        "Family-run roofers in Hull with over 21 years on roofs: new roofs, flat roofs, chimneys, leadwork, fascias and gutters, repairs and storm damage. Free, no-obligation quote.",
+        "Andy Foster, a fully qualified bricklayer in Whitworth. Extensions, garage conversions, stonework, porches, driveways, patios, walls, decking and fencing across Whitworth, Rochdale and Rossendale. Free quotes.",
     },
     desktop: {
-      src: "/site/cases/arch-top.webp",
+      src: "/site/cases/af-top.webp",
       width: 1680,
       height: 1050,
-      alt: "archroofingservices.co.uk on a computer: roofing in Hull and the East Riding",
+      alt: "afbuildingsolutions.co.uk on a computer: extensions, driveways and garden builds in Whitworth",
     },
-    phone: { src: "/site/cases/arch-top-m.webp", width: 600, height: 1298, alt: "archroofingservices.co.uk on a phone" },
+    phone: { src: "/site/cases/af-top-m.webp", width: 600, height: 1298, alt: "afbuildingsolutions.co.uk on a phone" },
     page: {
-      metaTitle: "Arch Roofing Services: a website for a roofer in Hull",
+      metaTitle: "A F Building Solutions: a website for a bricklayer in Whitworth",
       metaDescription:
-        "How Arch Roofing Services in Hull got a website: 648 of their own job photos sorted by service, a re-roof shown stage by stage, reviews in the customers' words, live on archroofingservices.co.uk.",
-      titleA: "Arch Roofing Services.",
-      titleB: "A\u00a0website for a roofer in Hull.",
-      lead: "A family-run roofing firm with over 21 years on roofs. A bright, direct website where every service opens its own gallery of real job photos, and one re-\u2060roof is shown from the scaffold going up to the finished roof.",
-      heroCaption: "The home page: one of their own roofs, from the scaffold, with the phone number one tap away.",
+        "How A F Building Solutions in Whitworth got a website: before and after from Andy's own phone, seven recent jobs on pages of their own, a quote form that takes photos, live on afbuildingsolutions.co.uk.",
+      titleA: "A F Building Solutions.",
+      titleB: "A\u00a0website for a bricklayer in Whitworth.",
+      lead: "Andy Foster is a self-employed, fully qualified bricklayer who does the work himself. A bright, plain website: his finished work full screen, before and after from his own phone, and every recent job on a page of its own.",
+      heroCaption: "The home page: a finished rear extension, with the quote and the phone number one tap away.",
       facts: [
-        { k: "Client", v: "Arch Roofing Services" },
-        { k: "Business", v: "Roofs, chimneys, leadwork and gutters" },
-        { k: "Area", v: "Hull and the East Riding" },
-        { k: "Website", v: "archroofingservices.co.uk", href: "https://www.archroofingservices.co.uk" },
+        { k: "Client", v: "A F Building Solutions" },
+        { k: "Business", v: "Extensions, driveways, walls and gardens" },
+        { k: "Area", v: "Whitworth, Rochdale and Rossendale" },
+        { k: "Website", v: "afbuildingsolutions.co.uk", href: "https://www.afbuildingsolutions.co.uk" },
       ],
       brief: {
         titleA: "The brief.",
-        titleB: "Hundreds of photos, nowhere to show them.",
-        lead: "Steve Greenham and his team re-roof houses, fix leaks, rebuild chimneys and fit gutters across Hull. Years of jobs were on Facebook and Checkatrade, hundreds of photos and dozens of reviews, but scattered. The website had to put the right photos next to the right service.",
+        titleB: "Finished work, shown properly.",
+        lead: "Andy builds extensions, porches, driveways, walls and gardens around Whitworth, and brings in local firms he already builds with for roofs, plastering and windows. His photos and his customers' recommendations were on Facebook. The website had to show the finished work and make asking for a quote easy.",
       },
       built: [
         {
-          title: "A gallery for every service",
+          title: "Before and after, from his phone",
           detail:
-            "648 of the company's own job photos, sorted into new roofs, flat roofs, chimneys, leadwork, gutters, repairs and more. Each service opens only its own.",
+            "Three pairs photographed before and after the work: a window opened into a sliding door, communal steps rebuilt, an old back wall turned into bifold doors. Drag the line across.",
         },
-        { title: "One job, start to finish", detail: "A bungalow re-\u2060roof photographed at every stage, from the scaffold going up to the finished roof." },
         {
-          title: "Job pages",
-          detail: "The bungalow re-\u2060roof, a conservatory roof made solid and a new roof by the church, each on its own page.",
+          title: "A page for every recent job",
+          detail: "A garage extension in Lobden, a retaining wall in Syke, a porch and block-paved front, a repoint in York stone and three more, each on its own page.",
         },
-        { title: "Before and after", detail: "A drag slider on a real roof, before and after the work." },
-        { title: "Reviews in the customers' words", detail: "Quoted from Google and Checkatrade, with links to read the rest." },
-        { title: "The area by name", detail: "The Hull and East Riding towns the jobs come from, listed on the page." },
-        { title: "Launched on their domain", detail: "archroofingservices.co.uk, with SSL, a sitemap and structured data for search." },
+        { title: "The services, plainly", detail: "Extensions, driveways and gardens, each with the work it covers and a photo of its own." },
+        { title: "The firms he builds with", detail: "The roofer, the plasterer and the window fitter Andy brings in, each named with the job they did." },
+        { title: "How a job runs", detail: "Four steps, from the first visit to clearing up, each quoted from a customer's recommendation." },
+        { title: "A quote form with photos", detail: "Name, postcode, the job and up to six photos, with WhatsApp and the phone number beside it." },
+        { title: "Launched on his domain", detail: "afbuildingsolutions.co.uk, with SSL, a sitemap and structured data for search." },
       ],
-      pagesLead: "The services list opens the photos, and the bigger jobs have pages of their own.",
+      pagesLead: "The before and after sits on the home page, and every recent job has a page of its own.",
       pages: [
         {
-          key: "gallery",
+          key: "before-after",
           path: "/",
-          href: "/#services",
-          shot: { src: "/site/cases/arch-gallery.webp", width: 1500, height: 938, alt: "The new roofs gallery on archroofingservices.co.uk: 184 photos from their own jobs" },
-          caption: "New roofs and re-\u2060roofs: 184 photos from their own jobs.",
+          href: "/#before-after",
+          shot: { src: "/site/cases/af-before-after.webp", width: 1500, height: 938, alt: "The before and after on afbuildingsolutions.co.uk: two windows into a sliding door" },
+          caption: "Before and after from Andy's own phone: drag the line across.",
         },
         {
-          key: "bungalow",
-          path: "/work/bungalow-re-roof",
-          shot: { src: "/site/cases/arch-bungalow.webp", width: 1500, height: 938, alt: "The bungalow re-roof job page on archroofingservices.co.uk" },
-          caption: "A bungalow re-\u2060roof with a dormer and two rooflights, stage by stage.",
+          key: "lobden",
+          path: "/work/lobden-garage-extension.html",
+          shot: { src: "/site/cases/af-lobden.webp", width: 1500, height: 938, alt: "The Lobden garage extension page on afbuildingsolutions.co.uk" },
+          caption: "A garage extension on Lobden, left half-built for years, taken on and finished.",
         },
       ],
     },
@@ -243,7 +236,7 @@ export const ukCases: readonly UkCase[] = [
 export const ukCasesCopy = {
   titleA: "Client work.",
   titleB: "Websites UK trades already use.",
-  lead: "A bathroom company in Essex and a roofer in Hull. Each website is live on the company's own .co.uk domain and built from its own photographs, reviews and words.",
+  lead: "A bathroom company in Essex and a bricklayer in Whitworth. Each website is live on the company's own .co.uk domain and built from its own photographs, reviews and words.",
   caseLink: "The full case",
   openPrefix: "Open",
   newWindow: "(opens in a new window)",

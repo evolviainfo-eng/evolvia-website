@@ -314,7 +314,7 @@ export const en: Dictionary = {
       },
       {
         q: "You are based in Lithuania. Does that matter?",
-        a: "Evolvia is run from Kaunas, Lithuania, and builds websites for trades across the UK. It makes no difference to the work: everything happens by email, prices are in pounds, and the website goes live on your own domain, such as a .co.uk. Evolvia's UK clients are Gilt Edged Bathrooms in Essex and Arch Roofing Services in Hull.",
+        a: "Evolvia is run from Kaunas, Lithuania, and builds websites for trades across the UK. It makes no difference to the work: everything happens by email, prices are in pounds, and the website goes live on your own domain, such as a .co.uk. Evolvia's UK clients are Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth.",
       },
     ],
   },
@@ -457,11 +457,11 @@ export const en: Dictionary = {
     work: {
       metaTitle: "Work",
       metaDescription:
-        "Gilt Edged Bathrooms in Essex and Arch Roofing Services in Hull: two client websites, live on their own .co.uk domains. Alongside them, four sample websites you can open and try.",
+        "Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth: two client websites, live on their own .co.uk domains. Alongside them, four sample websites you can open and try.",
       crumb: "Work",
       eyebrow: "Work",
       title: "Two client websites, live on their own domains.",
-      lead: "Gilt Edged Bathrooms in Essex and Arch Roofing Services in Hull are real clients, and both websites are live on their own .co.uk domains. Below them are four examples you can open and click through.",
+      lead: "Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth are real clients, and both websites are live on their own .co.uk domains. Below them are four examples you can open and click through.",
       clientChip: "Client work",
       examplesEyebrow: "Examples",
       examplesTitle: "Four websites you can try out.",

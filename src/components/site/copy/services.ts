@@ -9,10 +9,10 @@ import { ukCaseBySlug } from "./uk-cases";
 
    The client example is the market's own: Minerda (minerda.lt) on the
    Lithuanian page; on the English page the two UK clients from
-   copy/uk-cases.ts, the roofer's live home page in the head and the
+   copy/uk-cases.ts, the bricklayer's live home page in the head and the
    bathroom company's real search result and phone view in the search row. */
 
-const ARCH = ukCaseBySlug("arch-roofing");
+const AF = ukCaseBySlug("af-building-solutions");
 const GILT = ukCaseBySlug("gilt-edged-bathrooms");
 
 export const servicesCopy = {
@@ -103,16 +103,16 @@ export const servicesCopy = {
     titleA: "Web design,",
     titleB: "from start to launch.",
     pricing: "See pricing",
-    shotCaption: "archroofingservices.co.uk: a roofer's website, built from their own job photos and live on their own domain.",
+    shotCaption: "afbuildingsolutions.co.uk: a bricklayer's website, built from his own job photos and live on his own domain.",
     shotLink: "About the project",
     shot: {
-      address: ARCH.domain,
-      src: ARCH.desktop.src,
-      width: ARCH.desktop.width,
-      height: ARCH.desktop.height,
-      alt: ARCH.desktop.alt,
-      href: `/darbai/${ARCH.slug}`,
-      /** The roofer's headline starts at the left edge: a phone's 4:3 crop
+      address: AF.domain,
+      src: AF.desktop.src,
+      width: AF.desktop.width,
+      height: AF.desktop.height,
+      alt: AF.desktop.alt,
+      href: `/darbai/${AF.slug}`,
+      /** The bricklayer's headline starts at the left edge: a phone's 4:3 crop
        *  keeps the left of the page, not the stylesheet's 30 %. */
       position: "0 0",
     },

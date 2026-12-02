@@ -15,7 +15,7 @@ import s from "./Services.module.css";
 
    1. Head: the two-tone h1, the lead, the enquiry and the price link, and
       under them a client's live site in a window (minerda.lt on the
-      Lithuanian page, archroofingservices.co.uk on the English one): the
+      Lithuanian page, afbuildingsolutions.co.uk on the English one): the
       service, start to launch, as one real result.
    2. What we do: the chapter, then four rows that alternate sides, each a
       claim from pages.services.items beside the real thing it is about:

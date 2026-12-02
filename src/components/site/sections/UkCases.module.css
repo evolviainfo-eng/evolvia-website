@@ -2,8 +2,8 @@
    Only what differs lives here: the space between the two clients and the
    mirrored second stage, where the devices come first and the captions sit
    at the wrap's right edge. The phone keeps the window's right corner: on
-   the left corner it would cover the roofer's headline, which sits at the
-   bottom left of their home page. */
+   the left corner it would cover the bricklayer's headline, which sits at
+   the bottom left of his home page. */
 
 .client + .client {
   margin-top: 168px;

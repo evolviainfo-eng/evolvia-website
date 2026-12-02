@@ -133,11 +133,11 @@ export const minerdaWork: MinerdaWork = {
 const en: WorkCopy = {
   metaTitle: "Work",
   metaDescription:
-    "Gilt Edged Bathrooms in Essex and Arch Roofing Services in Hull: two client websites, live on their own .co.uk domains. Alongside them, four sample websites you can open and try.",
+    "Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth: two client websites, live on their own .co.uk domains. Alongside them, four sample websites you can open and try.",
   crumb: "Work",
   titleA: "Work.",
   titleB: "Two client websites and four you can try out.",
-  lead: "Gilt Edged Bathrooms in Essex and Arch Roofing Services in Hull are real clients, and both websites are live on their own .co.uk domains. Below them are four examples you can open and click through.",
+  lead: "Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth are real clients, and both websites are live on their own .co.uk domains. Below them are four examples you can open and click through.",
   demos: {
     titleA: "Four websites",
     titleB: "you can try out.",
