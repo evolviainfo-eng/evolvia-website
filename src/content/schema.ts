@@ -27,7 +27,7 @@ import { currencyFor, money, pricesFor } from "@/i18n/prices";
 
 /* One business node per site. Nodes that share an @id are merged by search
    engines, which would mix the areaServed lists. LT keeps its old @id. */
-/** "https://evolvia.lt/", "https://evolviaweb.com/", "https://evolviaweb.com/us". */
+/** "https://www.evolvia.lt/", "https://www.evolviaweb.com/", "https://www.evolviaweb.com/us". */
 const anchorBase = (locale: Locale) => {
   const home = absoluteUrl("/", locale);
   return localeInfo[locale].prefix ? home : `${home}/`;

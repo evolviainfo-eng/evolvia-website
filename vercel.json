@@ -66,7 +66,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com",
+      "destination": "https://www.evolviaweb.com",
       "permanent": true
     },
     {
@@ -77,7 +77,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/services",
+      "destination": "https://www.evolviaweb.com/services",
       "permanent": true
     },
     {
@@ -88,7 +88,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/services/:slug",
+      "destination": "https://www.evolviaweb.com/services/:slug",
       "permanent": true
     },
     {
@@ -99,7 +99,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/work",
+      "destination": "https://www.evolviaweb.com/work",
       "permanent": true
     },
     {
@@ -110,7 +110,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/work/:slug",
+      "destination": "https://www.evolviaweb.com/work/:slug",
       "permanent": true
     },
     {
@@ -121,7 +121,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/pricing",
+      "destination": "https://www.evolviaweb.com/pricing",
       "permanent": true
     },
     {
@@ -132,7 +132,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/pricing/:slug",
+      "destination": "https://www.evolviaweb.com/pricing/:slug",
       "permanent": true
     },
     {
@@ -143,7 +143,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/faq",
+      "destination": "https://www.evolviaweb.com/faq",
       "permanent": true
     },
     {
@@ -154,7 +154,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/faq/:slug",
+      "destination": "https://www.evolviaweb.com/faq/:slug",
       "permanent": true
     },
     {
@@ -165,7 +165,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/contact",
+      "destination": "https://www.evolviaweb.com/contact",
       "permanent": true
     },
     {
@@ -176,7 +176,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/contact/:slug",
+      "destination": "https://www.evolviaweb.com/contact/:slug",
       "permanent": true
     },
     {
@@ -187,7 +187,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/:path*",
+      "destination": "https://www.evolviaweb.com/:path*",
       "permanent": true
     },
     {
@@ -198,7 +198,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/us",
+      "destination": "https://www.evolviaweb.com/us",
       "permanent": true
     },
     {
@@ -209,7 +209,7 @@
           "value": "(?:www\\.)?evolvia\\.lt"
         }
       ],
-      "destination": "https://evolviaweb.com/us/:path*",
+      "destination": "https://www.evolviaweb.com/us/:path*",
       "permanent": true
     },
     {
@@ -352,7 +352,7 @@
           "value": "(?:www\\.)?evolviaweb\\.com"
         }
       ],
-      "destination": "https://evolvia.lt",
+      "destination": "https://www.evolvia.lt",
       "permanent": true
     },
     {
@@ -363,7 +363,7 @@
           "value": "(?:www\\.)?evolviaweb\\.com"
         }
       ],
-      "destination": "https://evolvia.lt/:path*",
+      "destination": "https://www.evolvia.lt/:path*",
       "permanent": true
     },
     {

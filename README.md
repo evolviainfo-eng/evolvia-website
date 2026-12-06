@@ -20,6 +20,15 @@ other and there is no language switch.
 | British English | `evolviaweb.com/pricing` | `out/en` | GBP |
 | American English | `evolviaweb.com/us/pricing` | `out/us` | USD |
 
+The www hosts are canonical: `https://www.evolvia.lt` and
+`https://www.evolviaweb.com` (the bare domains redirect to them in the
+Vercel domain settings, which the code does not touch). Canonicals,
+sitemaps, robots.txt, hreflang, structured data and every absolute
+redirect use the www host, so nothing takes an extra hop.
+
+`/brand/parasas-light.png` and `/brand/parasas-dark.png` are linked from
+email signatures: never delete or rename them.
+
 Code addresses every page by its Lithuanian path (`/kainos`);
 `localizePath()` in `src/i18n/config.ts` turns it into the address of each
 site. Each site has its own sitemap, robots.txt and canonical URLs; hreflang
@@ -30,7 +39,9 @@ pairs only `en-GB` with `en-US`.
   - **Redirects** (run before files): US visitors (`x-vercel-ip-country: US`)
     at the root of evolviaweb.com go to `/us` (307, temporary). The old
     English site at `evolvia.lt/en/...` and anything under `evolvia.lt/us`
-    goes to evolviaweb.com (308), Lithuanian slugs mapped to English ones.
+    goes straight to `https://www.evolviaweb.com` (308), Lithuanian slugs
+    mapped to English ones; `/lt/...` typed on evolviaweb.com goes straight
+    to `https://www.evolvia.lt`.
     The export folders `/en` and `/lt` never show in an address. The 301s for
     pre-redesign evolvia.lt URLs still in Google's index stay.
   - **Rewrites** (run after files): evolviaweb.com serves `out/en` at its

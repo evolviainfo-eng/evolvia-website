@@ -1,6 +1,6 @@
 import "server-only";
 import { getDictionary } from "@/i18n";
-import { localeInfo, localizePath, type Locale } from "@/i18n/config";
+import { displayHost, localizePath, type Locale } from "@/i18n/config";
 
 /** Darbai — demonstration websites.
  *
@@ -61,7 +61,7 @@ export function getDemos(locale: Locale): Demo[] {
   const suffix = locale === "lt" ? "" : "-en";
   /* The address a visitor of that site really sees: evolvia.lt/demo/x,
      evolviaweb.com/demo/x, evolviaweb.com/us/demo/x. */
-  const host = localeInfo[locale].origin.replace(/^https?:\/\//, "");
+  const host = displayHost(locale);
   return base.map((b) => {
     const href = localizePath(`/demo/${b.slug}`, locale);
     return {

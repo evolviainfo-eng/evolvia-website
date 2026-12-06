@@ -5,10 +5,10 @@
    not know about each other: no language switch, no link from one to
    another, no hreflang between Lithuanian and English.
 
-     lt  evolvia.lt          Lithuanian, euros. Lithuanian slugs (/kainos).
-     en  evolviaweb.com      British English, pounds. English slugs (/pricing).
-     us  evolviaweb.com/us   American English, dollars. Same English slugs
-                             under /us (/us/pricing).
+     lt  www.evolvia.lt          Lithuanian, euros. Lithuanian slugs (/kainos).
+     en  www.evolviaweb.com      British English, pounds. English slugs (/pricing).
+     us  www.evolviaweb.com/us   American English, dollars. Same English slugs
+                                 under /us (/us/pricing).
 
    Code keeps addressing pages by ONE language-neutral path, the Lithuanian
    slug ("/kainos"), and localizePath() turns it into the address a visitor
@@ -39,7 +39,10 @@ export const localeInfo: Record<
     ogLocale: string;
     /** For Intl number and date formatting. */
     intl: string;
-    /** Production origin, no trailing slash. */
+    /** Production origin, no trailing slash: the www host, which is the
+     *  one the domain settings on Vercel serve (the bare domains redirect
+     *  to it). Canonicals, sitemaps, robots, hreflang and structured data
+     *  all use it. */
     origin: string;
     /** Path prefix of this site on its origin ("" or "/us"). */
     prefix: string;
@@ -53,7 +56,7 @@ export const localeInfo: Record<
     hreflang: "lt",
     ogLocale: "lt_LT",
     intl: "lt-LT",
-    origin: "https://evolvia.lt",
+    origin: "https://www.evolvia.lt",
     prefix: "",
     folder: "lt",
   },
@@ -62,7 +65,7 @@ export const localeInfo: Record<
     hreflang: "en-GB",
     ogLocale: "en_GB",
     intl: "en-GB",
-    origin: "https://evolviaweb.com",
+    origin: "https://www.evolviaweb.com",
     prefix: "",
     folder: "en",
   },
@@ -71,7 +74,7 @@ export const localeInfo: Record<
     hreflang: "en-US",
     ogLocale: "en_US",
     intl: "en-US",
-    origin: "https://evolviaweb.com",
+    origin: "https://www.evolviaweb.com",
     prefix: "/us",
     folder: "us",
   },
@@ -130,10 +133,10 @@ export function exportPath(path: string, locale: Locale): string {
   return slug === "/" ? `/${folder}` : `/${folder}${slug}`;
 }
 
-/** The bare host a site is shown at, for drawn browser address bars:
- *  "evolvia.lt", "evolviaweb.com". */
+/** The short host a site is shown at, for drawn browser address bars:
+ *  "evolvia.lt", "evolviaweb.com" (no scheme, no www). */
 export function displayHost(locale: Locale): string {
-  return localeInfo[locale].origin.replace(/^https?:\/\//, "");
+  return localeInfo[locale].origin.replace(/^https?:\/\/(www\.)?/, "");
 }
 
 /** Absolute production URL of a language-neutral path on one site. The
