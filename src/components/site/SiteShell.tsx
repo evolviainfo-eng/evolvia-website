@@ -4,7 +4,7 @@ import { Instrument_Sans } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { businessJsonLd, webSiteJsonLd } from "@/content/schema";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
-import { localeInfo, type Locale } from "@/i18n/config";
+import { localeInfo, previewSiteScript, type Locale } from "@/i18n/config";
 import { Motion } from "./Motion";
 import { PointerField } from "./PointerField";
 import { EnquiryHost } from "./enquiry/EnquiryHost";
@@ -40,8 +40,9 @@ export const siteViewport: Viewport = {
 
 /* Before first paint: marks that JavaScript is on (headlines wait hidden
    for their reveal) unless the visitor asked for less motion. A CSS
-   timeout shows everything anyway if the script never arrives. */
-const boot = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')}catch(e){}`;
+   timeout shows everything anyway if the script never arrives. Then the
+   preview-only site switch (previewSiteScript). */
+const boot = `try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')}catch(e){};`;
 
 export function SiteShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   const c = getCopy(locale);
@@ -54,7 +55,7 @@ export function SiteShell({ locale, children }: { locale: Locale; children: Reac
     >
       {/* eslint-disable-next-line @next/next/no-head-element */}
       <head>
-        <script dangerouslySetInnerHTML={{ __html: boot }} />
+        <script dangerouslySetInnerHTML={{ __html: boot + previewSiteScript }} />
       </head>
       <body>
         <script

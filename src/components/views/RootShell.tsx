@@ -8,7 +8,7 @@ import { Scrollfx } from "@/components/ui/Scrollfx";
 import { Analytics } from "@vercel/analytics/next";
 import { businessJsonLd, webSiteJsonLd } from "@/content/schema";
 import { getDictionary } from "@/i18n";
-import { localeInfo, type Locale } from "@/i18n/config";
+import { localeInfo, previewSiteScript, type Locale } from "@/i18n/config";
 
 /* ─────────────────────────────────────────────────────────────
    The document shell of the demo pages, shared by the three demo root
@@ -77,6 +77,10 @@ export function RootShell({ locale, children }: { locale: Locale; children: Reac
       className={`${inter.variable} ${display.variable}`}
       suppressHydrationWarning
     >
+      {/* eslint-disable-next-line @next/next/no-head-element */}
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: previewSiteScript }} />
+      </head>
       <body>
         {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document */}
         <Script id="boot-init" strategy="beforeInteractive">

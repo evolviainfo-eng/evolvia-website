@@ -152,9 +152,16 @@ export const anchors: Record<"form" | "privacy", Record<Locale, string>> = {
 };
 
 /** Cookie that, on a preview deployment only, makes the host behave like
- *  evolviaweb.com (vercel.json sets it from ?site=web, clears it with
- *  ?site=lt). Production hosts ignore it. */
+ *  evolviaweb.com: vercel.json serves the English folder to a request that
+ *  carries it. Production hosts ignore it. */
 export const PREVIEW_SITE_COOKIE = "evolvia_site";
+
+/** Inline head script of every page: on a preview host (anything but
+ *  evolvia.lt and evolviaweb.com), ?site=web sets the preview cookie and
+ *  ?site=lt clears it. vercel.json cannot set it: Vercel's CDN drops a
+ *  Set-Cookie header on static files. Does nothing on the production hosts
+ *  or without the query. */
+export const previewSiteScript = `try{var q=new URLSearchParams(location.search).get('site');if(q&&!/(^|\\.)evolvia(\\.lt|web\\.com)$/.test(location.hostname)){document.cookie='${PREVIEW_SITE_COOKIE}='+(q==='web'?'web':'')+';path=/;SameSite=Lax'+(q==='web'?'':';max-age=0')}}catch(e){}`;
 
 /** Which site a browser address belongs to. Used only where the page
  *  cannot know it from the server: the one shared 404 file.

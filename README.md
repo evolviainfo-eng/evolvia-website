@@ -39,7 +39,9 @@ pairs only `en-GB` with `en-US`.
   - **Headers**: `X-Robots-Tag: noindex` on the demo pages.
 - **Preview deployments** have no evolviaweb.com host, so they show the
   Lithuanian site. `?site=web` on any preview address sets a cookie that
-  makes it behave like evolviaweb.com until `?site=lt` clears it;
+  makes it behave like evolviaweb.com until `?site=lt` clears it (a small
+  script in every page sets the cookie, since Vercel drops Set-Cookie on
+  static files);
   `/us/...` works on a preview directly. `?geo=US` on a preview root tries
   the US redirect without being in the US. None of this applies on the
   production hosts.

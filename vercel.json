@@ -677,50 +677,6 @@
           "value": "noindex, nofollow"
         }
       ]
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "query",
-          "key": "site",
-          "value": "web"
-        }
-      ],
-      "missing": [
-        {
-          "type": "host",
-          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Set-Cookie",
-          "value": "evolvia_site=web; Path=/; SameSite=Lax"
-        }
-      ]
-    },
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "query",
-          "key": "site",
-          "value": "lt"
-        }
-      ],
-      "missing": [
-        {
-          "type": "host",
-          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
-        }
-      ],
-      "headers": [
-        {
-          "key": "Set-Cookie",
-          "value": "evolvia_site=; Path=/; Max-Age=0; SameSite=Lax"
-        }
-      ]
     }
   ]
 }
