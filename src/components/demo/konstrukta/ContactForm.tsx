@@ -19,6 +19,7 @@ const LABEL = "mb-2 block text-[0.875rem] leading-[1.4] text-[#5E5E5E]";
 const PHONE_HINT: Record<Locale, string> = {
   lt: "+370 …",
   en: "07700 900000",
+  us: "(303) 555-0100",
 };
 
 export function ContactForm() {

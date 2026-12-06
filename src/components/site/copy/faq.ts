@@ -13,4 +13,9 @@ const en: FaqCopy = {
   after: " and we will reply within a day.",
 };
 
-export const faq = { lt, en };
+const us: FaqCopy = {
+  before: "Can't find an answer? Write to",
+  after: " and we will reply within a day.",
+};
+
+export const faq = { lt, en, us };

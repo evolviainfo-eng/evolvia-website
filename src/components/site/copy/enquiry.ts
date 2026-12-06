@@ -130,8 +130,73 @@ export const enquiry = {
       retry: "Try again",
     },
     notification: {
-      subject: "Enquiry from evolvia.lt (English site): {name}",
+      subject: "Enquiry from evolviaweb.com: {name}",
       mailSubject: "Enquiry: {name}",
+      mailBody:
+        "Name: {name}\nEmail: {email}\nPhone: {phone}\nBusiness: {business}\nWebsite: {website}\nNeed: {need}\n\n{message}",
+    },
+  },
+  us: {
+    sheet: {
+      title: "Send an inquiry",
+      lead: "A few sentences about your business and what you need are enough.",
+      close: "Close",
+    },
+    fields: {
+      name: { label: "Name", autocomplete: "name" },
+      email: { label: "Email", autocomplete: "email" },
+      phone: { label: "Phone", autocomplete: "tel" },
+      business: { label: "Business name", autocomplete: "organization" },
+      website: { label: "Current website", placeholder: "yourbusiness.com", autocomplete: "url" },
+      need: { label: "What you need" },
+      message: {
+        label: "Message",
+        placeholder: "What you do, who the site is for, what it should do.",
+      },
+    },
+    optional: "optional",
+    needs: [
+      { value: "new", label: "A new website" },
+      { value: "redesign", label: "A redesign" },
+      { value: "shop", label: "An online store" },
+      { value: "unsure", label: "Not sure yet" },
+    ],
+    validation: {
+      nameMissing: "Please enter your name.",
+      emailMissing: "Please enter your email address, so we can reply.",
+      emailInvalid: "This email address looks wrong. Please check it, e.g. name@yourbusiness.com.",
+      phoneInvalid: "This phone number looks wrong. You can leave it empty.",
+      businessMissing: "Please enter your business name.",
+      needMissing: "Please choose one option.",
+      messageMissing: "Please write a few words about what you need.",
+      messageShort: "Please write a little more: one sentence at least.",
+      summary: "Please check the marked fields.",
+    },
+    submit: "Send inquiry",
+    sending: "Sending…",
+    replyNote: "We reply within one business day.",
+    privacy: "We use your details only to reply to this inquiry.",
+    privacyLink: "How we handle your data",
+    success: {
+      title: "Inquiry sent.",
+      thanks: "Thank you, {name}. What happens next:",
+      steps: [
+        "Within one business day we reply to {email}.",
+        "We prepare a live draft: you see the real website, not a picture.",
+        "You pay only once you like it, by card through a Stripe payment link. Until then you pay nothing.",
+      ],
+      close: "Close",
+      again: "Send another inquiry",
+    },
+    error: {
+      title: "Sending failed.",
+      body: "Your text is still here. Try again, or send it from your own email:",
+      mailto: "Write to {email}",
+      retry: "Try again",
+    },
+    notification: {
+      subject: "Inquiry from evolviaweb.com/us: {name}",
+      mailSubject: "Inquiry: {name}",
       mailBody:
         "Name: {name}\nEmail: {email}\nPhone: {phone}\nBusiness: {business}\nWebsite: {website}\nNeed: {need}\n\n{message}",
     },
@@ -147,6 +212,8 @@ type Widen<T> = T extends string
 export type EnquiryCopy = Widen<(typeof enquiry)["lt"]>;
 const _enCheck: EnquiryCopy = enquiry.en;
 void _enCheck;
+const _usCheck: EnquiryCopy = enquiry.us;
+void _usCheck;
 
 /** Fills {key} placeholders. */
 export function fill(s: string, vars: Record<string, string>): string {

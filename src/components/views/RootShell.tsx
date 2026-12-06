@@ -8,21 +8,15 @@ import { Scrollfx } from "@/components/ui/Scrollfx";
 import { Analytics } from "@vercel/analytics/next";
 import { businessJsonLd, webSiteJsonLd } from "@/content/schema";
 import { getDictionary } from "@/i18n";
-import {
-  defaultLocale,
-  LANG_STORAGE_KEY,
-  localeInfo,
-  locales,
-  type Locale,
-} from "@/i18n/config";
+import { localeInfo, type Locale } from "@/i18n/config";
 
 /* ─────────────────────────────────────────────────────────────
-   The document shell, shared by the two root layouts.
+   The document shell of the demo pages, shared by the three demo root
+   layouts (app/lt/(demo), app/en/(demo), app/us/(demo)).
 
-   Each language is its own root layout (app/(lt)/layout.tsx and
-   app/en/layout.tsx) for exactly one reason: <html lang> has to be right
-   in the static HTML, and only a root layout renders <html>. Everything
-   else about the shell is identical, so it lives here once.
+   Each site is its own root layout for exactly one reason: <html lang> has
+   to be right in the static HTML, and only a root layout renders <html>.
+   Everything else about the shell is identical, so it lives here once.
    ───────────────────────────────────────────────────────────── */
 
 /* Inter is the cross-platform fallback (self-hosted by next/font).
@@ -76,83 +70,13 @@ var d=document.documentElement;d.setAttribute('data-choreo','');
 setTimeout(function(){if(!window.__choreo){d.removeAttribute('data-choreo');}},4000);
 }catch(e){}})();`;
 
-/* The remembered language, and the only redirect on the site.
- *
- * Fires on "/" alone, and only when the visitor has previously clicked a
- * flag for another language (the switch writes the choice; nothing else
- * does). A first visit has nothing stored, so it is never redirected, and
- * neither is a crawler. A same-site referrer means the visitor clicked
- * through to the Lithuanian home page from inside the site, which is a
- * choice too, so that is left alone.
- *
- * A plain inline script in <head>, not next/script: it has to run while the
- * document is still being parsed, before anything of the Lithuanian page is
- * painted. `replace` keeps the bounce out of the back button. */
-const nonDefault = locales.filter((l) => l !== defaultLocale);
-const langRedirectScript = `(function(){try{
-if(location.pathname!=='/')return;
-var l=localStorage.getItem('${LANG_STORAGE_KEY}');
-if(${JSON.stringify(nonDefault)}.indexOf(l)<0)return;
-var r=document.referrer;
-if(r){try{if(new URL(r).origin===location.origin)return;}catch(e){}}
-location.replace('/'+l+location.search+location.hash);
-}catch(e){}})();`;
-
-/* The 404 is one static file for every URL, so it carries both languages
- * and picks one here, before paint, from the address it was served at.
- * The tab title follows once the document has parsed (NotFoundView sets it
- * again after hydration, in case React restores the server's). */
-const notFoundLangScript = `(function(){try{
-var m=location.pathname.match(/^\\/(${nonDefault.join("|")})(\\/|$)/);
-if(!m)return;
-var d=document.documentElement,l=m[1];
-d.setAttribute('data-locale',l);
-d.setAttribute('lang',${JSON.stringify(
-  Object.fromEntries(nonDefault.map((l) => [l, localeInfo[l].htmlLang])),
-)}[l]);
-var t=${JSON.stringify(
-  Object.fromEntries(
-    nonDefault.map((l) => [
-      l,
-      `${getDictionary(l).pages.notFound.metaTitle} · Evolvia`,
-    ]),
-  ),
-)}[l];
-document.addEventListener('DOMContentLoaded',function(){document.title=t;});
-}catch(e){}})();`;
-
-export function RootShell({
-  locale,
-  notFound = false,
-  children,
-}: {
-  locale: Locale;
-  /** The shared 404: both languages in one document, chosen by URL. */
-  notFound?: boolean;
-  children: ReactNode;
-}) {
-  const shellLocales: Locale[] = notFound ? [...locales] : [locale];
-  const headScript = notFound
-    ? notFoundLangScript
-    : locale === defaultLocale
-      ? langRedirectScript
-      : null;
-
+export function RootShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (
     <html
       lang={localeInfo[locale].htmlLang}
       className={`${inter.variable} ${display.variable}`}
       suppressHydrationWarning
     >
-      {headScript && (
-        // The lint rule below is written for the Pages Router. This shell is
-        // only ever rendered by App Router root layouts, where <head> and a
-        // beforeInteractive script are the supported way to do this.
-        // eslint-disable-next-line @next/next/no-head-element
-        <head>
-          <script dangerouslySetInnerHTML={{ __html: headScript }} />
-        </head>
-      )}
       <body>
         {/* eslint-disable-next-line @next/next/no-before-interactive-script-outside-document */}
         <Script id="boot-init" strategy="beforeInteractive">
@@ -162,28 +86,15 @@ export function RootShell({
             the same files that own the prices and the registration. A search
             result or an AI answer that quotes a number the site does not
             charge is worse than no structured data at all. */}
-        {!notFound && (
-          <script
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{
-              __html: JSON.stringify([
-                businessJsonLd(locale),
-                webSiteJsonLd(locale),
-              ]),
-            }}
-          />
-        )}
-        {shellLocales.map((l) => (
-          <a
-            key={l}
-            href="#main"
-            className="skip-link"
-            lang={notFound ? localeInfo[l].htmlLang : undefined}
-            data-locale-only={notFound ? l : undefined}
-          >
-            {getDictionary(l).shell.skipLink}
-          </a>
-        ))}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([businessJsonLd(locale), webSiteJsonLd(locale)]),
+          }}
+        />
+        <a href="#main" className="skip-link">
+          {getDictionary(locale).shell.skipLink}
+        </a>
         <SmoothScroll />
         <Choreo />
         <Scrollfx />

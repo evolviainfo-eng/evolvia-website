@@ -1,5 +1,6 @@
 import type { Locale } from "@/i18n/config";
 import { fumeEn } from "@/i18n/dictionaries/en/fume";
+import { fumeUs } from "@/i18n/dictionaries/us/fume";
 import { fumeLt, type FumeCopy } from "@/i18n/dictionaries/lt/fume";
 
 /* The Fumé demo's words in each language. Server components call
@@ -8,7 +9,7 @@ import { fumeLt, type FumeCopy } from "@/i18n/dictionaries/lt/fume";
  * plurals), so client components import them here rather than receiving
  * them as props. */
 
-export const fumeCopy = { lt: fumeLt, en: fumeEn } satisfies Record<
+export const fumeCopy = { lt: fumeLt, en: fumeEn, us: fumeUs } satisfies Record<
   Locale,
   FumeCopy
 >;

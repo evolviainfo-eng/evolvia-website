@@ -782,8 +782,8 @@
      smaller, so it holds past 3×. */
   .wordmark {
     background: currentColor;
-    -webkit-mask: url("/brand/wordmark-mask.png") no-repeat center / contain;
-    mask: url("/brand/wordmark-mask.png") no-repeat center / contain;
+    -webkit-mask: url("/brand/evolvia-logo-white.svg") no-repeat center / contain;
+    mask: url("/brand/evolvia-logo-white.svg") no-repeat center / contain;
   }
 }
 

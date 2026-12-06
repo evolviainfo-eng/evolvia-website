@@ -11,16 +11,42 @@ npm run build   # static export into out/
 
 ## Deployment
 
-Two platform configs live in the repo on purpose.
+Three sites, one codebase, one Vercel project. They do not link to each
+other and there is no language switch.
 
-- **`vercel.json`** — the live one. Holds the 301s for pre-redesign URLs that
-  are still in Google's index, and the `X-Robots-Tag: noindex` header for
-  `/demo/*`. Vercel's schema rejects unknown keys, so it cannot carry comments;
-  this section is its documentation.
-- **`netlify.toml` + `public/_redirects`** — the previous host. Both are
+| Site | Address | Export folder | Prices |
+| --- | --- | --- | --- |
+| Lithuanian | `evolvia.lt/kainos` | `out/lt` | EUR |
+| British English | `evolviaweb.com/pricing` | `out/en` | GBP |
+| American English | `evolviaweb.com/us/pricing` | `out/us` | USD |
+
+Code addresses every page by its Lithuanian path (`/kainos`);
+`localizePath()` in `src/i18n/config.ts` turns it into the address of each
+site. Each site has its own sitemap, robots.txt and canonical URLs; hreflang
+pairs only `en-GB` with `en-US`.
+
+- **`vercel.json`** is the live config, and Vercel's schema rejects unknown
+  keys, so this section is its documentation.
+  - **Redirects** (run before files): US visitors (`x-vercel-ip-country: US`)
+    at the root of evolviaweb.com go to `/us` (307, temporary). The old
+    English site at `evolvia.lt/en/...` and anything under `evolvia.lt/us`
+    goes to evolviaweb.com (308), Lithuanian slugs mapped to English ones.
+    The export folders `/en` and `/lt` never show in an address. The 301s for
+    pre-redesign evolvia.lt URLs still in Google's index stay.
+  - **Rewrites** (run after files): evolviaweb.com serves `out/en` at its
+    root, except `/us`, which is a real folder; every other host serves
+    `out/lt`.
+  - **Headers**: `X-Robots-Tag: noindex` on the demo pages.
+- **Preview deployments** have no evolviaweb.com host, so they show the
+  Lithuanian site. `?site=web` on any preview address sets a cookie that
+  makes it behave like evolviaweb.com until `?site=lt` clears it;
+  `/us/...` works on a preview directly. `?geo=US` on a preview root tries
+  the US redirect without being in the US. None of this applies on the
+  production hosts.
+- **`netlify.toml` + `public/_redirects`**: the previous host. Both are
   Netlify syntax and are inert on Vercel. Kept so the old deploy keeps working
   during the switch; delete them once it is retired, but port anything in them
-  to `vercel.json` first — they are not equivalent files and nothing warns you
+  to `vercel.json` first. They are not equivalent files and nothing warns you
   if a redirect quietly stops existing.
 
 ## The demo sites

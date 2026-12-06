@@ -1,7 +1,6 @@
 /* Home, closing call to action. The button label is the shared enquiry
    label (copy/chrome.ts); contacts come from src/content/site.ts. The
-   English line says who the work is for; where Evolvia is registered is in
-   the footer's legal line and on /kontaktai. */
+   English lines say who the work is for. */
 
 type CtaCopy = { lineA: string; lineB: string; city: string; callLabel: string };
 
@@ -19,4 +18,11 @@ const en: CtaCopy = {
   callLabel: "Call",
 };
 
-export const cta = { lt, en };
+const us: CtaCopy = {
+  lineA: "Your competitors are already visible.",
+  lineB: "Are you?",
+  city: "Working with contractors across the US",
+  callLabel: "Call",
+};
+
+export const cta = { lt, en, us };

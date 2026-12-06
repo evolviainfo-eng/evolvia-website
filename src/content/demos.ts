@@ -1,18 +1,19 @@
 import "server-only";
 import { getDictionary } from "@/i18n";
-import { localizePath, type Locale } from "@/i18n/config";
+import { localeInfo, localizePath, type Locale } from "@/i18n/config";
 
 /** Darbai — demonstration websites.
  *
  *  HONESTY IS THE POINT. None of these businesses exist. Every one of them is
  *  a working website Evolvia built to show what it can do, and every surface
  *  that shows one says so: the label here, the disclosure on /darbai, the
- *  browser-chrome URL (evolvia.lt/demo/…, never a fake .lt domain), and a
+ *  browser-chrome URL (the site's own address followed by /demo/…, never a
+ *  fake .lt domain), and a
  *  permanent banner on the demo itself. They are also noindex — a fictional
  *  company must never turn up in search results looking real.
  *
  *  The portfolio artwork is not declared here: DemoSite derives it from the
- *  slug and language (`/work/shot-<slug>[-en].webp`), because it is a real
+ *  slug and language (`/work/shot-<slug>[-en].webp`, the US site reusing the English captures), because it is a real
  *  screenshot of the real page rather than a hand-built mock that could
  *  drift from it. Those captures are the ONE colour moment on an otherwise
  *  monochrome site — the work carries colour, the chrome stays mono.
@@ -56,7 +57,11 @@ const base: { slug: Slug; name: string; kind: "demo" | "concept"; year: string }
 
 export function getDemos(locale: Locale): Demo[] {
   const d = getDictionary(locale).demos;
-  const suffix = locale === "lt" ? "" : `-${locale}`;
+  /* The US site reuses the English captures. */
+  const suffix = locale === "lt" ? "" : "-en";
+  /* The address a visitor of that site really sees: evolvia.lt/demo/x,
+     evolviaweb.com/demo/x, evolviaweb.com/us/demo/x. */
+  const host = localeInfo[locale].origin.replace(/^https?:\/\//, "");
   return base.map((b) => {
     const href = localizePath(`/demo/${b.slug}`, locale);
     return {
@@ -65,7 +70,7 @@ export function getDemos(locale: Locale): Demo[] {
       year: b.year,
       label: d.labels[b.kind],
       ...d.items[b.slug],
-      url: `evolvia.lt${href}`,
+      url: `${host}${href}`,
       href,
       shot: `/work/shot-${b.slug}${suffix}.webp`,
       shotMobile: `/work/shot-${b.slug}${suffix}-m.webp`,

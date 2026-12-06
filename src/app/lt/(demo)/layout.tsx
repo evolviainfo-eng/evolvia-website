@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { RootShell, rootViewport } from "@/components/views/RootShell";
 import { rootMetadata } from "@/lib/seo";
-import "../globals.css";
+import "../../globals.css";
 
 /* Root layout for the Lithuanian site, served at the root (/, /kainos …).
    The English site has its own root layout in app/en; see RootShell. */

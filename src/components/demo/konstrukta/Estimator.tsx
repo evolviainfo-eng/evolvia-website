@@ -17,8 +17,16 @@ const LBL = "text-[0.875rem] leading-[1.4]";
    keyed by the same ids.
    ────────────────────────────────────────────────────────────────────── */
 
-const MIN_AREA = 30;
-const MAX_AREA = 400;
+/** The area field and slider per page: square metres on the Lithuanian and
+ *  British pages, square feet on the US one (about the same range). */
+const AREA: Record<
+  Locale,
+  { unit: string; min: number; max: number; step: number; start: number }
+> = {
+  lt: { unit: "m²", min: 30, max: 400, step: 5, start: 180 },
+  en: { unit: "m²", min: 30, max: 400, step: 5, start: 180 },
+  us: { unit: "sq ft", min: 300, max: 4500, step: 50, start: 2000 },
+};
 
 const TYPES = [
   { id: "namas", mul: 1 },
@@ -60,6 +68,15 @@ const RATES: Record<Locale, readonly Rate[]> = {
     { id: "apdaila", lo: 450, hi: 720 },
     { id: "inzinerija", lo: 280, hi: 420 },
   ],
+  /* US bands in $/sq ft. */
+  us: [
+    { id: "pamatai", lo: 18, hi: 28 },
+    { id: "karkasas", lo: 45, hi: 70 },
+    { id: "stogas", lo: 15, hi: 25 },
+    { id: "fasadas", lo: 14, hi: 24 },
+    { id: "apdaila", lo: 55, hi: 95 },
+    { id: "inzinerija", lo: 35, hi: 55 },
+  ],
 };
 
 /** The two groups whose €/m² the finish level legitimately moves. Everything
@@ -83,6 +100,7 @@ export type EstimatePayload = {
 const NUMBER_FORMAT: Record<Locale, { group: string; decimal: string }> = {
   lt: { group: "\u00a0", decimal: "," },
   en: { group: ",", decimal: "." },
+  us: { group: ",", decimal: "." },
 };
 
 /** 84200 → "84 200" (lt) / "84,200" (en). */
@@ -125,6 +143,7 @@ export function Estimator() {
   const c = copy.estimator;
   const workCopy = c.works;
   const rates = RATES[locale];
+  const { unit, min: MIN_AREA, max: MAX_AREA, step, start } = AREA[locale];
   /** "180-260" in the page's number format (a plain hyphen, the same
    *  range mark the dictionaries use). */
   const range = (lo: number, hi: number) =>
@@ -132,8 +151,8 @@ export function Estimator() {
 
   const [type, setType] = useState<TypeId>("namas");
   const [finish, setFinish] = useState<FinishId>("standartine");
-  const [area, setArea] = useState(180);
-  const [areaText, setAreaText] = useState("180");
+  const [area, setArea] = useState(start);
+  const [areaText, setAreaText] = useState(String(start));
   const [works, setWorks] = useState<Record<WorkId, boolean>>({
     pamatai: true,
     karkasas: true,
@@ -283,7 +302,7 @@ export function Estimator() {
                     className="k-num knst-numfield w-[92px] rounded-[4px] border border-[#D6D6D6] bg-[#FFFFFF] px-3 py-2 text-right text-[1rem] text-[#111111] transition-colors duration-[var(--d-ui)] ease-[var(--e-out)] hover:border-[#9A9A9A] focus:border-[#0C388D]"
                   />
                   <span className="text-[0.875rem] text-[#5E5E5E]">
-                    m²
+                    {unit}
                   </span>
                 </div>
               </div>
@@ -292,7 +311,7 @@ export function Estimator() {
                 type="range"
                 min={MIN_AREA}
                 max={MAX_AREA}
-                step={5}
+                step={step}
                 value={area}
                 onChange={(e) => setBoth(Number(e.target.value))}
                 aria-label={c.areaSlider}
@@ -302,8 +321,8 @@ export function Estimator() {
               <div
                 className="k-num mt-1 flex justify-between text-[0.875rem] text-[#5E5E5E]"
               >
-                <span>{MIN_AREA} m²</span>
-                <span>{MAX_AREA} m²</span>
+                <span>{fmt(MIN_AREA, locale)} {unit}</span>
+                <span>{fmt(MAX_AREA, locale)} {unit}</span>
               </div>
             </div>
 
@@ -407,7 +426,7 @@ export function Estimator() {
                     {c.resultTitle}
                   </p>
                   <p className={`k-num ${LBL} text-[#5E5E5E]`}>
-                    {typeLabel} · {area} m²
+                    {typeLabel} · {fmt(area, locale)} {unit}
                   </p>
                 </div>
 

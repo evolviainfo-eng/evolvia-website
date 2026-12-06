@@ -2,8 +2,8 @@
 
 import { useId, useRef, useState, type FormEvent } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { localizePath } from "@/i18n/config";
-import { site } from "@/content/site";
+import { anchors, localizePath } from "@/i18n/config";
+import { emailFor, site } from "@/content/site";
 import { enquiry, fill, type EnquiryCopy } from "../copy/enquiry";
 import s from "./EnquiryForm.module.css";
 
@@ -104,7 +104,7 @@ export function EnquiryForm({
     };
     const subject = fill(c.notification.mailSubject, vars);
     const body = fill(c.notification.mailBody, vars);
-    return `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    return `mailto:${emailFor(locale)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   const submit = async (e: FormEvent) => {
@@ -244,7 +244,8 @@ export function EnquiryForm({
   };
 
   const hasErrors = attempted && ORDER.some((k) => errors[k]);
-  const privacyHref = variant === "page" ? "#privatumas" : `${localizePath("/kontaktai", locale)}#privatumas`;
+  const privacyId = anchors.privacy[locale];
+  const privacyHref = variant === "page" ? `#${privacyId}` : `${localizePath("/kontaktai", locale)}#${privacyId}`;
 
   return (
     <form
@@ -346,7 +347,7 @@ export function EnquiryForm({
           <p className={s.failBody}>{c.error.body}</p>
           <div className={s.failActions}>
             <a className="btn btn-ghost" href={mailto()}>
-              {fill(c.error.mailto, { email: site.email })}
+              {fill(c.error.mailto, { email: emailFor(locale) })}
             </a>
             <button type="submit" className={s.textBtn}>
               {c.error.retry}

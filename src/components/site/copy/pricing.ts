@@ -124,8 +124,68 @@ export const pricingCopy = {
       services: "What the work includes",
     },
   },
+  us: {
+    titleA: "A clear price.",
+    titleB: "No surprises.",
+    included: "Included in the price",
+    planRenewal: "{renewal} a year for hosting, SSL, updates and support.",
+    years: {
+      a: "After the first year",
+      b: "{renewal} a year.",
+      cols: [
+        { label: "First year", amount: "site", body: "The website and the first year of maintenance." },
+        { label: "Second year", amount: "renewal", body: "Hosting, SSL, updates and support." },
+        { label: "Third year", amount: "renewal", body: "The same. Or you stop, and the files stay yours." },
+      ],
+      total: "{total} in total over three years.",
+      monthly: "No monthly fees.",
+    },
+    compare: {
+      a: "What you pay for.",
+      b: "And what stays yours.",
+      lead: "What the website price covers and what carries on under the yearly fee. Everything written here, and nothing more.",
+      cols: [
+        { name: "Website", note: "{price}, paid once" },
+        { name: "Maintenance", note: "{renewal} a year" },
+      ],
+      yes: "Included",
+      done: "Already done",
+      firstYear: "First year",
+      none: "None",
+      yours: "Yours",
+      yoursAlways: "Yours, even if you stop",
+      rows: {
+        design: "Custom design and development",
+        copy: "Copywriting and photo preparation",
+        launch: "Domain, launch and migration",
+        seo: "Optimization for Google search",
+        phone: "Built for phones and tablets",
+        hosting: "Hosting and SSL",
+        updates: "Updates and changes",
+        support: "Support",
+        monthly: "Monthly fees",
+        files: "The website files",
+      },
+    },
+    larger: {
+      a: "A larger website",
+      b: "or an online store?",
+      demosLead: "This is what the features that change the scope look like. You can open and try every example.",
+    },
+    faq: {
+      items: [0, 1, 2, 5, 7],
+    },
+    closing: {
+      a: "You see your site live.",
+      b: "Only then do you pay.",
+      lead: "Write a few sentences about your business. The price is agreed before any work starts and does not change, and you pay by card through a Stripe payment link.",
+      services: "What the work includes",
+    },
+  },
 };
 
 export type PricingCopy = (typeof pricingCopy)["lt"];
 const _en: PricingCopy = pricingCopy.en;
 void _en;
+const _us: PricingCopy = pricingCopy.us;
+void _us;

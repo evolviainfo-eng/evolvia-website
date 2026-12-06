@@ -1,15 +1,14 @@
-import { site } from "@/content/site";
 import { PRICES_GBP, gbp } from "@/i18n/prices";
 import type { Dictionary } from "@/i18n/dictionaries/lt";
 
 /* ─────────────────────────────────────────────────────────────
    English dictionary. Same shape as lt.ts (TypeScript enforces it).
 
-   The English site is the UK-market site: websites for UK builders and
-   trades, not a translation of the Lithuanian one. British spelling, the
-   same short and plain voice. Where Evolvia is registered (Kaunas,
-   Lithuania) is said where it is a legal fact: the business details, the
-   privacy notice, the invoice answer and the one FAQ answer about it.
+   The English site is the UK-market site (evolviaweb.com): websites for UK
+   builders and trades, not a translation of another site. British
+   spelling, the same short and plain voice, a studio speaking as "we". It
+   names no other site, shows no phone and says where Evolvia is registered
+   only in the privacy notice's controller entry, where the law asks for it.
    Every price comes from PRICES_GBP in prices.ts; do not type a £
    figure into this file.
    ───────────────────────────────────────────────────────────── */
@@ -41,7 +40,8 @@ export const en: Dictionary = {
     skipLink: "Skip to content",
   },
 
-  location: "Kaunas, Lithuania",
+  /** Who the site works with (llms-full.txt). */
+  location: "Working with trades across the UK",
 
   nav: {
     home: "evolvia. Home",
@@ -57,7 +57,8 @@ export const en: Dictionary = {
     closeMenu: "Close menu",
     mainNav: "Main navigation",
     language: "Language",
-    languageNames: { lt: "Lithuanian", en: "English" },
+    /** No language switch on this site; kept for the shape (endonyms). */
+    languageNames: { lt: "Lietuvių", en: "English" },
   },
 
   theme: {
@@ -79,7 +80,7 @@ export const en: Dictionary = {
       { label: "Contact", path: "/kontaktai" },
     ],
     privacy: "Privacy",
-    registration: "Self-employed, certificate No. {no}",
+    registration: "© 2026 Evolvia",
   },
 
   crumbs: {
@@ -102,7 +103,7 @@ export const en: Dictionary = {
     steps: [
       {
         title: "An enquiry by email",
-        body: "You tell us what you do and what you need. A few sentences is enough. Prefer to talk it through? That works too.",
+        body: "You tell us what you do and what you need. A few sentences is enough.",
         lead: false,
       },
       {
@@ -172,7 +173,7 @@ export const en: Dictionary = {
     ],
     result:
       "minerda.lt runs on the client's server and is found on Google. You can open the website and look around yourself.",
-    title: "Minerda. A website for a dent repair studio in Kaunas.",
+    title: "Minerda. A website for a dent repair studio.",
     homeAlt: "Minerda website home page",
     openDomain: "Open {domain}",
     viewProject: "View the full project",
@@ -306,15 +307,15 @@ export const en: Dictionary = {
       },
       {
         q: "Are you a registered business, and will I get an invoice?",
-        a: `Yes, Evolvia is a registered business. It is run by ${site.legalName} under Lithuanian self-employment certificate No. ${site.activityNo}, registered for computer programming. You receive an invoice for the work, which you can put through your business accounts as an expense.`,
+        a: "Yes, Evolvia is a registered business. You receive an invoice for the work, which you can put through your business accounts as an expense.",
       },
       {
         q: "Who are Evolvia websites for?",
         a: "Evolvia builds websites for UK tradespeople and small firms: builders, roofers, bricklayers, plasterers, bathroom fitters and electricians, especially those whose work is on Facebook or Checkatrade, with no website or an old one.",
       },
       {
-        q: "You are based in Lithuania. Does that matter?",
-        a: "Evolvia is run from Kaunas, Lithuania, and builds websites for trades across the UK. It makes no difference to the work: everything happens by email, prices are in pounds, and the website goes live on your own domain, such as a .co.uk. Evolvia's UK clients are Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth.",
+        q: "Do we need to meet, or talk on the phone?",
+        a: "No. Everything happens by email: you write a few sentences or send a link to your work, and you get a live draft to open in your browser. Prices are in pounds, and the website goes live on your own domain, such as a .co.uk. Evolvia's UK clients are Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth.",
       },
     ],
   },
@@ -328,7 +329,7 @@ export const en: Dictionary = {
     emailPlaceholder: "Email",
     messageLabel: "Message",
     messagePlaceholder: "A few words about your business and what you need",
-    notificationSubject: "New enquiry from evolvia.lt (English site)",
+    notificationSubject: "New enquiry from evolviaweb.com",
     submit: "Send enquiry",
     sending: "Sending…",
     sent: "Thank you. We have your message and will reply within a day.",
@@ -354,7 +355,7 @@ export const en: Dictionary = {
     introStrong: "How we handle your data is set out below.",
     summary: "Privacy information",
     controllerTerm: "Who is responsible",
-    controllerLead: "Evolvia, {location}. Questions and requests:",
+    controllerLead: "Martis Kuckailis (Evolvia), individual activity certificate No. 1527221, Lithuania. Questions and requests:",
     rows: [
       {
         term: "What data, and why",
@@ -374,7 +375,7 @@ export const en: Dictionary = {
       },
       {
         term: "Your rights",
-        body: "You can access, correct or delete your data, or object to its processing. Just write to us. If you are not happy with the reply, you can complain to the State Data Protection Inspectorate of Lithuania (vdai.lrv.lt). If you are in the UK, you can also complain to the Information Commissioner's Office (ico.org.uk).",
+        body: "You can access, correct or delete your data, or object to its processing. Just write to us. If you are not happy with the reply, you can complain to a data protection supervisory authority. In the UK, that is the Information Commissioner's Office (ico.org.uk).",
       },
       {
         term: "Visitor statistics",
@@ -382,7 +383,7 @@ export const en: Dictionary = {
       },
       {
         term: "Cookies",
-        body: "We use no advertising or tracking cookies. The only thing we store in your browser is one choice of yours, the site language, and only when you switch it yourself. That is why there is no consent banner here: there is nothing to consent to.",
+        body: "We use no advertising or tracking cookies, and we store nothing in your browser. That is why there is no consent banner here: there is nothing to consent to.",
       },
     ],
   },
@@ -418,11 +419,11 @@ export const en: Dictionary = {
     services: {
       metaTitle: "Websites for builders and trades",
       metaDescription:
-        "Websites for UK builders and trades: design from scratch, copy from your own words, set-up for Google search, launch on your own domain and maintenance. One fixed price, one person responsible.",
+        "Websites for UK builders and trades: design from scratch, copy from your own words, set-up for Google search, launch on your own domain and maintenance. One fixed price, one studio responsible.",
       crumb: "Services",
       eyebrow: "Services",
       title: "Web design, from start to launch.",
-      lead: "Evolvia builds websites for UK builders and trades, from the first draft to a working website on your own domain: design, development, copy, launch and maintenance, all in one pair of hands.",
+      lead: "Evolvia builds websites for UK builders and trades, from the first draft to a working website on your own domain: design, development, copy, launch and maintenance, all from one studio.",
       items: [
         {
           title: "Design that looks expensive",
@@ -446,7 +447,7 @@ export const en: Dictionary = {
         "Trades with no website, or an old one.",
         "Firms whose best work is on Facebook or Checkatrade and nowhere else.",
         "Businesses whose customers search Google first and look on a phone.",
-        "Anyone who wants a clear, fixed price and one person responsible.",
+        "Anyone who wants a clear, fixed price and one studio responsible.",
       ],
       priceLine: `A clear price: ${price}, paid once.`,
       priceLink: "See pricing",
@@ -468,12 +469,12 @@ export const en: Dictionary = {
     },
 
     minerda: {
-      metaTitle: "Minerda: a website for a dent repair studio in Kaunas",
+      metaTitle: "Minerda: a website for a dent repair studio",
       metaDescription:
-        "How Minerda, a car body studio in Kaunas, got a website from scratch: four articles, an FAQ page, structured data, an enquiry form and a launch on the client's server with valid SSL.",
+        "How Minerda, a car body studio, got a website from scratch: four articles, an FAQ page, structured data, an enquiry form and a launch on the client's server with valid SSL.",
       crumbWork: "Work",
       breadcrumbNav: "Breadcrumb",
-      title: "Minerda: a website for a dent repair studio in Kaunas.",
+      title: "Minerda: a website for a dent repair studio.",
       facts: {
         client: "Client",
         business: "Business",
@@ -531,12 +532,12 @@ export const en: Dictionary = {
       labels: {
         email: "Email",
         phone: "Phone",
-        city: "City",
+        city: "Area",
         owner: "Proprietor",
         registration: "Registration",
       },
-      registrationValue: "Self-employed, No. {no} · EVRK {nace}",
-      note: "We work officially, as a registered self-employed business. You receive an invoice for the work.",
+      registrationValue: "Evolvia",
+      note: "A registered business. You receive an invoice for the work.",
     },
 
     notFound: {
@@ -572,7 +573,7 @@ export const en: Dictionary = {
     businessDescription:
       "Evolvia builds websites for UK builders, trades and small firms, from their own photos, reviews and words. Design, development, copy, launch and maintenance for one fixed price.",
     jobTitle: "Web designer",
-    certificate: "Lithuanian self-employment certificate",
+    certificate: "Business registration",
     country: "United Kingdom",
     knowsAbout: [
       "Web design",
@@ -582,7 +583,7 @@ export const en: Dictionary = {
       "Search engine optimisation",
       "Website hosting and maintenance",
     ],
-    languages: ["English", "Lithuanian"],
+    languages: ["English"],
     serviceName: "Web design for trades",
     serviceDescription:
       "Websites for UK builders and trades: design, development, copy from the client's own words, optimisation for Google search, launch on the client's domain and the first year of maintenance.",

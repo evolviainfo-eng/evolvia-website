@@ -400,9 +400,9 @@ export const lt = {
       },
       {
         term: "Slapukai",
-        /* The language switch is the only thing the browser keeps, and
-           only when the visitor uses it. No banner needed. */
-        body: "Nenaudojame nei reklamos, nei stebėjimo slapukų. Į naršyklę įrašome tik vieną jūsų pasirinkimą, svetainės kalbą, ir tik tada, kai patys ją perjungiate. Todėl ir sutikimo juostos čia nėra: nėra ko sutikti.",
+        /* Nothing is kept in the browser: no cookies, no storage. No banner
+           needed. */
+        body: "Nenaudojame nei reklamos, nei stebėjimo slapukų ir į jūsų naršyklę nieko neįrašome. Todėl ir sutikimo juostos čia nėra: nėra ko sutikti.",
       },
     ],
   },

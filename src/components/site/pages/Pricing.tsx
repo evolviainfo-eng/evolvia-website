@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
-import { localizePath, type Locale } from "@/i18n/config";
+import { isEnglish, localizePath, type Locale } from "@/i18n/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { serviceJsonLd } from "@/content/schema";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
@@ -11,7 +11,7 @@ import { Closing, PageHead, Questions, TextLink } from "./pricing/Parts";
 import { Amount, priceSet } from "./pricing/money";
 import s from "./Pricing.module.css";
 
-/* /kainos and /en/kainos.
+/* /kainos, /pricing and /us/pricing.
 
    1. Head: the two-tone h1 and the lead, then the one plan as one flat
       panel: the figure, what it is, the enquiry at the left; everything
@@ -59,7 +59,7 @@ export function Pricing({ locale }: { locale: Locale }) {
   const larger = d.pricing.larger;
   const c = pricingCopy[locale];
   const price = priceSet(locale);
-  const en = locale === "en";
+  const en = isEnglish(locale);
   const faqs = c.faq.items.map((i) => d.faq.items[i]).filter(Boolean);
   const vars = { price: price.site.text, renewal: price.renewal.text, total: price.threeYears.text };
   const cols = c.compare.cols.map((col) => ({ name: col.name, note: fill(col.note, vars) }));
@@ -235,7 +235,7 @@ export function Pricing({ locale }: { locale: Locale }) {
           }
         />
       </main>
-      <Footer path="/kainos" />
+      <Footer />
     </>
   );
 }

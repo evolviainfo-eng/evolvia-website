@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
-import { localizePath, type Locale } from "@/i18n/config";
+import { isEnglish, localizePath, type Locale } from "@/i18n/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { serviceJsonLd } from "@/content/schema";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
@@ -11,7 +11,7 @@ import { Closing, PageHead, Questions, TextLink } from "./pricing/Parts";
 import { priceSet } from "./pricing/money";
 import s from "./Services.module.css";
 
-/* /paslaugos and /en/paslaugos.
+/* /paslaugos, /services and /us/services.
 
    1. Head: the two-tone h1, the lead, the enquiry and the price link, and
       under them a client's live site in a window (minerda.lt on the
@@ -40,7 +40,7 @@ export function Services({ locale }: { locale: Locale }) {
   const p = d.pages.services;
   const c = servicesCopy[locale];
   const price = priceSet(locale);
-  const en = locale === "en";
+  const en = isEnglish(locale);
   const faqs = c.faq.items.map((i) => d.faq.items[i]).filter(Boolean);
   const [design, search, launch, care] = p.items;
 
@@ -285,7 +285,7 @@ export function Services({ locale }: { locale: Locale }) {
           }
         />
       </main>
-      <Footer path="/paslaugos" />
+      <Footer />
     </>
   );
 }

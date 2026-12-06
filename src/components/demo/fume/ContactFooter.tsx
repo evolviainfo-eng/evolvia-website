@@ -7,6 +7,7 @@ import { Btn, Frame, H2, HAIRLINE, Label, Note, RULE, Rule, UI } from "./Type";
 const CONTACT: Record<Locale, { tel: string; phone: string; email: string }> = {
   lt: { tel: "+37060000000", phone: "+370 600 00000", email: "labas@fume.demo" },
   en: { tel: "+441174960000", phone: "0117 496 0000", email: "hello@fume.demo" },
+  us: { tel: "+15125550148", phone: "(512) 555-0148", email: "hello@fume.demo" },
 };
 
 /** The last section of the page: where to find Fumé and when it is open.

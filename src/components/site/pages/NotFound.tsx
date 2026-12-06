@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { LocaleProvider } from "@/i18n/LocaleProvider";
-import { localeInfo, localizePath, locales, splitLocale, type Locale } from "@/i18n/config";
+import { localeFromLocation, localeInfo, localizePath, locales, type Locale } from "@/i18n/config";
 import { Footer, Nav } from "@/components/site/Chrome";
 import { Motion } from "@/components/site/Motion";
 import { PointerField } from "@/components/site/PointerField";
@@ -10,18 +10,30 @@ import { chrome } from "@/components/site/copy/chrome";
 import { notFoundCopy } from "@/components/site/copy/not-found";
 import s from "./NotFound.module.css";
 
-/* The 404, in both languages at once.
+/* The 404 of all three sites.
 
-   A static export has one 404.html for every missing address, /en/...
-   included. So the page carries each language's nav, message and footer,
-   and the head script in app/global-not-found.tsx marks <html> with
-   data-locale before anything paints; the CSS module shows only the
-   matching block. Without JavaScript it reads in Lithuanian.
+   A static export has one 404.html, and the host serves it for every
+   missing address on evolvia.lt and on evolviaweb.com alike. So the page
+   is built with each site's nav, message and footer; the head script in
+   app/global-not-found.tsx marks <html> with data-locale before anything
+   paints (evolviaweb.com → en, its /us → us, anything else → lt), and the
+   CSS module shows only the matching block. Once React runs, the other
+   sites' blocks leave the document altogether, so an English visitor's
+   page holds nothing of the Lithuanian site. Without JavaScript it reads
+   in Lithuanian. */
 
-   The language switch has no page to keep here, so it goes to the other
-   language's home page (Nav and Footer get path "/"). */
+const only = (l: Locale) => s[l];
 
-const only = (l: Locale) => (l === "en" ? s.en : s.lt);
+/** The site this address belongs to, known only in the browser. */
+function useSite() {
+  const [site, setSite] = useState<Locale | null>(null);
+  useEffect(() => {
+    // Set once after mount: the server cannot know the address.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setSite(localeFromLocation(window.location.hostname, window.location.pathname, document.cookie));
+  }, []);
+  return site;
+}
 
 /** Keeps the tab title and description in the address's language: the
  *  head script sets them while the page parses, but hydration puts the
@@ -30,7 +42,7 @@ const only = (l: Locale) => (l === "en" ? s.en : s.lt);
 function useAddress() {
   const [address, setAddress] = useState<string | null>(null);
   useEffect(() => {
-    const { locale } = splitLocale(window.location.pathname);
+    const locale = localeFromLocation(window.location.hostname, window.location.pathname, document.cookie);
     const t = notFoundCopy[locale];
     const apply = () => {
       if (document.title !== t.metaTitle) document.title = t.metaTitle;
@@ -54,9 +66,11 @@ function useAddress() {
 
 export function NotFound() {
   const address = useAddress();
+  const site = useSite();
+  const shown = site ? [site] : locales;
   return (
     <>
-      {locales.map((l) => (
+      {shown.map((l) => (
         <a key={l} href="#main" className={`skip-link ${only(l)}`} lang={localeInfo[l].htmlLang}>
           {chrome[l].skip}
         </a>
@@ -64,7 +78,7 @@ export function NotFound() {
       <Motion />
       <div className="rails" aria-hidden="true" />
       <PointerField />
-      {locales.map((l) => (
+      {shown.map((l) => (
         <div key={l} className={only(l)} lang={localeInfo[l].htmlLang}>
           <LocaleProvider locale={l}>
             <Nav path="/" />
@@ -72,7 +86,7 @@ export function NotFound() {
         </div>
       ))}
       <main id="main" className={s.main}>
-        {locales.map((l) => {
+        {shown.map((l) => {
           const t = notFoundCopy[l];
           return (
             <div key={l} className={`${only(l)} ${s.block}`} lang={localeInfo[l].htmlLang}>
@@ -120,10 +134,10 @@ export function NotFound() {
           );
         })}
       </main>
-      {locales.map((l) => (
+      {shown.map((l) => (
         <div key={l} className={only(l)} lang={localeInfo[l].htmlLang}>
           <LocaleProvider locale={l}>
-            <Footer path="/" />
+            <Footer />
           </LocaleProvider>
         </div>
       ))}

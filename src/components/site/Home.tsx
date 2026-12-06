@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import type { Locale } from "@/i18n/config";
+import { isEnglish, type Locale } from "@/i18n/config";
 import { getDictionary } from "@/i18n";
 import { pageMetadata } from "@/lib/seo";
 import { Footer, Nav } from "./Chrome";
@@ -32,12 +32,12 @@ export function Home({ locale }: { locale: Locale }) {
         <Hero locale={locale} />
         <Included locale={locale} />
         <Works locale={locale} />
-        {locale === "en" ? <UkCases /> : <Minerda locale={locale} />}
+        {isEnglish(locale) ? <UkCases locale={locale} /> : <Minerda locale={locale} />}
         <Price locale={locale} />
         <Faq locale={locale} />
         <Cta locale={locale} />
       </main>
-      <Footer path="/" />
+      <Footer />
     </>
   );
 }

@@ -1,8 +1,9 @@
 import type { Locale } from "@/i18n/config";
 import { skalsaLt, type SkalsaCopy } from "@/i18n/dictionaries/lt/skalsa";
 import { skalsaEn } from "@/i18n/dictionaries/en/skalsa";
+import { skalsaUs } from "@/i18n/dictionaries/us/skalsa";
 
-/** The Skalsa demo's words in both languages.
+/** The Skalsa demo's words in each language.
  *
  *  Server components pass their `locale` prop in; client components read it
  *  with useLocale(). The client parts (basket, header, meter) import this
@@ -12,6 +13,7 @@ import { skalsaEn } from "@/i18n/dictionaries/en/skalsa";
 export const skalsaCopy: Record<Locale, SkalsaCopy> = {
   lt: skalsaLt,
   en: skalsaEn,
+  us: skalsaUs,
 };
 
 export function getSkalsaCopy(locale: Locale): SkalsaCopy {

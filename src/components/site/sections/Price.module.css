@@ -47,7 +47,7 @@
 .figLine { line-height: 0; }
 .fig {
   display: inline-block;
-  font-weight: 300;
+  font-weight: 400;
   font-size: clamp(6rem, 3rem + 9vw, 11rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
@@ -107,7 +107,7 @@
 }
 .value {
   display: inline-block;
-  font-weight: 300;
+  font-weight: 400;
   font-size: 56px;
   line-height: 1;
   letter-spacing: -0.045em;

@@ -1,4 +1,3 @@
-import { LanguageSwitch } from "@/components/ui/LanguageSwitch";
 import { demoBySlug } from "@/content/demos";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
@@ -14,8 +13,8 @@ import { localizePath, type Locale } from "@/i18n/config";
  *  Height is published as --demo-bar-h so each demo can offset its own
  *  sticky navigation.
  *
- *  It is also where the language switch lives on a demo: the demo's own
- *  header belongs to the invented company, and this bar is Evolvia's.
+ *  The demo's own header belongs to the invented company, and this bar is
+ *  Evolvia's.
  */
 export function DemoBar({ locale, slug }: { locale: Locale; slug: string }) {
   const d = getDictionary(locale);
@@ -30,15 +29,17 @@ export function DemoBar({ locale, slug }: { locale: Locale; slug: string }) {
     >
       <div className="mx-auto flex h-full max-w-[1240px] items-center gap-3 px-4 sm:gap-5 sm:px-6">
         <span className="flex shrink-0 items-center gap-2.5">
-          {/* On a phone the language switch needs the room, and the words
-              "fictional company" matter more than a second Evolvia mark:
-              the back button on the right already carries the name. */}
-          <span
-            className="wordmark text-[1.0625rem] leading-none max-sm:hidden"
-            style={{ fontWeight: 300 }}
-          >
-            evolvia.
-          </span>
+          {/* On a phone the words "fictional company" matter more than a
+              second Evolvia mark: the back button on the right already
+              carries the name. */}
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/brand/evolvia-logo-white.svg"
+            alt="evolvia."
+            width={80}
+            height={18}
+            className="h-[18px] w-auto max-sm:hidden"
+          />
           <span className="rounded-full border border-white/25 px-2 py-[3px] text-[0.6875rem] font-semibold uppercase tracking-[0.14em] text-white/70">
             {t.badge}
           </span>
@@ -48,14 +49,6 @@ export function DemoBar({ locale, slug }: { locale: Locale; slug: string }) {
           <span className="sm:hidden">{t.barShort}</span>
           <span className="hidden sm:inline">{fill(t.barLong, { name })}</span>
         </p>
-
-        <LanguageSwitch
-          locale={locale}
-          path={`/demo/${slug}`}
-          label={d.nav.language}
-          names={d.nav.languageNames}
-          tone="ink"
-        />
 
         <a
           href={localizePath("/darbai", locale)}

@@ -1,6 +1,6 @@
 import { Arrow, Chapter, External, Window } from "@/components/site/ui/Primitives";
-import { localizePath } from "@/i18n/config";
-import { ukCases, ukCasesCopy, type UkCase } from "@/components/site/copy/uk-cases";
+import { localizePath, type Locale } from "@/i18n/config";
+import { ukCasesCopyFor, ukCasesFor, type UkCase } from "@/components/site/copy/uk-cases";
 import s from "./Minerda.module.css";
 import u from "./UkCases.module.css";
 
@@ -9,9 +9,11 @@ import u from "./UkCases.module.css";
    window with the phone on its corner and four captions beside it, then one
    quiet row with the domain, the case link and the live site). Two clients
    follow each other; the second mirrors the first, captions on the right,
-   so the pair reads as two objects rather than a repeated row. */
-export function UkCases() {
-  const c = ukCasesCopy;
+   so the pair reads as two objects rather than a repeated row. The US site
+   shows the same two clients in its own words (copy/uk-cases.ts). */
+export function UkCases({ locale = "en" }: { locale?: Locale } = {}) {
+  const c = ukCasesCopyFor(locale);
+  const cases = ukCasesFor(locale);
   return (
     <section id="clients" className={`sec ${s.band}`} data-tone="dark" aria-labelledby="clients-h">
       <div className="wrap">
@@ -28,7 +30,7 @@ export function UkCases() {
         />
       </div>
 
-      {ukCases.map((k, i) => (
+      {cases.map((k, i) => (
         <article key={k.slug} className={u.client} aria-labelledby={`client-${k.slug}`}>
           <CaseStory k={k} mirror={i % 2 === 1} />
           <div className="wrap">
@@ -40,7 +42,7 @@ export function UkCases() {
                 · {k.nameB.replace(/\.$/, "")}
               </p>
               <div className={s.links}>
-                <a className={`${s.link} ${s.quiet}`} href={localizePath(`/darbai/${k.slug}`, "en")}>
+                <a className={`${s.link} ${s.quiet}`} href={localizePath(`/darbai/${k.slug}`, locale)}>
                   {c.caseLink}
                   <Arrow />
                 </a>

@@ -1,25 +1,31 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { splitLocale } from "@/i18n/config";
+import { anchors, localizePath } from "@/i18n/config";
+import { useLocale } from "@/i18n/LocaleProvider";
 import { EnquirySheet } from "./EnquirySheet";
 
 /* Mounted once by SiteShell. Turns every [data-enquiry] link (the
    EnquiryLink in Chrome.tsx, wherever it is used) into the enquiry sheet,
    with one delegated click listener. Without JavaScript the same links go
-   to the form on /kontaktai#uzklausa.
+   to the form on the contact page (/kontaktai#uzklausa, /contact#enquiry,
+   /us/contact#inquiry).
 
-   On /kontaktai itself the form is already on the page, so a click there
+   On the contact page itself the form is already there, so a click
    scrolls to it and puts the cursor in the first field instead. On every
-   other page, arriving with #uzklausa in the address opens the sheet. */
+   other page, arriving with the form's #anchor in the address opens the
+   sheet. */
 
 type Lenisish = { scrollTo: (t: Element | number, o?: { offset?: number; duration?: number }) => void };
 
-function onContactPage() {
-  return splitLocale(window.location.pathname.replace(/\/+$/, "") || "/").path === "/kontaktai";
+function onContactPage(contactPath: string) {
+  return (window.location.pathname.replace(/\/+$/, "") || "/") === contactPath;
 }
 
 export function EnquiryHost() {
+  const locale = useLocale();
+  const contactPath = localizePath("/kontaktai", locale);
+  const formId = anchors.form[locale];
   const [mounted, setMounted] = useState(false);
   const [open, setOpen] = useState(false);
   const returnTo = useRef<HTMLElement | null>(null);
@@ -32,10 +38,10 @@ export function EnquiryHost() {
 
   const close = useCallback(() => {
     setOpen(false);
-    if (window.location.hash === "#uzklausa") {
+    if (window.location.hash === `#${formId}`) {
       history.replaceState(history.state, "", window.location.pathname + window.location.search);
     }
-  }, []);
+  }, [formId]);
 
   const exited = useCallback(() => {
     setMounted(false);
@@ -46,7 +52,7 @@ export function EnquiryHost() {
 
   useEffect(() => {
     const goToForm = () => {
-      const form = document.getElementById("uzklausa");
+      const form = document.getElementById(formId);
       if (!form) return false;
       const lenis = (window as unknown as { __lenis?: Lenisish }).__lenis;
       if (lenis) lenis.scrollTo(form, { offset: -96, duration: 0.9 });
@@ -74,12 +80,12 @@ export function EnquiryHost() {
           trigger = menu;
         }
       }
-      if (onContactPage() && goToForm()) return;
+      if (onContactPage(contactPath) && goToForm()) return;
       openSheet(trigger);
     };
 
     const fromHash = () => {
-      if (window.location.hash !== "#uzklausa" || onContactPage()) return;
+      if (window.location.hash !== `#${formId}` || onContactPage(contactPath)) return;
       openSheet(null);
     };
 
@@ -91,7 +97,7 @@ export function EnquiryHost() {
       document.removeEventListener("click", onClick);
       window.removeEventListener("hashchange", fromHash);
     };
-  }, [openSheet]);
+  }, [openSheet, contactPath, formId]);
 
   return mounted ? <EnquirySheet open={open} onClose={close} onExited={exited} /> : null;
 }

@@ -1,5 +1,5 @@
 import { getDictionary } from "@/i18n";
-import { site } from "@/content/site";
+import { emailFor } from "@/content/site";
 import { Chapter } from "@/components/site/ui/Primitives";
 import type { Locale } from "@/i18n/config";
 import { faq } from "@/components/site/copy/faq";
@@ -33,8 +33,8 @@ export function Faq({ locale = "lt" }: { locale?: Locale } = {}) {
               lead={
                 <>
                   {c.before}{" "}
-                  <a className={s.mail} href={`mailto:${site.email}`}>
-                    {site.email}
+                  <a className={s.mail} href={`mailto:${emailFor(locale)}`}>
+                    {emailFor(locale)}
                   </a>
                   {c.after}
                 </>

@@ -134,11 +134,12 @@ export function getBundles(locale: Locale): Bundle[] {
 }
 
 /** Free-delivery threshold and the fee below it, in each page's currency:
- *  euros on the Lithuanian shop, pounds on the English (UK) one. The
+ *  euros on the Lithuanian shop, pounds on the English (UK) one, dollars on the US one. The
  *  dictionaries repeat these figures in sentences, so change them together. */
 export const SHIPPING: Record<Locale, { freeFrom: number; fee: number }> = {
   lt: { freeFrom: 40, fee: 3.5 },
   en: { freeFrom: 35, fee: 3.95 },
+  us: { freeFrom: 50, fee: 5.95 },
 };
 
 export interface CartItemDef {
@@ -192,9 +193,24 @@ const GBP: Record<ProductId | BundleId, number> = {
   "b-2": 48,
 };
 
+/** The US page is the same workshop in Portland, Maine, selling in dollars
+ *  at prices set for a US shop. The trio's "$78.00 separately" in the US
+ *  dictionary is p-1 + p-2 + p-3 here. */
+const USD: Record<ProductId | BundleId, number> = {
+  "p-1": 28,
+  "p-2": 24,
+  "p-3": 26,
+  "p-4": 32,
+  "p-5": 19,
+  "p-6": 28,
+  "b-1": 68,
+  "b-2": 62,
+};
+
 /** An item's price on a page, in that page's currency. */
 export function priceOf(id: string, locale: Locale): number {
   if (locale === "en") return GBP[id as ProductId | BundleId] ?? 0;
+  if (locale === "us") return USD[id as ProductId | BundleId] ?? 0;
   return CATALOG[id]?.price ?? 0;
 }
 
@@ -230,14 +246,15 @@ export function getCatalog(locale: Locale): Record<string, CartItem> {
   return items;
 }
 
-/** An amount in the page's currency: 24 → „24,00 €“ (lt), "£24.00" (en).
+/** An amount in the page's currency: 24 → „24,00 €“ (lt), "£24.00" (en), "$24.00" (us).
  *
  *  The Lithuanian format is kept exactly as it always was (no thousands
  *  separator). The English page is a UK shop and leads with the pound
  *  sign, as British shops write it. */
 export function eur(value: number, locale: Locale): string {
-  if (locale === "en") {
-    return `£${value.toLocaleString(localeInfo.en.intl, {
+  if (locale === "en" || locale === "us") {
+    const sign = locale === "us" ? "$" : "£";
+    return `${sign}${value.toLocaleString(localeInfo[locale].intl, {
       minimumFractionDigits: 2,
       maximumFractionDigits: 2,
     })}`;

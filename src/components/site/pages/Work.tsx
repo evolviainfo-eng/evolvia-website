@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import type { Locale } from "@/i18n/config";
-import { localizePath } from "@/i18n/config";
+import { displayHost, isEnglish, localizePath, type Locale } from "@/i18n/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
 import { Arrow, Chapter, External } from "@/components/site/ui/Primitives";
 import { minerdaWork, work } from "@/components/site/copy/work";
-import { ukCases, ukCasesCopy } from "@/components/site/copy/uk-cases";
+import { ukCasesCopyFor, ukCasesFor } from "@/components/site/copy/uk-cases";
 import { Device } from "./work/Device";
 import s from "./Work.module.css";
 
@@ -33,7 +32,7 @@ export function workMetadata(locale: Locale): Metadata {
 
 export function Work({ locale }: { locale: Locale }) {
   const c = work[locale];
-  const en = locale === "en";
+  const en = isEnglish(locale);
 
   return (
     <>
@@ -56,7 +55,7 @@ export function Work({ locale }: { locale: Locale }) {
 
         {/* ── The client work: Minerda (lt), the two UK clients (en) ── */}
         {en ? (
-          ukCases.map((k, i) => (
+          ukCasesFor(locale).map((k, i) => (
             <ClientBlock
               key={k.slug}
               id={`${k.slug}-h`}
@@ -71,9 +70,9 @@ export function Work({ locale }: { locale: Locale }) {
               nameA={k.nameA}
               nameB={k.nameB}
               summary={k.summary}
-              caseLink={ukCasesCopy.caseLink}
-              open={`${ukCasesCopy.openPrefix} ${k.domain}`}
-              newWindow={ukCasesCopy.newWindow}
+              caseLink={ukCasesCopyFor(locale).caseLink}
+              open={`${ukCasesCopyFor(locale).openPrefix} ${k.domain}`}
+              newWindow={ukCasesCopyFor(locale).newWindow}
               facts={k.facts}
             />
           ))
@@ -132,7 +131,7 @@ export function Work({ locale }: { locale: Locale }) {
                     </div>
                     <a className={s.shot} href={href} tabIndex={-1} aria-hidden="true" data-scrub="">
                       <Device
-                        address={`evolvia.lt${en ? "/en" : ""}/demo/${d.slug}`}
+                        address={`${displayHost(locale)}${localizePath(`/demo/${d.slug}`, locale)}`}
                         desktop={{ src: `${shot}.webp`, width: 1500, height: 938, alt: "" }}
                         phone={{ src: `${shot}-m.webp`, width: 360, height: 735, alt: "" }}
                       />
@@ -162,7 +161,7 @@ export function Work({ locale }: { locale: Locale }) {
           </div>
         </section>
       </main>
-      <Footer path={PATH} />
+      <Footer />
     </>
   );
 }

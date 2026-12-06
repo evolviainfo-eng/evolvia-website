@@ -19,14 +19,15 @@
   text-align: center;
 }
 
-/* Hero-sized, Geist 400, tight: fills the screen at 1440 and still fits
-   three lines above the buttons in a 700 px laptop view. */
+/* Hero-sized, brand heading weight (Instrument Sans 600, -0.03em): fills
+   the screen at 1440 and still fits three lines above the buttons in a
+   700 px laptop view. */
 .inner .title {
   max-width: 14ch;
-  font-weight: 400;
+  font-weight: 600;
   font-size: clamp(3rem, 1.2rem + 5.4vw, 6rem);
   line-height: 1.02;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.03em;
   text-wrap: balance;
 }
 .line { display: block; }

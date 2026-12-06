@@ -1,6 +1,6 @@
 /* Home, Price: the words around the figures. The figures themselves come
-   from src/i18n/prices.ts (EUR on the Lithuanian site, GBP on the English
-   one) and are never written here. */
+   from src/i18n/prices.ts (EUR on the Lithuanian site, GBP on the UK one,
+   USD on the US one) and are never written here. */
 
 type PriceCopy = {
   titleA: string;
@@ -54,4 +54,21 @@ const en: PriceCopy = {
   more: "Pricing in detail",
 };
 
-export const price = { lt, en };
+const us: PriceCopy = {
+  titleA: "One price.",
+  titleB: "Paid once.",
+  once: "paid once",
+  statementA: "The price covers design and development, copy and photos, the domain and the launch,",
+  statementB: "Google search, the phone layout, hosting, SSL and updates for the first year.",
+  firstYear: "First year",
+  firstYearNote: "in extra fees",
+  later: "From the second year",
+  laterNote: "a year for hosting, SSL, updates and support",
+  filesA: "The files stay yours.",
+  filesB: "If you decide to stop the maintenance, the website files stay with you.",
+  largerA: "A larger website or an online store?",
+  largerB: "Priced by scope, with an exact estimate within a day.",
+  more: "Pricing in detail",
+};
+
+export const price = { lt, en, us };

@@ -2,78 +2,661 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "redirects": [
     {
-      "source": "/:path*",
+      "source": "/",
       "has": [
         {
           "type": "host",
-          "value": "www.evolviaweb.com"
-        }
-      ],
-      "destination": "https://www.evolvia.lt/en",
-      "permanent": true
-    },
-    {
-      "source": "/:path*",
-      "has": [
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        },
         {
-          "type": "host",
-          "value": "evolviaweb.com"
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "US"
         }
       ],
-      "destination": "https://www.evolvia.lt/en",
-      "permanent": true
+      "destination": "/us",
+      "permanent": false
     },
     {
       "source": "/",
       "has": [
         {
-          "type": "host",
-          "value": "www.evolviaweb.com"
+          "type": "cookie",
+          "key": "evolvia_site",
+          "value": "web"
+        },
+        {
+          "type": "header",
+          "key": "x-vercel-ip-country",
+          "value": "US"
         }
       ],
-      "destination": "https://www.evolvia.lt/en",
-      "permanent": true
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        }
+      ],
+      "destination": "/us",
+      "permanent": false
     },
     {
       "source": "/",
       "has": [
         {
-          "type": "host",
-          "value": "evolviaweb.com"
+          "type": "query",
+          "key": "geo",
+          "value": "US"
         }
       ],
-      "destination": "https://www.evolvia.lt/en",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        }
+      ],
+      "destination": "/us",
+      "permanent": false
+    },
+    {
+      "source": "/en",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com",
+      "permanent": true
+    },
+    {
+      "source": "/en/paslaugos",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/services",
+      "permanent": true
+    },
+    {
+      "source": "/en/paslaugos/:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/services/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/darbai",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/work",
+      "permanent": true
+    },
+    {
+      "source": "/en/darbai/:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/work/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/kainos",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/en/kainos/:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/pricing/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/duk",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/faq",
+      "permanent": true
+    },
+    {
+      "source": "/en/duk/:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/faq/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/kontaktai",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/contact",
+      "permanent": true
+    },
+    {
+      "source": "/en/kontaktai/:slug",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/contact/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/us",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/us",
+      "permanent": true
+    },
+    {
+      "source": "/us/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "https://evolviaweb.com/us/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/en",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/en/paslaugos",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/en/paslaugos/:slug",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/services/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/darbai",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/en/darbai/:slug",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/work/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/kainos",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/pricing",
+      "permanent": true
+    },
+    {
+      "source": "/en/kainos/:slug",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/pricing/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/duk",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/faq",
+      "permanent": true
+    },
+    {
+      "source": "/en/duk/:slug",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/faq/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/kontaktai",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/en/kontaktai/:slug",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/contact/:slug",
+      "permanent": true
+    },
+    {
+      "source": "/en/:path*",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/lt",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
+      "destination": "https://evolvia.lt",
+      "permanent": true
+    },
+    {
+      "source": "/lt/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
+      "destination": "https://evolvia.lt/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/lt",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/lt/:path*",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
+      "destination": "/:path*",
       "permanent": true
     },
     {
       "source": "/kontaktas.html",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
       "destination": "/#kontaktai",
       "permanent": true
     },
     {
       "source": "/kontaktas",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
       "destination": "/#kontaktai",
       "permanent": true
     },
     {
       "source": "/aciu.html",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
       "destination": "/",
       "permanent": true
     },
     {
       "source": "/aciu",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
       "destination": "/",
       "permanent": true
     },
     {
       "source": "/privatumas.html",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
       "destination": "/",
       "permanent": true
     },
     {
       "source": "/privatumas",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
       "destination": "/",
       "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
+      "destination": "/en"
+    },
+    {
+      "source": "/:path((?!us(?:/|$)).*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolviaweb\\.com"
+        }
+      ],
+      "destination": "/en/:path"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "evolvia_site",
+          "value": "web"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "lt"
+        }
+      ],
+      "destination": "/en"
+    },
+    {
+      "source": "/:path((?!us(?:/|$)).*)",
+      "has": [
+        {
+          "type": "cookie",
+          "key": "evolvia_site",
+          "value": "web"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "lt"
+        }
+      ],
+      "destination": "/en/:path"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "site",
+          "value": "web"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "lt"
+        }
+      ],
+      "destination": "/en"
+    },
+    {
+      "source": "/:path((?!us(?:/|$)).*)",
+      "has": [
+        {
+          "type": "query",
+          "key": "site",
+          "value": "web"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "lt"
+        }
+      ],
+      "destination": "/en/:path"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/lt"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia\\.lt"
+        }
+      ],
+      "destination": "/lt/:path*"
+    },
+    {
+      "source": "/",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        },
+        {
+          "type": "cookie",
+          "key": "evolvia_site",
+          "value": "web"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "web"
+        }
+      ],
+      "destination": "/lt"
+    },
+    {
+      "source": "/:path*",
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        },
+        {
+          "type": "cookie",
+          "key": "evolvia_site",
+          "value": "web"
+        },
+        {
+          "type": "query",
+          "key": "site",
+          "value": "web"
+        }
+      ],
+      "destination": "/lt/:path*"
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "query",
+          "key": "site",
+          "value": "lt"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        }
+      ],
+      "destination": "/lt"
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "query",
+          "key": "site",
+          "value": "lt"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        }
+      ],
+      "destination": "/lt/:path*"
     }
   ],
   "headers": [
@@ -87,11 +670,55 @@
       ]
     },
     {
-      "source": "/en/demo/(.*)",
+      "source": "/us/demo/(.*)",
       "headers": [
         {
           "key": "X-Robots-Tag",
           "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "query",
+          "key": "site",
+          "value": "web"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "evolvia_site=web; Path=/; SameSite=Lax"
+        }
+      ]
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "query",
+          "key": "site",
+          "value": "lt"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "(?:www\\.)?evolvia(?:\\.lt|web\\.com)"
+        }
+      ],
+      "headers": [
+        {
+          "key": "Set-Cookie",
+          "value": "evolvia_site=; Path=/; Max-Age=0; SameSite=Lax"
         }
       ]
     }

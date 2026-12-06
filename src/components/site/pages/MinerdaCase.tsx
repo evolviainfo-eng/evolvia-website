@@ -212,7 +212,7 @@ export function MinerdaCase({ locale }: { locale: Locale }) {
           </div>
         </section>
       </main>
-      <Footer path={PATH} />
+      <Footer />
     </>
   );
 }

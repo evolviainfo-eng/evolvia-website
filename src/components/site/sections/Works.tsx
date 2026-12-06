@@ -1,5 +1,5 @@
 import { Arrow, Window } from "@/components/site/ui/Primitives";
-import { localizePath, type Locale } from "@/i18n/config";
+import { displayHost, localizePath, type Locale } from "@/i18n/config";
 import { works } from "@/components/site/copy/works";
 import { Screen } from "./works/Screen";
 import s from "./Works.module.css";
@@ -33,7 +33,7 @@ export function Works({ locale = "lt" }: { locale?: Locale } = {}) {
                 return (
                   <a key={d.slug} className={s.card} href={href}>
                     <div aria-hidden="true">
-                      <Window address={`evolvia.lt${href}`} tag={d.tag} className={s.win}>
+                      <Window address={`${displayHost(locale)}${href}`} tag={d.tag} className={s.win}>
                         <Screen slug={d.slug} locale={locale} />
                       </Window>
                     </div>

@@ -3,11 +3,13 @@
    index of the site's pages. Type: .t-hero title, .t-lead lead, 13 px mono
    address, 16 px / 500 index labels with 14 px notes.
 
-   Language: the head script sets html[data-locale="en"] on /en/...
-   addresses before paint; the blocks of the other language are hidden. */
+   Site: the head script sets html[data-locale="en" | "us"] on
+   evolviaweb.com before paint; the blocks of the other sites are hidden
+   (and removed once React runs). No data-locale = evolvia.lt. */
 
-:global(html[data-locale="en"]) .lt { display: none !important; }
-:global(html:not([data-locale="en"])) .en { display: none !important; }
+:global(html[data-locale="en"]) .lt, :global(html[data-locale="en"]) .us,
+:global(html[data-locale="us"]) .lt, :global(html[data-locale="us"]) .en,
+:global(html:not([data-locale])) .en, :global(html:not([data-locale])) .us { display: none !important; }
 
 .main { min-height: 100svh; display: grid; }
 .block { display: grid; align-content: center; padding-top: calc(var(--nav-h) + clamp(48px, 9vh, 120px)); padding-bottom: clamp(56px, 9vh, 112px); }

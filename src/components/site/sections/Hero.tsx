@@ -3,7 +3,7 @@ import { HeroIntro } from "./hero/HeroIntro";
 import { HeroWindow } from "./hero/HeroWindow";
 import { EnquiryLink } from "../Chrome";
 import { hero } from "../copy/hero";
-import type { Locale } from "@/i18n/config";
+import { isEnglish, type Locale } from "@/i18n/config";
 
 /** First fold: a centred two-tone headline, one lead, two buttons, a
  *  one-line caption that says what the window below is, and the
@@ -16,7 +16,7 @@ export function Hero({ locale = "lt" }: { locale?: Locale } = {}) {
     <section id="hero" className={`sec ${s.hero}`} data-tone="dark" aria-labelledby="hero-title">
       <HeroIntro />
       <div className={`wrap ${s.top}`}>
-        <h1 id="hero-title" className={`t-hero ${s.h1} ${locale === "en" ? s.h1Long : ""}`} data-split="reveal">
+        <h1 id="hero-title" className={`t-hero ${s.h1} ${isEnglish(locale) ? s.h1Long : ""}`} data-split="reveal">
           {c.h1a}
           <br />
           <span className="dim">{c.h1b}</span>

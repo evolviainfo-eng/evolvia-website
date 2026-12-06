@@ -109,10 +109,21 @@ const PROJECTS: {
 
 /** The index in one language: the facts above joined with that language's
  *  words. Built once per language, so the array a render reads is stable. */
+/** The same floor areas for the US page, in square feet (rounded). */
+const AREA_US: Record<ProjectId, string> = {
+  "p-1": "840 sq ft",
+  "p-5": "2,000 sq ft",
+  "p-2": "580 sq ft",
+  "p-3": "990 sq ft",
+  "p-6": "500 sq ft",
+  "p-4": "1,530 sq ft",
+};
+
 function projectsIn(locale: Locale): FormaProject[] {
   const t = getFormaCopy(locale).projects;
   return PROJECTS.map((p) => ({
     ...p,
+    area: locale === "us" ? AREA_US[p.id] : p.area,
     ...t.items[p.id],
     kindLabel: t.kinds[p.kind],
   }));
@@ -121,6 +132,7 @@ function projectsIn(locale: Locale): FormaProject[] {
 const PROJECTS_BY_LOCALE: Record<Locale, FormaProject[]> = {
   lt: projectsIn("lt"),
   en: projectsIn("en"),
+  us: projectsIn("us"),
 };
 
 /* Filter words are in the dictionary under the same ids. */

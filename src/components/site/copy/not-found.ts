@@ -1,7 +1,7 @@
-import { eur, gbp, PRICES_EUR, PRICES_GBP } from "@/i18n/prices";
+import { eur, gbp, usd, PRICES_EUR, PRICES_GBP, PRICES_USD } from "@/i18n/prices";
 
 /* Words of the one 404 page. It is a single static file served for every
-   missing address in both languages, so both entries render and the head
+   missing address on every site, so every entry renders and the head
    script in app/global-not-found.tsx shows the one the address asks for.
    Title, lead and buttons match pages.notFound in the dictionaries. */
 
@@ -53,4 +53,22 @@ const en: NotFoundCopy = {
   ],
 };
 
-export const notFoundCopy = { lt, en } as const;
+const us: NotFoundCopy = {
+  metaTitle: "Page not found · Evolvia",
+  metaDescription: "This page does not exist or has moved.",
+  title: "This page is no longer here.",
+  lead: "The link is out of date or the address is wrong. The page you are looking for does not exist.",
+  addressLabel: "Address",
+  home: "Back to home",
+  work: "See the work",
+  indexTitle: "Where next",
+  index: [
+    { path: "/paslaugos", label: "Services", note: "What a website includes" },
+    { path: "/darbai", label: "Work", note: "Two client websites and four examples" },
+    { path: "/kainos", label: "Pricing", note: `${usd(PRICES_USD.site)}, paid once` },
+    { path: "/duk", label: "FAQ", note: "Common questions" },
+    { path: "/kontaktai", label: "Contact", note: "Inquiry and business details" },
+  ],
+};
+
+export const notFoundCopy = { lt, en, us } as const;

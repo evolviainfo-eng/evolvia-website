@@ -2,35 +2,35 @@ import type { Metadata } from "next";
 import { absoluteUrl, pageLocales } from "@/content/site";
 import { getDictionary } from "@/i18n";
 import {
-  defaultLocale,
+  englishLocales,
+  isEnglish,
   localeInfo,
-  localizePath,
-  locales,
   type Locale,
 } from "@/i18n/config";
 
+/** The share card: the wordmark alone on black, 1200 x 630. Same for every
+ *  site, because it carries no words. */
 const OG_IMAGE = {
-  url: "/brand/lockup-dark.png",
-  width: 1600,
-  height: 900,
+  url: "/brand/og.png",
+  width: 1200,
+  height: 630,
 } as const;
 
-/** hreflang alternates for a language-neutral path: one entry per language
- *  the page exists in (content/site.ts, pageLocales), plus x-default, which
- *  points at the Lithuanian original, only where that original exists. A
- *  page in one language only lists itself and nothing that would 404. */
-export function languageAlternates(path: string): Record<string, string> {
-  const have = pageLocales(path);
+/** hreflang alternates for a language-neutral path on one site.
+ *
+ *  Only the two English-language sites are paired (en-GB and en-US, with
+ *  x-default on the UK site, which is what evolviaweb.com serves anyone
+ *  outside the US). The Lithuanian site declares no alternates at all: it
+ *  is a separate site, not a translation of the English ones. */
+export function languageAlternates(path: string, locale: Locale): Record<string, string> {
+  if (!isEnglish(locale)) return {};
+  const have = pageLocales(path).filter(isEnglish);
+  if (have.length < 2) return {};
   const languages: Record<string, string> = {};
-  for (const locale of locales) {
-    if (!have.includes(locale)) continue;
-    languages[localeInfo[locale].hreflang] = absoluteUrl(
-      localizePath(path, locale),
-    );
+  for (const l of englishLocales) {
+    languages[localeInfo[l].hreflang] = absoluteUrl(path, l);
   }
-  if (have.includes(defaultLocale) && have.length > 1) {
-    languages["x-default"] = absoluteUrl(localizePath(path, defaultLocale));
-  }
+  languages["x-default"] = absoluteUrl(path, "en");
   return languages;
 }
 
@@ -49,7 +49,7 @@ export function breadcrumbJsonLd(
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: absoluteUrl(localizePath(item.path, locale)),
+      item: absoluteUrl(item.path, locale),
     })),
   };
 }
@@ -76,21 +76,21 @@ export function pageMetadata({
   shareDescription?: string;
 }): Metadata {
   const d = getDictionary(locale);
-  const url = absoluteUrl(localizePath(path, locale));
+  const url = absoluteUrl(path, locale);
   const fullTitle = absoluteTitle ? title : `${title} · Evolvia`;
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
-    alternates: { canonical: url, languages: languageAlternates(path) },
+    alternates: { canonical: url, languages: languageAlternates(path, locale) },
     openGraph: {
       title: fullTitle,
       description: shareDescription,
       url,
       siteName: "Evolvia",
       locale: localeInfo[locale].ogLocale,
-      alternateLocale: pageLocales(path)
-        .filter((l) => l !== locale)
-        .map((l) => localeInfo[l].ogLocale),
+      alternateLocale: Object.keys(languageAlternates(path, locale)).length
+        ? englishLocales.filter((l) => l !== locale).map((l) => localeInfo[l].ogLocale)
+        : undefined,
       type: "website",
       images: [{ ...OG_IMAGE, alt: d.meta.ogImageAlt }],
     },
@@ -110,7 +110,7 @@ export function pageMetadata({
 export function rootMetadata(locale: Locale): Metadata {
   const d = getDictionary(locale);
   return {
-    metadataBase: new URL(absoluteUrl("/")),
+    metadataBase: new URL(localeInfo[locale].origin),
     title: {
       default: d.meta.title,
       template: "%s · Evolvia",
@@ -121,7 +121,7 @@ export function rootMetadata(locale: Locale): Metadata {
     openGraph: {
       title: d.meta.title,
       description: d.meta.shareDescription,
-      url: absoluteUrl(localizePath("/", locale)),
+      url: absoluteUrl("/", locale),
       siteName: "Evolvia",
       locale: localeInfo[locale].ogLocale,
       type: "website",

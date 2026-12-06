@@ -98,7 +98,7 @@
 .step[data-lead] { border-top-color: var(--fg); }
 .stepNo { font-size: 14px; color: var(--fg-2); }
 .step[data-lead] .stepNo { color: var(--fg); }
-.stepTitle { margin-top: 6px; font-size: 20px; font-weight: 400; line-height: 1.25; letter-spacing: -0.02em; color: var(--fg); text-wrap: balance; }
+.stepTitle { margin-top: 6px; font-size: 20px; font-weight: 600; line-height: 1.25; letter-spacing: -0.02em; color: var(--fg); text-wrap: balance; }
 .stepBody { font-size: 15px; line-height: 1.6; color: var(--fg-2); text-wrap: pretty; }
 .stepNote { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--fg); }
 

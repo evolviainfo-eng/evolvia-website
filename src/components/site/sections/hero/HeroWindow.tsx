@@ -7,6 +7,7 @@ import { useScene, type Build } from "@/components/site/ui/scene";
 import { Window, Status, Toggle, Lock } from "@/components/site/ui/Primitives";
 import { Envelope } from "./glyphs";
 import { useLocale } from "@/i18n/LocaleProvider";
+import { emailFor } from "@/content/site";
 import { hero, type HeroCopy } from "../../copy/hero";
 import s from "../Hero.module.css";
 
@@ -265,7 +266,8 @@ const build: Build = (tl, { q, one, init, root }) => {
 
 export function HeroWindow() {
   const ref = useRef<HTMLDivElement>(null);
-  const w = hero[useLocale()].win;
+  const locale = useLocale();
+  const w = hero[locale].win;
   const STEPS = w.steps;
   useScene(ref, build, { loop: true, repeatDelay: 0, delay: 0.75, start: "top bottom" });
 
@@ -320,7 +322,7 @@ export function HeroWindow() {
                         b={
                           <>
                             <Status state="done" />
-                            {w.mail.sent} <span className={s.dot}>·</span> <span className="mono">info@evolvia.lt</span>
+                            {w.mail.sent} <span className={s.dot}>·</span> <span className="mono">{emailFor(locale)}</span>
                           </>
                         }
                       />
@@ -329,7 +331,7 @@ export function HeroWindow() {
                       <div className={s.mbodyIn}>
                         <div className={s.field}>
                           <span className={s.fl}>{w.mail.to}</span>
-                          <span className="chip chip-mono">info@evolvia.lt</span>
+                          <span className="chip chip-mono">{emailFor(locale)}</span>
                         </div>
                         <div className={s.field}>
                           <span className={s.fl}>{w.mail.subjectLabel}</span>

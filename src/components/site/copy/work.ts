@@ -6,7 +6,9 @@
    shows the two UK clients from copy/uk-cases.ts. The English demo lines
    follow the UK relocation of the demos: a builder in Manchester, an
    open-fire restaurant in Bristol, an interior studio in London and a
-   candle workshop in Edinburgh. */
+   candle workshop in Edinburgh. The US page shows the same two clients,
+   marked as work in England, and names no city for the demos: add one here
+   once the US demos have theirs. */
 
 export type DemoSlug = "konstrukta" | "fume" | "forma" | "skalsa";
 
@@ -191,4 +193,65 @@ const en: WorkCopy = {
   },
 };
 
-export const work = { lt, en };
+const us: WorkCopy = {
+  metaTitle: "Work",
+  metaDescription:
+    "Gilt Edged Bathrooms in Essex, England, and A F Building Solutions in Whitworth, England: two client websites, live on their own domains. Alongside them, four sample websites you can open and try.",
+  crumb: "Work",
+  titleA: "Work.",
+  titleB: "Two client websites and four you can try out.",
+  lead: "Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth, both in England, are real clients, and both websites are live on their own domains. Below them are four examples you can open and click through.",
+  demos: {
+    titleA: "Four websites",
+    titleB: "you can try out.",
+    lead: "These are sample websites, not client commissions. Each one has a working feature: open it and click through yourself. This is the level of quality to expect.",
+    tryLabel: "What to try.",
+    open: "Open",
+    items: [
+      {
+        slug: "konstrukta",
+        name: "Konstrukta.",
+        label: "Concept",
+        sector: "General contractor",
+        tagline: "A website for a general contractor: solid, structured and convincing from the first screen.",
+        feature: "A working estimate calculator.",
+        scope: ["Business website", "Project gallery", "Estimate calculator"],
+      },
+      {
+        slug: "fume",
+        name: "Fumé.",
+        label: "Demo",
+        sector: "Open-fire restaurant and wine bar",
+        tagline: "A 34-seat restaurant with a menu and table reservations. You feel the atmosphere before you open the door.",
+        feature: "Working table reservations.",
+        scope: ["Menu", "Table reservations", "Atmosphere photography"],
+      },
+      {
+        slug: "forma",
+        name: "Forma.",
+        label: "Demo",
+        sector: "Interior design studio",
+        tagline: "An interior studio portfolio: a project index where the work speaks for itself.",
+        feature: "A filterable project index with a gallery.",
+        scope: ["Portfolio", "Project filter", "Gallery"],
+      },
+      {
+        slug: "skalsa",
+        name: "Skalsa.",
+        label: "Concept",
+        sector: "Candle workshop with an online store",
+        tagline: "Handmade candles online: catalog, cart and checkout in one clean system.",
+        feature: "A working cart and checkout flow.",
+        scope: ["Product catalog", "Cart", "Checkout flow"],
+      },
+    ],
+  },
+  close: {
+    lineA: "See it live.",
+    lineB: "Only then do you pay.",
+    sub: "Write a few sentences about your business. You get a live draft that you can open just like these websites.",
+    prices: "See pricing",
+  },
+};
+
+export const work = { lt, en, us };

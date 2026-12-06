@@ -8,12 +8,15 @@ import { ukCaseBySlug } from "./uk-cases";
    durations: the facts give none.
 
    The client example is the market's own: Minerda (minerda.lt) on the
-   Lithuanian page; on the English page the two UK clients from
-   copy/uk-cases.ts, the bricklayer's live home page in the head and the
-   bathroom company's real search result and phone view in the search row. */
+   Lithuanian page; on the English-language pages the two clients from
+   copy/uk-cases.ts (the US site marks them as work in England), the
+   bricklayer's live home page in the head and the bathroom company's real
+   search result and phone view in the search row. */
 
 const AF = ukCaseBySlug("af-building-solutions");
 const GILT = ukCaseBySlug("gilt-edged-bathrooms");
+const AF_US = ukCaseBySlug("af-building-solutions", "us");
+const GILT_US = ukCaseBySlug("gilt-edged-bathrooms", "us");
 
 export const servicesCopy = {
   lt: {
@@ -117,12 +120,12 @@ export const servicesCopy = {
       position: "0 0",
     },
     what: {
-      a: "One pair of hands.",
+      a: "All in one place.",
       b: "From the draft to maintenance.",
-      lead: "One person is responsible for the design, the code, the copy, the launch and everything after it. No designer, developer and host to coordinate.",
+      lead: "We take care of the design, the code, the copy, the launch and everything after it. No designer, developer and host to coordinate.",
     },
     design: {
-      address: "evolvia.lt/en/demo/fume",
+      address: "evolviaweb.com/demo/fume",
       tag: "Demo",
       open: "Open the Fumé demo",
     },
@@ -180,8 +183,91 @@ export const servicesCopy = {
       pricing: "See pricing",
     },
   },
+  us: {
+    titleA: "Web design,",
+    titleB: "from start to launch.",
+    pricing: "See pricing",
+    shotCaption: "afbuildingsolutions.co.uk: a bricklayer's website in England, built from his own job photos and live on his own domain.",
+    shotLink: "About the project",
+    shot: {
+      address: AF_US.domain,
+      src: AF_US.desktop.src,
+      width: AF_US.desktop.width,
+      height: AF_US.desktop.height,
+      alt: AF_US.desktop.alt,
+      href: `/darbai/${AF_US.slug}`,
+      /** The headline starts at the left edge: a phone keeps the left of the page. */
+      position: "0 0",
+    },
+    what: {
+      a: "All in one place.",
+      b: "From the draft to maintenance.",
+      lead: "We take care of the design, the code, the copy, the launch and everything after it. No designer, developer and host to coordinate.",
+    },
+    design: {
+      address: "evolviaweb.com/us/demo/fume",
+      tag: "Demo",
+      open: "Open the Fumé demo",
+    },
+    search: {
+      label: "Search result",
+      site: GILT_US.name,
+      url: GILT_US.url,
+      title: GILT_US.search.title,
+      /** The client's own words, as written on its site (en-GB). */
+      titleLang: "en-GB",
+      description: GILT_US.search.description,
+      checks: ["Titles and descriptions", "Structured data", "sitemap.xml and robots.txt", "Fast loading on a phone"],
+      phone: { src: GILT_US.phone.src, width: GILT_US.phone.width, height: GILT_US.phone.height },
+      phoneAlt: "The Gilt Edged Bathrooms website on a phone",
+    },
+    launch: {
+      address: "your-business.com",
+      title: "Launch",
+      rows: [
+        "Domain connected",
+        "SSL certificate valid",
+        "Content migrated",
+        "Google Search Console connected",
+        "Pages submitted for indexing",
+      ],
+      done: "Done",
+    },
+    care: {
+      title: "Maintenance",
+      rows: ["Hosting", "SSL certificate", "Updates", "Changes by email", "Support"],
+      firstYear: "First year",
+      included: "Included",
+      later: "From the second year",
+      perYear: "{renewal} / year",
+    },
+    process: {
+      a: "How the work runs.",
+      b: "Four steps.",
+      step2: "You see a real website, live, not a picture. Only then do you decide.",
+      payNote: "Nothing to pay up to this point.",
+    },
+    fits: {
+      b: "And who it suits best.",
+      lead: "Built for builders, roofers, remodelers, drywall contractors and electricians whose work is on Facebook, Google or Yelp, with no website or an old one.",
+    },
+    faq: {
+      a: "Questions about the work.",
+      more: "You will find more answers on the",
+      link: "FAQ page",
+      items: [2, 4, 5, 6],
+    },
+    closing: {
+      a: "You see your site live.",
+      b: "Only then do you pay.",
+      price: "A website costs {price}, paid once.",
+      pricing: "See pricing",
+    },
+  },
 };
 
 export type ServicesCopy = (typeof servicesCopy)["lt"];
 const _en: ServicesCopy = servicesCopy.en;
 void _en;
+const _us: ServicesCopy = servicesCopy.us;
+void _us;

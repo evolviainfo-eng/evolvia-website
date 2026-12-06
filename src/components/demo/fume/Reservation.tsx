@@ -191,6 +191,7 @@ const submitBtn = "fume-btn fume-btn--cu shrink-0";
 const PHONE_HINT: Record<Locale, string> = {
   lt: "+370 600 00000",
   en: "07700 900000",
+  us: "(512) 555-0100",
 };
 
 /* Legends and labels are the page's small spaced capitals. */

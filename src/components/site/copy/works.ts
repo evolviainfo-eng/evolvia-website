@@ -42,4 +42,18 @@ const en: WorksCopy = {
   ],
 };
 
-export const works = { lt, en };
+const us: WorksCopy = {
+  titleA: "Four websites",
+  titleB: "you can try out.",
+  statementA: "Each one has a working feature.",
+  statementB: "Sample websites, not client commissions.",
+  more: "All work",
+  demos: [
+    { slug: "konstrukta", name: "Konstrukta.", caption: "A general contractor with an estimate calculator.", tag: "Concept" },
+    { slug: "fume", name: "Fumé.", caption: "A restaurant and wine bar with table reservations.", tag: "Demo" },
+    { slug: "forma", name: "Forma.", caption: "An interior studio with a project filter.", tag: "Demo" },
+    { slug: "skalsa", name: "Skalsa.", caption: "A candle store with a cart and checkout.", tag: "Concept" },
+  ],
+};
+
+export const works = { lt, en, us };

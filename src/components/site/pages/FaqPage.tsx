@@ -3,12 +3,12 @@ import { getDictionary } from "@/i18n";
 import { localizePath, type Locale } from "@/i18n/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { faqJsonLd } from "@/content/schema";
-import { site } from "@/content/site";
+import { emailFor, phoneFor } from "@/content/site";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
 import { faqPageCopy } from "@/components/site/copy/faq-page";
 import s from "./FaqPage.module.css";
 
-/* /duk and /en/duk.
+/* /duk, /faq and /us/faq.
 
    Every question of faq.items, in three groups (copy/faq-page.ts). Each
    group is a row in the Linear chapter grammar: the group title sticky in
@@ -48,6 +48,8 @@ export function FaqPage({ locale }: { locale: Locale }) {
   const d = getDictionary(locale);
   const p = d.pages.faq;
   const c = faqPageCopy[locale];
+  const email = emailFor(locale);
+  const phone = phoneFor(locale);
   const groups = grouped(locale);
 
   return (
@@ -123,22 +125,26 @@ export function FaqPage({ locale }: { locale: Locale }) {
                 </div>
                 <p className={`t-small ${s.reach}`} data-in>
                   {c.closing.reach}{" "}
-                  <a className={s.link} href={`mailto:${site.email}`}>
-                    {site.email}
+                  <a className={s.link} href={`mailto:${email}`}>
+                    {email}
                   </a>
-                  <span className={s.sep} aria-hidden="true">
-                    /
-                  </span>
-                  <a className={s.link} href={`tel:${site.phoneHref}`}>
-                    {site.phone}
-                  </a>
+                  {phone && (
+                    <>
+                      <span className={s.sep} aria-hidden="true">
+                        /
+                      </span>
+                      <a className={s.link} href={`tel:${phone.href}`}>
+                        {phone.text}
+                      </a>
+                    </>
+                  )}
                 </p>
               </div>
             </div>
           </div>
         </section>
       </main>
-      <Footer path="/duk" />
+      <Footer />
     </>
   );
 }

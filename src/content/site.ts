@@ -1,4 +1,4 @@
-import { locales, type Locale } from "@/i18n/config";
+import { absoluteUrl as urlOn, isEnglish, locales, type Locale } from "@/i18n/config";
 
 /** Global site data: the facts that read the same in every language.
  *  Anything a visitor reads as words lives in the dictionaries
@@ -16,27 +16,30 @@ export const site = {
   activitySince: "2026-06-23",
   nace: "621090",
   linkedin: "https://www.linkedin.com/in/martis-kuckailis-47241236a",
+  /** The address shown on the Lithuanian site. Every form, on every site,
+   *  still delivers here (through Formspree). */
   email: "info@evolvia.lt",
-  /** International format on every language version. */
+  /** The address shown on the English-language sites (evolviaweb.com). A
+   *  Gmail "send mail as" alias that lands in the same inbox. */
+  emailEn: "info@evolviaweb.com",
+  /** Lithuanian site only: the English-language sites are email and form
+   *  only. */
   phone: "+370 657 716 01",
   /** tel: href, no spaces: they break some dialers */
   phoneHref: "+37065771601",
   year: 2026,
-  /** Production URL: used for canonical, hreflang, OG, sitemap, robots. */
-  url: "https://evolvia.lt",
   /** Formspree form id (the part after /f/ in the endpoint). Empty = the
    *  contact form falls back to opening the visitor's mail app (mailto). */
   formspreeId: "mzdljkzb",
 } as const;
 
-/** Every page, as a language-neutral path, with the languages it
- *  exists in. Most pages exist in every language at the same path (the
- *  English one under /en). The client cases do not: Minerda is on the
- *  Lithuanian site only, the two UK clients on the English site only.
+/** Every page, as a language-neutral path, with the sites it exists on.
+ *  Most pages exist on all three. The client cases do not: Minerda is on
+ *  the Lithuanian site only, the two UK clients on the English-language
+ *  sites only (the US site shows them too, marked as UK work, because it
+ *  has no American clients yet).
  *
- *  The single source for the sitemap, the hreflang alternates and the
- *  language switch (which sends a page that is missing in the other
- *  language to that language's /darbai).
+ *  The single source for the sitemaps and the en/us hreflang pairs.
  *
  *  `noindex`: the page is served but kept out of search and the sitemap.
  *  Minerda has been noindex on the live site, and stays so. */
@@ -45,8 +48,8 @@ export const sitePages: ReadonlyArray<{ path: string; locales: readonly Locale[]
   { path: "/paslaugos", locales },
   { path: "/darbai", locales },
   { path: "/darbai/minerda", locales: ["lt"], noindex: true },
-  { path: "/darbai/gilt-edged-bathrooms", locales: ["en"] },
-  { path: "/darbai/af-building-solutions", locales: ["en"] },
+  { path: "/darbai/gilt-edged-bathrooms", locales: ["en", "us"] },
+  { path: "/darbai/af-building-solutions", locales: ["en", "us"] },
   { path: "/kainos", locales },
   { path: "/duk", locales },
   { path: "/kontaktai", locales },
@@ -60,15 +63,17 @@ export function pageLocales(path: string): readonly Locale[] {
   return sitePages.find((p) => p.path === path)?.locales ?? locales;
 }
 
-/** Where the language switch goes from `path` into `locale`: the same page
- *  when it exists there, otherwise that language's work page (the only
- *  pages missing in one language are client cases). */
-export function pathIn(path: string, locale: Locale): string {
-  return pageLocales(path).includes(locale) ? path : "/darbai";
+/** The contact address a site shows. */
+export function emailFor(locale: Locale): string {
+  return isEnglish(locale) ? site.emailEn : site.email;
 }
 
-/** Absolute URL for a root-relative path. The home page is the bare origin,
- *  exactly as it has always been canonicalised. */
-export function absoluteUrl(path: string): string {
-  return path === "/" ? site.url : `${site.url}${path}`;
+/** The phone a site shows, or null: the English-language sites have none. */
+export function phoneFor(locale: Locale): { text: string; href: string } | null {
+  return isEnglish(locale) ? null : { text: site.phone, href: site.phoneHref };
+}
+
+/** Absolute production URL of a language-neutral path on one site. */
+export function absoluteUrl(path: string, locale: Locale): string {
+  return urlOn(path, locale);
 }

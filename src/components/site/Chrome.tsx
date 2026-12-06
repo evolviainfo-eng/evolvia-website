@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { useLocale } from "@/i18n/LocaleProvider";
-import { LANG_STORAGE_KEY, localizePath } from "@/i18n/config";
-import { pathIn, site } from "@/content/site";
+import { anchors, localizePath } from "@/i18n/config";
+import { emailFor, phoneFor } from "@/content/site";
 import { chrome } from "./copy/chrome";
 
 /* Links are plain <a>: every page is a full load, so the page motion and
@@ -16,32 +16,8 @@ export function EnquiryLink({ className, children }: { className?: string; child
   const locale = useLocale();
   const c = chrome[locale];
   return (
-    <a className={className} href={`${localizePath("/kontaktai", locale)}#uzklausa`} data-enquiry="">
+    <a className={className} href={`${localizePath("/kontaktai", locale)}#${anchors.form[locale]}`} data-enquiry="">
       {children ?? c.cta}
-    </a>
-  );
-}
-
-/** The same page in the other language, or that language's work page when
- *  the page exists in one language only (a client case: content/site.ts,
- *  pathIn). Remembers the choice for "/". */
-function LangLink({ path, className }: { path: string; className: string }) {
-  const locale = useLocale();
-  const o = chrome[locale].other;
-  return (
-    <a
-      className={className}
-      href={localizePath(pathIn(path, o.lang), o.lang)}
-      hrefLang={o.lang}
-      lang={o.lang}
-      aria-label={`${o.code}, ${o.label}`}
-      onClick={() => {
-        try {
-          localStorage.setItem(LANG_STORAGE_KEY, o.lang);
-        } catch {}
-      }}
-    >
-      {o.code}
     </a>
   );
 }
@@ -51,6 +27,8 @@ function LangLink({ path, className }: { path: string; className: string }) {
 export function Nav({ path = "/" }: { path?: string }) {
   const locale = useLocale();
   const c = chrome[locale];
+  const email = emailFor(locale);
+  const phone = phoneFor(locale);
   const [solid, setSolid] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -91,7 +69,6 @@ export function Nav({ path = "/" }: { path?: string }) {
               ))}
             </nav>
             <div className="nav-end">
-              <LangLink path={path} className="nav-lang" />
               <EnquiryLink className="btn btn-primary btn-sm" />
               <button
                 type="button"
@@ -121,9 +98,8 @@ export function Nav({ path = "/" }: { path?: string }) {
             ))}
           </nav>
           <div className="sheet-foot">
-            <a href={`mailto:${site.email}`}>{site.email}</a>
-            <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
-            <LangLink path={path} className="sheet-lang" />
+            <a href={`mailto:${email}`}>{email}</a>
+            {phone ? <a href={`tel:${phone.href}`}>{phone.text}</a> : null}
             <EnquiryLink className="btn btn-primary btn-lg" />
           </div>
         </div>
@@ -139,9 +115,11 @@ const DEMOS = [
   { slug: "skalsa", name: "Skalsa", tag: "koncepcija" },
 ] as const;
 
-export function Footer({ path = "/" }: { path?: string }) {
+export function Footer() {
   const locale = useLocale();
   const c = chrome[locale];
+  const email = emailFor(locale);
+  const phone = phoneFor(locale);
   return (
     <footer className="foot" data-tone="dark">
       <div className="foot-in wrap">
@@ -168,15 +146,14 @@ export function Footer({ path = "/" }: { path?: string }) {
         </div>
         <div className="foot-col">
           <h3>{c.footContact}</h3>
-          <a href={`mailto:${site.email}`}>{site.email}</a>
-          <a href={`tel:${site.phoneHref}`}>{site.phone}</a>
+          <a href={`mailto:${email}`}>{email}</a>
+          {phone ? <a href={`tel:${phone.href}`}>{phone.text}</a> : null}
           <span>{c.city}</span>
-          <LangLink path={path} className="foot-lang" />
         </div>
       </div>
       <div className="foot-legal wrap">
         <span>{c.registration}</span>
-        <a href={`${localizePath("/kontaktai", locale)}#privatumas`}>{c.privacy}</a>
+        <a href={`${localizePath("/kontaktai", locale)}#${anchors.privacy[locale]}`}>{c.privacy}</a>
       </div>
     </footer>
   );

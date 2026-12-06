@@ -33,8 +33,7 @@ export function PointerField() {
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const plex = getComputedStyle(document.documentElement).getPropertyValue("--font-plex").trim();
-      ctx.font = `11px ${plex || "ui-monospace"}, ui-monospace, monospace`;
+      ctx.font = `11px ui-monospace, "SF Mono", SFMono-Regular, Menlo, monospace`;
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
     };

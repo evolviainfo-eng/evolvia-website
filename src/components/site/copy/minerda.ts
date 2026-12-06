@@ -1,6 +1,8 @@
 /* Home, Minerda: the real client case. Facts only (evolvia-facts.md). The
    screenshots are of the client's Lithuanian site, so the English alt text
-   says what they show without translating the client's words. */
+   says what they show without translating the client's words. Minerda is
+   shown on the Lithuanian site only; the en and us entries keep the shape
+   and leave out where the client is. */
 
 type MinerdaCopy = {
   titleA: string;
@@ -37,14 +39,14 @@ const lt: MinerdaCopy = {
 const en: MinerdaCopy = {
   titleA: "Minerda.",
   titleB: "From nothing to\u00a0search.",
-  lead: "A paintless dent repair studio in Kaunas that had no website. Now it is found on Google and takes enquiries through a website of its own, running on its own server.",
+  lead: "A paintless dent repair studio that had no website. Now it is found on Google and takes enquiries through a website of its own, running on its own server.",
   captions: [
     { a: "A website from scratch.", b: "Structure, copy, photo preparation and code, no template." },
     { a: "The work speaks for itself.", b: "Before and after comparisons from their real jobs." },
     { a: "Found on Google.", b: "Four articles for search, an FAQ page, Search Console connected, pages indexed." },
     { a: "Runs on the client's server.", b: "With valid SSL and an enquiry form that lands in the company inbox." },
   ],
-  altDesktop: "minerda.lt on a computer: paintless dent repair in Kaunas",
+  altDesktop: "minerda.lt on a computer: paintless dent repair",
   altPhone: "minerda.lt on a phone",
   client: "minerda.lt · Client",
   caseLink: "The full case",
@@ -52,4 +54,22 @@ const en: MinerdaCopy = {
   newWindow: "(opens in a new window)",
 };
 
-export const minerda = { lt, en };
+const us: MinerdaCopy = {
+  titleA: "Minerda.",
+  titleB: "From nothing to\u00a0search.",
+  lead: "A paintless dent repair studio that had no website. Now it is found on Google and takes inquiries through a website of its own, running on its own server.",
+  captions: [
+    { a: "A website from scratch.", b: "Structure, copy, photo preparation and code, no template." },
+    { a: "The work speaks for itself.", b: "Before and after comparisons from their real jobs." },
+    { a: "Found on Google.", b: "Four articles for search, an FAQ page, Search Console connected, pages indexed." },
+    { a: "Runs on the client's server.", b: "With valid SSL and an inquiry form that lands in the company inbox." },
+  ],
+  altDesktop: "minerda.lt on a computer: paintless dent repair",
+  altPhone: "minerda.lt on a phone",
+  client: "minerda.lt · Client",
+  caseLink: "The full case",
+  open: "Open minerda.lt",
+  newWindow: "(opens in a new window)",
+};
+
+export const minerda = { lt, en, us };

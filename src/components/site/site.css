@@ -129,13 +129,18 @@ html.js [data-split] { visibility: hidden; animation: v6-show 0s linear 2.8s for
 .arrow::after { content: "→"; display: inline-block; transition: transform 0.25s var(--ease-ui); }
 a:hover > .arrow::after, a.arrow:hover::after { transform: translateX(3px); }
 
+/* The wordmark: the brand kit's own SVG, painted through a mask so the
+   ink follows the ground (#FAFAFA on dark, #0B0B0B on light, exactly the two
+   versions the kit ships). Never retyped in a font. Its box is the file's
+   own proportion, 321.09 x 74.3. */
 .wordmark {
   display: block;
-  width: 80px;
-  height: 32px;
+  width: 96px;
+  aspect-ratio: 321.09 / 74.3;
+  color: var(--logo);
   background: currentColor;
-  -webkit-mask: url("/brand/wordmark-mask.png") no-repeat center / contain;
-  mask: url("/brand/wordmark-mask.png") no-repeat center / contain;
+  -webkit-mask: url("/brand/evolvia-logo-white.svg") no-repeat center / contain;
+  mask: url("/brand/evolvia-logo-white.svg") no-repeat center / contain;
 }
 
 /* ── Surfaces ───────────────────────────────────────── */
@@ -393,3 +398,69 @@ html[data-sheet-open] { overflow: hidden; }
 
 /* Contrast: the legal line and quiet footer text at least 4.5:1. */
 .foot-legal { color: #8a8a89; }
+
+/* ════════════════════════════════════════════════════════
+   Brand v4 (guidelines v2.0, 2026). One typeface, Instrument Sans: headings
+   600 at -3 %, interface 500, text 400. Black and white: #0B0B0B ink,
+   #FFFFFF ground, #F5F5F7 paper, #6E6E73 secondary text, #D2D2D7 lines.
+   Colour on the page comes from the work, never from the brand.
+   ════════════════════════════════════════════════════════ */
+:root {
+  --ink: #0b0b0b;
+  --ink-2: #0f0f10;
+  --paper: #ffffff;
+  --fg: #f5f5f7;
+  --fg-2: #a1a1a6;
+  --fg-3: #86868b;
+  --fg-4: #424245;
+  --surface: #111112;
+  --surface-2: #161617;
+  --surface-3: #1d1d1f;
+  --btn-bg: #fafafa;
+  --btn-fg: #0b0b0b;
+  --logo: #fafafa;
+  --f-sans: var(--font-brand), "Instrument Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --f-mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+}
+html[data-tone="light"] {
+  --fg: #0b0b0b;
+  --fg-2: #6e6e73;
+  --fg-3: #86868b;
+  --fg-4: #d2d2d7;
+  --surface: #ffffff;
+  --surface-2: #f5f5f7;
+  --surface-3: #ededf0;
+  --line: rgba(0, 0, 0, 0.08);
+  --line-2: #d2d2d7;
+  --line-3: #b9b9bf;
+  --btn-bg: #0b0b0b;
+  --btn-fg: #ffffff;
+  --logo: #0b0b0b;
+  --bg: var(--paper);
+}
+html { background: var(--ink); }
+body { font-family: var(--f-sans); font-weight: 400; }
+
+/* Headings: 600, tight. */
+.t-hero { font-weight: 600; letter-spacing: -0.03em; line-height: 1.02; }
+.t-h2 { font-weight: 600; letter-spacing: -0.03em; line-height: 1.06; }
+.t-h3 { font-weight: 600; letter-spacing: -0.02em; }
+.t-h4 { font-weight: 600; letter-spacing: -0.01em; }
+.t-statement { font-weight: 500; letter-spacing: -0.025em; }
+.sheet-links a { font-weight: 600; letter-spacing: -0.03em; }
+.foot-col h3 { font-weight: 600; }
+
+/* Interface: 500. Buttons are pills, as in the guidelines' header. */
+.btn { font-weight: 500; letter-spacing: -0.005em; border-radius: 999px; }
+.btn-sm { height: 34px; padding: 0 14px; }
+.btn-lg { padding: 0 24px; }
+.nav-links a { font-weight: 500; }
+.nav-menu { font-weight: 500; }
+
+/* The wordmark at its sizes: 96 px in the bar (the guidelines' minimum is
+   80), larger where it stands alone in the footer. */
+.nav-mark .wordmark { width: 96px; }
+.foot-brand .wordmark { width: 132px; }
+@media (max-width: 860px) {
+  .nav-mark .wordmark { width: 88px; }
+}

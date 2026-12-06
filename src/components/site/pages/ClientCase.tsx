@@ -1,16 +1,18 @@
 import type { Metadata } from "next";
-import { localizePath } from "@/i18n/config";
+import { localizePath, type Locale } from "@/i18n/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
 import { Arrow, Chapter, External } from "@/components/site/ui/Primitives";
-import { ukCaseBySlug, ukCasesCopy, type UkCase } from "@/components/site/copy/uk-cases";
+import { ukCaseBySlug, ukCasesCopyFor, type UkCase } from "@/components/site/copy/uk-cases";
 import { Device } from "./work/Device";
 import s from "./MinerdaCase.module.css";
 import cc from "./ClientCase.module.css";
 
-/* /en/darbai/<slug>: a UK client case, English only (the Lithuanian site
-   has Minerda instead; content/site.ts lists which page exists where).
+/* /work/<slug> on the UK and US sites: a client case, English-language
+   sites only (the Lithuanian site has Minerda instead; content/site.ts
+   lists which page exists where). The US site gets the same two clients in
+   its own words, marked as work in England (copy/uk-cases.ts).
    Built from copy/uk-cases.ts in the grammar of /darbai/minerda and on its
    stylesheet: written to be checkable rather than impressive, every
    screenshot is the client's real page and links to it.
@@ -20,26 +22,24 @@ import cc from "./ClientCase.module.css";
    built, the real pages, the closing line. Left chapters throughout; the
    closing is the one centred section. */
 
-const LOCALE = "en" as const;
-
 const pathOf = (slug: UkCase["slug"]) => `/darbai/${slug}`;
 
-export function clientCaseMetadata(slug: UkCase["slug"]): Metadata {
-  const k = ukCaseBySlug(slug);
-  return pageMetadata({ locale: LOCALE, title: k.page.metaTitle, description: k.page.metaDescription, path: pathOf(slug) });
+export function clientCaseMetadata(slug: UkCase["slug"], locale: Locale = "en"): Metadata {
+  const k = ukCaseBySlug(slug, locale);
+  return pageMetadata({ locale, title: k.page.metaTitle, description: k.page.metaDescription, path: pathOf(slug) });
 }
 
-export function ClientCase({ slug }: { slug: UkCase["slug"] }) {
-  const k = ukCaseBySlug(slug);
-  const c = ukCasesCopy;
+export function ClientCase({ slug, locale = "en" }: { slug: UkCase["slug"]; locale?: Locale }) {
+  const k = ukCaseBySlug(slug, locale);
+  const c = ukCasesCopyFor(locale);
   const p = k.page;
   const path = pathOf(slug);
-  const workHref = localizePath("/darbai", LOCALE);
+  const workHref = localizePath("/darbai", locale);
 
   return (
     <>
       <JsonLd
-        data={breadcrumbJsonLd(LOCALE, [
+        data={breadcrumbJsonLd(locale, [
           { name: c.crumbWork, path: "/darbai" },
           { name: k.name, path },
         ])}
@@ -170,7 +170,7 @@ export function ClientCase({ slug }: { slug: UkCase["slug"] }) {
           </div>
         </section>
       </main>
-      <Footer path={path} />
+      <Footer />
     </>
   );
 }

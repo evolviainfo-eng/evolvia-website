@@ -7,7 +7,9 @@
    (fetched from the live pages). The client writes its titles with a long
    dash; here it is a plain hyphen, and the home description stops before
    the address and phone. minerda.lt is Lithuanian only, so these lines stay
-   Lithuanian on the English page. */
+   Lithuanian on the English page. The page exists on the Lithuanian site
+   only; the en and us entries keep the shape and leave out where the client
+   is. */
 
 type Result = { path: string; title: string; desc: string };
 
@@ -137,24 +139,23 @@ const lt: MinerdaCaseCopy = {
 };
 
 const en: MinerdaCaseCopy = {
-  metaTitle: "Minerda: a website for a dent repair studio in Kaunas",
+  metaTitle: "Minerda: a website for a dent repair studio",
   metaDescription:
-    "How Minerda, a car body studio in Kaunas, got a website from scratch: four articles, an FAQ page, structured data, an enquiry form and a launch on the client's server with valid SSL.",
+    "How Minerda, a car body studio, got a website from scratch: four articles, an FAQ page, structured data, an enquiry form and a launch on the client's server with valid SSL.",
   crumbWork: "Work",
   back: "All work",
   titleA: "Minerda.",
-  titleB: "A website for a dent repair studio in Kaunas.",
+  titleB: "A website for a dent repair studio.",
   lead: "An established business with no website. A site built from scratch, four articles, an FAQ page, structured data and a launch on the client's server with valid SSL.",
   facts: [
     { k: "Client", v: "Minerda" },
     { k: "Business", v: "Paintless dent repair, bodywork care" },
-    { k: "City", v: "Kaunas, Lithuania" },
     { k: "Website", v: "minerda.lt", href: "https://minerda.lt" },
   ],
   newWindow: "(opens in a new window)",
   altDesktop: "The minerda.lt home page on a computer",
   altPhone: "The minerda.lt home page on a phone",
-  heroCaption: "The home page, in Lithuanian: the headline “Įlenkimų šalinimas be dažymo Kaune” (paintless dent repair in Kaunas) and the button “Įvertinti pagal nuotrauką” (get a quote from a photo).",
+  heroCaption: "The home page, in the client's own language: the headline “Įlenkimų šalinimas be dažymo Kaune” (paintless dent repair) and the button “Įvertinti pagal nuotrauką” (get a quote from a photo).",
   brief: {
     titleA: "The brief.",
     titleB: "A business with no address online.",
@@ -176,7 +177,7 @@ const en: MinerdaCaseCopy = {
   pages: {
     titleA: "The real pages.",
     titleB: "Each at its own address.",
-    lead: "Four articles and an FAQ page answer the questions people ask before they pick up the phone. Each is a separate page with its own address, so each can be found on its own. The site is in Lithuanian.",
+    lead: "Four articles and an FAQ page answer the questions people ask before they pick up the phone. Each is a separate page with its own address, so each can be found on its own. The site is in the client's own language.",
     article: {
       alt: "Minerda article on paintless dent repair",
       caption: "One of the four articles. The other three: body polishing, nano-coating and headlight polishing.",
@@ -190,7 +191,7 @@ const en: MinerdaCaseCopy = {
   search: {
     titleA: "In search.",
     titleB: "Every page introduces itself.",
-    lead: "The titles and descriptions minerda.lt's pages give search engines, in the client's Lithuanian. The site is connected to Google Search Console and its pages are indexed.",
+    lead: "The titles and descriptions minerda.lt's pages give search engines, in the client's own words. The site is connected to Google Search Console and its pages are indexed.",
     resultsLabel: "Search titles and descriptions of minerda.lt pages",
     sitemapLabel: "The minerda.lt sitemap",
     sitemapCaption: "Eight pages, each at its own address.",
@@ -203,4 +204,70 @@ const en: MinerdaCaseCopy = {
   },
 };
 
-export const minerdaCase = { lt, en };
+const us: MinerdaCaseCopy = {
+  metaTitle: "Minerda: a website for a dent repair studio",
+  metaDescription:
+    "How Minerda, a car body studio, got a website from scratch: four articles, an FAQ page, structured data, an inquiry form and a launch on the client's server with valid SSL.",
+  crumbWork: "Work",
+  back: "All work",
+  titleA: "Minerda.",
+  titleB: "A website for a dent repair studio.",
+  lead: "An established business with no website. A site built from scratch, four articles, an FAQ page, structured data and a launch on the client's server with valid SSL.",
+  facts: [
+    { k: "Client", v: "Minerda" },
+    { k: "Business", v: "Paintless dent repair, bodywork care" },
+    { k: "Website", v: "minerda.lt", href: "https://minerda.lt" },
+  ],
+  newWindow: "(opens in a new window)",
+  altDesktop: "The minerda.lt home page on a computer",
+  altPhone: "The minerda.lt home page on a phone",
+  heroCaption: "The home page, in the client's own language: the headline “Įlenkimų šalinimas be dažymo Kaune” (paintless dent repair) and the button “Įvertinti pagal nuotrauką” (get an estimate from a photo).",
+  brief: {
+    titleA: "The brief.",
+    titleB: "A business with no address online.",
+    lead: "Minerda removes dents from car bodywork without repainting, polishes paintwork and applies ceramic nano-coating. The business was up and running and had customers, but no website of its own: photos of its work and its reviews lived only on social media, and there was no address to give a customer or enter into Google.",
+  },
+  built: {
+    title: "What we built.",
+    lead: "Everything that makes a working website, not just the first screen.",
+    items: [
+      { title: "A website from scratch", detail: "Structure, copy, photo preparation and code. No template and no site builder." },
+      { title: "Four articles for search", detail: "Paintless dent repair, body polishing, nano-coating and headlight polishing. Each at its own address." },
+      { title: "A separate FAQ page", detail: "Questions and answers on a page of their own, not in a block at the bottom of the site." },
+      { title: "Structured data", detail: "JSON-LD, sitemap.xml and robots.txt, so search engines understand what is on each page." },
+      { title: "An inquiry form", detail: "A completed inquiry goes straight to the company's inbox." },
+      { title: "Launch on the client's server", detail: "The website runs on the client's own hosting with a valid SSL certificate." },
+      { title: "Google Search Console", detail: "The site is connected and its pages are indexed." },
+    ],
+  },
+  pages: {
+    titleA: "The real pages.",
+    titleB: "Each at its own address.",
+    lead: "Four articles and an FAQ page answer the questions people ask before they pick up the phone. Each is a separate page with its own address, so each can be found on its own. The site is in the client's own language.",
+    article: {
+      alt: "Minerda article on paintless dent repair",
+      caption: "One of the four articles. The other three: body polishing, nano-coating and headlight polishing.",
+    },
+    faq: {
+      alt: "Minerda FAQ page",
+      caption: "The FAQ page, with structured data so that search engines can read the questions too.",
+    },
+    open: "Open",
+  },
+  search: {
+    titleA: "In search.",
+    titleB: "Every page introduces itself.",
+    lead: "The titles and descriptions minerda.lt's pages give search engines, in the client's own words. The site is connected to Google Search Console and its pages are indexed.",
+    resultsLabel: "Search titles and descriptions of minerda.lt pages",
+    sitemapLabel: "The minerda.lt sitemap",
+    sitemapCaption: "Eight pages, each at its own address.",
+  },
+  result: {
+    a: "minerda.lt runs on the client's server and is found on Google.",
+    b: "You can open the website and look around yourself.",
+    open: "Open minerda.lt",
+    all: "All work",
+  },
+};
+
+export const minerdaCase = { lt, en, us };

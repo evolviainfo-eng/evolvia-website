@@ -1,18 +1,20 @@
-import { eur, gbp, pricesFor } from "@/i18n/prices";
+import { eur, gbp, pricesFor, usd } from "@/i18n/prices";
 import { ukCaseBySlug } from "./uk-cases";
 
 /* Words of the home "what is included" section: the statement, the four
    bento cells and the strings inside their live mini UIs. Prices come from
-   i18n/prices.ts: euros for lt, pounds for en. The search cell shows a
-   client's real search result, in the client's own words: Minerda's
-   (Lithuanian) on the Lithuanian site, Gilt Edged Bathrooms' on the English
-   one (the <title> and meta description of giltedgedbathrooms.co.uk, from
-   copy/uk-cases.ts). */
+   i18n/prices.ts: euros for lt, pounds for en, dollars for us. The search
+   cell shows a client's real search result, in the client's own words:
+   Minerda's (Lithuanian) on the Lithuanian site, Gilt Edged Bathrooms' on
+   the English-language ones (the <title> and meta description of
+   giltedgedbathrooms.co.uk, from copy/uk-cases.ts, written in British
+   English by the client, hence en-GB on both). */
 
 const GILT = ukCaseBySlug("gilt-edged-bathrooms");
 
 const LT = pricesFor.lt;
 const EN = pricesFor.en;
+const US = pricesFor.us;
 
 type Cell = { key: "dizainas" | "telefonas" | "paieska" | "paleidimas"; title: string; desc: string };
 
@@ -91,4 +93,36 @@ const en: IncludedCopy = {
   },
 };
 
-export const included = { lt, en } as const;
+const us: IncludedCopy = {
+  lead: `One website for ${usd(US.site)}, paid once.`,
+  rest: "Design and code, copy and photos, domain and launch, Google search, plus hosting and updates for the first year.",
+  cells: [
+    { key: "dizainas", title: "Designed and coded by hand", desc: "Every website is built from scratch, never from a template." },
+    { key: "telefonas", title: "Made for phone and tablet", desc: "The same content, laid out for every screen." },
+    { key: "paieska", title: "Ready for Google search", desc: "Titles, descriptions and structured data on every page." },
+    {
+      key: "paleidimas",
+      title: "Launched on your domain",
+      desc: `Domain, SSL and Google Search Console are connected before handover. After that ${usd(US.renewalPerYear)} a year, and the files stay yours.`,
+    },
+  ],
+  phone: { name: "Konstrukta", tag: "Concept", src: "/work/shot-konstrukta-en-m.webp", alt: "The Konstrukta concept on a phone screen" },
+  snippet: {
+    host: GILT.domain,
+    title: GILT.search.title,
+    desc: GILT.search.description,
+    lang: "en-GB",
+  },
+  launch: {
+    rows: [
+      { label: "Domain", chip: "your-business.com", value: "connected" },
+      { label: "SSL certificate", value: "Valid" },
+      { label: "Google Search Console", value: "Connected" },
+      { label: "Website live" },
+    ],
+    year1: "First year: included",
+    later: `After that: ${usd(US.renewalPerYear)} a year`,
+  },
+};
+
+export const included = { lt, en, us } as const;

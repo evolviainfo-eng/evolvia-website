@@ -1,9 +1,9 @@
 import "server-only";
-import { absoluteUrl, site } from "@/content/site";
+import { absoluteUrl, emailFor, phoneFor, site } from "@/content/site";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
-import { localeInfo, localizePath, type Locale } from "@/i18n/config";
-import { currencyFor, pricesFor } from "@/i18n/prices";
+import { isEnglish, localeInfo, type Locale } from "@/i18n/config";
+import { currencyFor, money, pricesFor } from "@/i18n/prices";
 
 /* ─────────────────────────────────────────────────────────────
    Structured data, generated from the content, never retyped.
@@ -18,23 +18,25 @@ import { currencyFor, pricesFor } from "@/i18n/prices";
    Every fact is imported. The first time a price changes in prices.ts
    and not here, a search result quotes a number the site does not
    charge, and that is worse than having no structured data at all.
-   Each language gets its own copy: the English pages quote pounds and
-   English descriptions, the Lithuanian pages euros and Lithuanian. The
-   area served follows the market each site is for: the English site
-   serves the United Kingdom, the Lithuanian site Lithuania and its
-   cities. The address stays the true one (Kaunas) on both.
+   Each site gets its own copy, in its own language and currency, for its
+   own market: Lithuania and its cities on evolvia.lt, the United Kingdom on
+   evolviaweb.com, the United States on evolviaweb.com/us. The English-
+   language sites carry no address and no phone: they are email and form
+   only, and they name no other site.
    ───────────────────────────────────────────────────────────── */
 
-const SITE_URL = site.url;
-const BUSINESS_ID = `${SITE_URL}/#business`;
-/* One business node per language: the English site serves the UK and the
-   Lithuanian one Lithuania, and nodes that share an @id are merged by search
-   engines, which would mix the two areaServed lists. LT keeps its old @id. */
-const businessId = (locale: Locale) => (locale === "en" ? `${SITE_URL}/en/#business` : BUSINESS_ID);
+/* One business node per site. Nodes that share an @id are merged by search
+   engines, which would mix the areaServed lists. LT keeps its old @id. */
+/** "https://evolvia.lt/", "https://evolviaweb.com/", "https://evolviaweb.com/us". */
+const anchorBase = (locale: Locale) => {
+  const home = absoluteUrl("/", locale);
+  return localeInfo[locale].prefix ? home : `${home}/`;
+};
+const businessId = (locale: Locale) => `${anchorBase(locale)}#business`;
 
-/** The market each language version is for. */
+/** The market each site is for. */
 function areaServed(locale: Locale, country: string) {
-  if (locale === "en") return [{ "@type": "Country", name: country }];
+  if (isEnglish(locale)) return [{ "@type": "Country", name: country }];
   return [
     { "@type": "Country", name: country },
     { "@type": "City", name: "Kaunas" },
@@ -47,8 +49,10 @@ function areaServed(locale: Locale, country: string) {
 
 export function businessJsonLd(locale: Locale) {
   const s = getDictionary(locale).schema;
-  const currency = currencyFor[locale];
   const prices = pricesFor[locale];
+  const english = isEnglish(locale);
+  const phone = phoneFor(locale);
+  const email = emailFor(locale);
   return {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
@@ -56,9 +60,9 @@ export function businessJsonLd(locale: Locale) {
     name: "Evolvia",
     legalName: site.legalName,
     description: s.businessDescription,
-    url: absoluteUrl(localizePath("/", locale)),
-    email: site.email,
-    telephone: site.phone,
+    url: absoluteUrl("/", locale),
+    email,
+    ...(phone ? { telephone: phone.text } : {}),
     inLanguage: localeInfo[locale].intl,
     founder: {
       "@type": "Person",
@@ -68,38 +72,42 @@ export function businessJsonLd(locale: Locale) {
     },
     sameAs: [site.linkedin],
     foundingDate: site.activitySince,
-    identifier: {
-      "@type": "PropertyValue",
-      name: s.certificate,
-      value: site.activityNo,
-    },
-    isicV4: site.nace,
-    address: {
-      "@type": "PostalAddress",
-      addressLocality: "Kaunas",
-      addressCountry: "LT",
-    },
+    ...(english
+      ? {}
+      : {
+          identifier: {
+            "@type": "PropertyValue",
+            name: s.certificate,
+            value: site.activityNo,
+          },
+          isicV4: site.nace,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: "Kaunas",
+            addressCountry: "LT",
+          },
+        }),
     areaServed: areaServed(locale, s.country),
     knowsAbout: s.knowsAbout,
-    knowsLanguage: ["lt", "en"],
+    knowsLanguage: english ? ["en"] : ["lt", "en"],
     contactPoint: {
       "@type": "ContactPoint",
       contactType: "sales",
-      email: site.email,
-      telephone: site.phone,
+      email,
+      ...(phone ? { telephone: phone.text } : {}),
       availableLanguage: s.languages,
-      areaServed: locale === "en" ? "GB" : "LT",
+      areaServed: { lt: "LT", en: "GB", us: "US" }[locale],
     },
-    priceRange: `${currency === "GBP" ? "£" : "€"}${prices.site}`,
+    priceRange: money[locale](prices.site),
   };
 }
 
 export function webSiteJsonLd(locale: Locale) {
-  const home = absoluteUrl(localizePath("/", locale));
+  const home = absoluteUrl("/", locale);
   return {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    "@id": `${home}/#website`,
+    "@id": `${anchorBase(locale)}#website`,
     url: home,
     name: "Evolvia",
     inLanguage: localeInfo[locale].intl,
@@ -133,7 +141,7 @@ export function serviceJsonLd(locale: Locale) {
     description: d.schema.serviceDescription,
     provider: { "@id": businessId(locale) },
     areaServed: { "@type": "Country", name: d.schema.country },
-    url: absoluteUrl(localizePath("/kainos", locale)),
+    url: absoluteUrl("/kainos", locale),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: d.schema.catalogName,

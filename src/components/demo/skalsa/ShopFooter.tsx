@@ -13,10 +13,12 @@ const LINK =
   "text-[1rem] leading-[1.4] transition-opacity duration-150 hover:opacity-60";
 
 /** The sample phone and email on each page. The UK number is from Ofcom's
- *  range reserved for drama, so it can never ring a real line. */
+ *  range reserved for drama, and the US one is in the reserved 555-0100
+ *  to 555-0199 range, so neither can ring a real line. */
 const CONTACT: Record<Locale, { tel: string; phone: string; email: string }> = {
   lt: { tel: "+37060000000", phone: "+370 600 00000", email: "labas@skalsa.demo" },
   en: { tel: "+441314960000", phone: "0131 496 0000", email: "hello@skalsa.demo" },
+  us: { tel: "+12075550129", phone: "(207) 555-0129", email: "hello@skalsa.demo" },
 };
 
 /** Parduotuvės pabaiga, giliausia prekės ženklo spalva. Kontaktai,
