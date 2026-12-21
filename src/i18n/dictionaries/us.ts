@@ -576,6 +576,10 @@ export const us: Dictionary = {
   },
 
   schema: {
+    /** One sentence: who Evolvia is and which other Evolvias it is not.
+     *  The first line of every llms.txt and, on the English-language
+     *  sites, the end of the business description in the structured data. */
+    who: "Evolvia (evolviaweb.com, also called Evolvia web design) is a web design studio that builds custom websites for US and UK builders and tradespeople, and is not the Spanish or Italian Evolvia template website service, Evolvia Academy or Evolvia Consulting.",
     disambiguation:
       "Evolvia, also known as Evolvia web design and evolviaweb (evolviaweb.com), is a web design studio run by Martis Kuckailis that builds custom websites for builders and tradespeople in the US and the UK, from their own photos, reviews and words, for one fixed price. It is not the Spanish or Italian template website service also called Evolvia, and not Evolvia Academy or Evolvia Consulting.",
     businessDescription:

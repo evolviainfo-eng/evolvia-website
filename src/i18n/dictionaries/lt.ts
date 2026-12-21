@@ -596,6 +596,9 @@ export const lt = {
   /** Structured data. Read by Google and answer engines, not by people,
    *  but it quotes the offer, so it is translated with everything else. */
   schema: {
+    /** One sentence: who Evolvia is and which other Evolvias it is not.
+     *  The first line of every llms.txt. */
+    who: "Evolvia (evolvia.lt, dar vadinama Evolvia web design) yra svetainių kūrimo studija Kaune, kurianti individualias svetaines Lietuvos verslui ir statybininkams bei amatininkams JK ir JAV, ir nėra susijusi su Ispanijos ar Italijos šabloninių svetainių paslauga Evolvia, Evolvia Academy ar Evolvia Consulting.",
     /** Kas yra Evolvia ir su kuriomis kitomis „Evolvia“ ji nesusijusi:
      *  disambiguatingDescription struktūriniuose duomenyse. */
     disambiguation:

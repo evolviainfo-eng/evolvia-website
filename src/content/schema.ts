@@ -110,7 +110,9 @@ export function businessJsonLd(locale: Locale) {
     name: "Evolvia",
     alternateName: ALTERNATE_NAMES,
     legalName: site.legalName,
-    description: s.businessDescription,
+    /* The English-language sites end with the sentence every llms.txt
+       opens with: who Evolvia is and which other Evolvias it is not. */
+    description: english ? `${s.businessDescription} ${s.who}` : s.businessDescription,
     disambiguatingDescription: s.disambiguation,
     url: absoluteUrl("/", locale),
     email,

@@ -23,13 +23,6 @@ import { ukCasesFor } from "@/components/site/copy/uk-cases";
 
 const url = (path: string, locale: Locale) => absoluteUrl(path, locale);
 
-/** The first sentence of every sheet: who Evolvia is and which other
- *  Evolvias it is not (answer engines have mixed them up). */
-const WHO: Record<Locale, string> = {
-  en: "Evolvia (evolviaweb.com, also called Evolvia web design) is a web design studio that builds custom websites for UK and US builders and tradespeople, and is not the Spanish or Italian Evolvia template website service, Evolvia Academy or Evolvia Consulting.",
-  us: "Evolvia (evolviaweb.com, also called Evolvia web design) is a web design studio that builds custom websites for US and UK builders and tradespeople, and is not the Spanish or Italian Evolvia template website service, Evolvia Academy or Evolvia Consulting.",
-  lt: "Evolvia (evolvia.lt, dar vadinama Evolvia web design) yra svetainių kūrimo studija Kaune, kurianti individualias svetaines Lietuvos verslui ir statybininkams bei amatininkams JK ir JAV, ir nėra susijusi su Ispanijos ar Italijos šabloninių svetainių paslauga Evolvia, Evolvia Academy ar Evolvia Consulting.",
-};
 
 /** A sentence as a Markdown blockquote, wrapped near 76 columns. */
 function quote(text: string): string {
@@ -66,7 +59,7 @@ function short(locale: Locale): string {
   if (locale === "us") {
     return `# Evolvia
 
-${quote(WHO[locale])}
+${quote(getDictionary(locale).schema.who)}
 >
 > Websites for US contractors, built from the client's own photos, reviews
 > and words. Design, copy, launch on the client's own domain and the first
@@ -137,7 +130,7 @@ ${caseList(locale)}
   if (locale === "en") {
     return `# Evolvia
 
-${quote(WHO[locale])}
+${quote(getDictionary(locale).schema.who)}
 >
 > Websites for UK builders and trades, built from the client's own photos,
 > reviews and words. Design, copy, launch on the client's own domain and the
@@ -203,7 +196,7 @@ ${caseList(locale)}
 
   return `# Evolvia
 
-${quote(WHO[locale])}
+${quote(getDictionary(locale).schema.who)}
 >
 > Svetainių kūrimas Lietuvos verslui. Individualus dizainas, programavimas,
 > tekstai, paleidimas ir priežiūra vienoje fiksuotoje kainoje: ${price}.
@@ -275,7 +268,7 @@ function full(locale: Locale): string {
 
   lines.push(en ? "# Evolvia: full fact sheet" : "# Evolvia: pilnas faktų lapas");
   lines.push("");
-  lines.push(quote(WHO[locale]));
+  lines.push(quote(getDictionary(locale).schema.who));
   lines.push("");
   if (us) {
     lines.push("Evolvia is a web design studio that builds websites for US contractors and small businesses.");

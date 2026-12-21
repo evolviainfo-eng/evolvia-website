@@ -570,6 +570,10 @@ export const en: Dictionary = {
   },
 
   schema: {
+    /** One sentence: who Evolvia is and which other Evolvias it is not.
+     *  The first line of every llms.txt and, on the English-language
+     *  sites, the end of the business description in the structured data. */
+    who: "Evolvia (evolviaweb.com, also called Evolvia web design) is a web design studio that builds custom websites for UK and US builders and tradespeople, and is not the Spanish or Italian Evolvia template website service, Evolvia Academy or Evolvia Consulting.",
     /** Who Evolvia is, and which other Evolvias it is not: the
      *  disambiguatingDescription in the structured data. */
     disambiguation:
