@@ -1,6 +1,6 @@
 import { Arrow, Chapter, External, Window } from "@/components/site/ui/Primitives";
 import { localizePath, type Locale } from "@/i18n/config";
-import { ukCasesCopyFor, ukCasesFor, type UkCase } from "@/components/site/copy/uk-cases";
+import { HOME_CASES, ukCasesCopyFor, ukCasesFor, type UkCase } from "@/components/site/copy/uk-cases";
 import s from "./Minerda.module.css";
 import u from "./UkCases.module.css";
 
@@ -13,7 +13,7 @@ import u from "./UkCases.module.css";
    shows the same two clients in its own words (copy/uk-cases.ts). */
 export function UkCases({ locale = "en" }: { locale?: Locale } = {}) {
   const c = ukCasesCopyFor(locale);
-  const cases = ukCasesFor(locale);
+  const cases = ukCasesFor(locale).slice(0, HOME_CASES);
   return (
     <section id="clients" className={`sec ${s.band}`} data-tone="dark" aria-labelledby="clients-h">
       <div className="wrap">
@@ -66,7 +66,7 @@ function CaseStory({ k, mirror }: { k: UkCase; mirror: boolean }) {
       <div className={`${s.stage} ${mirror ? u.mirror : ""}`}>
         <div className={s.side}>
           <div className={s.caps} data-stagger="0.08">
-            {k.captions.map((cap) => (
+            {(k.captions ?? []).map((cap) => (
               <p key={cap.a} className={s.cap} data-in="">
                 {cap.a} <span className="dim">{cap.b}</span>
               </p>

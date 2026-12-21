@@ -1,5 +1,5 @@
 import { eur, gbp, pricesFor, usd } from "@/i18n/prices";
-import { ukCaseBySlug } from "./uk-cases";
+import { searchOf, ukCaseBySlug } from "./uk-cases";
 
 /* Words of the home "what is included" section: the statement, the four
    bento cells and the strings inside their live mini UIs. Prices come from
@@ -77,8 +77,8 @@ const en: IncludedCopy = {
   phone: { name: "Konstrukta", tag: "Concept", src: "/work/shot-konstrukta-en-m.webp", alt: "The Konstrukta concept on a phone screen" },
   snippet: {
     host: GILT.domain,
-    title: GILT.search.title,
-    desc: GILT.search.description,
+    title: searchOf(GILT).title,
+    desc: searchOf(GILT).description,
     lang: "en-GB",
   },
   launch: {
@@ -109,8 +109,8 @@ const us: IncludedCopy = {
   phone: { name: "Konstrukta", tag: "Concept", src: "/work/shot-konstrukta-en-m.webp", alt: "The Konstrukta concept on a phone screen" },
   snippet: {
     host: GILT.domain,
-    title: GILT.search.title,
-    desc: GILT.search.description,
+    title: searchOf(GILT).title,
+    desc: searchOf(GILT).description,
     lang: "en-GB",
   },
   launch: {

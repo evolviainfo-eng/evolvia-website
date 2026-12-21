@@ -47,6 +47,56 @@ function areaServed(locale: Locale, country: string) {
   ];
 }
 
+/** The names people and answer engines use for Evolvia, the same on every
+ *  site. */
+const ALTERNATE_NAMES = ["Evolvia web design", "evolviaweb"];
+
+/** The fixed-price offers, from i18n/prices.ts through the pricing copy:
+ *  the website, the yearly renewal and the larger site priced by scope.
+ *  One catalog, used by the business node and the Service node alike. */
+function offerCatalog(locale: Locale) {
+  const d = getDictionary(locale);
+  const { plan, renewal, larger } = d.pricing;
+  const currency = currencyFor[locale];
+  const prices = pricesFor[locale];
+  return {
+    "@type": "OfferCatalog",
+    name: d.schema.catalogName,
+    itemListElement: [
+      {
+        "@type": "Offer",
+        name: plan.name,
+        price: String(prices.site),
+        priceCurrency: currency,
+        description: `${plan.price} ${plan.priceSuffix} ${plan.summary} ${fill(d.schema.renewalSuffix, { price: renewal.price })}`,
+        availability: "https://schema.org/InStock",
+        url: absoluteUrl("/kainos", locale),
+        itemOffered: {
+          "@type": "Service",
+          name: d.schema.siteOffered,
+          description: plan.includes.join(". ") + ".",
+        },
+      },
+      {
+        "@type": "Offer",
+        name: renewal.label,
+        price: String(prices.renewalPerYear),
+        priceCurrency: currency,
+        description: renewal.body,
+        availability: "https://schema.org/InStock",
+        url: absoluteUrl("/kainos", locale),
+      },
+      {
+        "@type": "Offer",
+        name: larger.name,
+        description: `${larger.price}. ${larger.summary}`,
+        availability: "https://schema.org/InStock",
+        url: absoluteUrl("/kainos", locale),
+      },
+    ],
+  };
+}
+
 export function businessJsonLd(locale: Locale) {
   const s = getDictionary(locale).schema;
   const prices = pricesFor[locale];
@@ -55,11 +105,13 @@ export function businessJsonLd(locale: Locale) {
   const email = emailFor(locale);
   return {
     "@context": "https://schema.org",
-    "@type": "ProfessionalService",
+    "@type": ["Organization", "ProfessionalService"],
     "@id": businessId(locale),
     name: "Evolvia",
+    alternateName: ALTERNATE_NAMES,
     legalName: site.legalName,
     description: s.businessDescription,
+    disambiguatingDescription: s.disambiguation,
     url: absoluteUrl("/", locale),
     email,
     ...(phone ? { telephone: phone.text } : {}),
@@ -99,6 +151,7 @@ export function businessJsonLd(locale: Locale) {
       areaServed: { lt: "LT", en: "GB", us: "US" }[locale],
     },
     priceRange: money[locale](prices.site),
+    hasOfferCatalog: offerCatalog(locale),
   };
 }
 
@@ -130,9 +183,6 @@ export function faqJsonLd(locale: Locale) {
 
 export function serviceJsonLd(locale: Locale) {
   const d = getDictionary(locale);
-  const { plan, renewal, larger } = d.pricing;
-  const currency = currencyFor[locale];
-  const prices = pricesFor[locale];
   return {
     "@context": "https://schema.org",
     "@type": "Service",
@@ -142,38 +192,6 @@ export function serviceJsonLd(locale: Locale) {
     provider: { "@id": businessId(locale) },
     areaServed: { "@type": "Country", name: d.schema.country },
     url: absoluteUrl("/kainos", locale),
-    hasOfferCatalog: {
-      "@type": "OfferCatalog",
-      name: d.schema.catalogName,
-      itemListElement: [
-        {
-          "@type": "Offer",
-          name: plan.name,
-          price: String(prices.site),
-          priceCurrency: currency,
-          description: `${plan.price} ${plan.priceSuffix} ${plan.summary} ${fill(d.schema.renewalSuffix, { price: renewal.price })}`,
-          availability: "https://schema.org/InStock",
-          itemOffered: {
-            "@type": "Service",
-            name: d.schema.siteOffered,
-            description: plan.includes.join(". ") + ".",
-          },
-        },
-        {
-          "@type": "Offer",
-          name: renewal.label,
-          price: String(prices.renewalPerYear),
-          priceCurrency: currency,
-          description: renewal.body,
-          availability: "https://schema.org/InStock",
-        },
-        {
-          "@type": "Offer",
-          name: larger.name,
-          description: `${larger.price}. ${larger.summary}`,
-          availability: "https://schema.org/InStock",
-        },
-      ],
-    },
+    hasOfferCatalog: offerCatalog(locale),
   };
 }

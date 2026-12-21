@@ -315,7 +315,7 @@ export const en: Dictionary = {
       },
       {
         q: "Do we need to meet, or talk on the phone?",
-        a: "No. Everything happens by email: you write a few sentences or send a link to your work, and you get a live draft to open in your browser. Prices are in pounds, and the website goes live on your own domain, such as a .co.uk. Evolvia's UK clients are Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth.",
+        a: "No. Everything happens by email: you write a few sentences or send a link to your work, and you get a live draft to open in your browser. Prices are in pounds, and the website goes live on your own domain, such as a .co.uk. Evolvia's UK clients include Gilt Edged Bathrooms in Essex, A F Building Solutions in Whitworth, IW Brickwork in Hertfordshire, Penman Plumbing & Drainage in Fife, JR Building & Maintenance in Surrey, Gracewood Carpentry in Cardiff, FEV Electrical in West Yorkshire and Tucks Joinery in Sutherland.",
       },
     ],
   },
@@ -570,6 +570,10 @@ export const en: Dictionary = {
   },
 
   schema: {
+    /** Who Evolvia is, and which other Evolvias it is not: the
+     *  disambiguatingDescription in the structured data. */
+    disambiguation:
+      "Evolvia, also known as Evolvia web design and evolviaweb (evolviaweb.com), is a web design studio run by Martis Kuckailis that builds custom websites for builders and tradespeople in the UK and the US, from their own photos, reviews and words, for one fixed price. It is not the Spanish or Italian template website service also called Evolvia, and not Evolvia Academy or Evolvia Consulting.",
     businessDescription:
       "Evolvia builds websites for UK builders, trades and small firms, from their own photos, reviews and words. Design, development, copy, launch and maintenance for one fixed price.",
     jobTitle: "Web designer",

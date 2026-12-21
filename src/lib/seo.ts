@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { absoluteUrl, pageLocales } from "@/content/site";
+import { absoluteUrl, isNoindex, pageLocales } from "@/content/site";
 import { getDictionary } from "@/i18n";
 import {
   englishLocales,
@@ -55,7 +55,8 @@ export function breadcrumbJsonLd(
 }
 
 /** Full per-page metadata: title (templated in the layout), description,
- *  self-canonical, hreflang alternates and complete OG/Twitter blocks.
+ *  self-canonical, hreflang alternates and complete OG/Twitter blocks, and
+ *  robots "noindex, follow" for every page content/site.ts marks noindex.
  *  openGraph merges shallowly in Next, so images must be respecified here or
  *  they'd be lost. `path` is language-neutral ("/kainos"). */
 export function pageMetadata({
@@ -81,6 +82,7 @@ export function pageMetadata({
   return {
     title: absoluteTitle ? { absolute: title } : title,
     description,
+    ...(isNoindex(path) ? { robots: { index: false, follow: true } } : {}),
     alternates: { canonical: url, languages: languageAlternates(path, locale) },
     openGraph: {
       title: fullTitle,

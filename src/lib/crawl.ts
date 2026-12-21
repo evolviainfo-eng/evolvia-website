@@ -66,11 +66,8 @@ const priorities: Record<string, number> = {
   "/": 1,
   "/paslaugos": 0.9,
   "/kainos": 0.9,
-  "/darbai": 0.8,
   "/duk": 0.7,
   "/kontaktai": 0.7,
-  "/darbai/gilt-edged-bathrooms": 0.8,
-  "/darbai/af-building-solutions": 0.8,
 };
 
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");

@@ -1,4 +1,4 @@
-import { ukCaseBySlug } from "./uk-cases";
+import { searchOf, ukCaseBySlug } from "./uk-cases";
 
 /* /paslaugos: the words this page adds to the dictionary. The service
    items, the process steps, the fits and the FAQ answers come from
@@ -133,9 +133,9 @@ export const servicesCopy = {
       label: "Search result",
       site: GILT.name,
       url: GILT.url,
-      title: GILT.search.title,
+      title: searchOf(GILT).title,
       titleLang: "en-GB",
-      description: GILT.search.description,
+      description: searchOf(GILT).description,
       checks: ["Titles and descriptions", "Structured data", "sitemap.xml and robots.txt", "Fast loading on a phone"],
       phone: { src: GILT.phone.src, width: GILT.phone.width, height: GILT.phone.height },
       phoneAlt: "The Gilt Edged Bathrooms website on a phone",
@@ -213,10 +213,10 @@ export const servicesCopy = {
       label: "Search result",
       site: GILT_US.name,
       url: GILT_US.url,
-      title: GILT_US.search.title,
+      title: searchOf(GILT_US).title,
       /** The client's own words, as written on its site (en-GB). */
       titleLang: "en-GB",
-      description: GILT_US.search.description,
+      description: searchOf(GILT_US).description,
       checks: ["Titles and descriptions", "Structured data", "sitemap.xml and robots.txt", "Fast loading on a phone"],
       phone: { src: GILT_US.phone.src, width: GILT_US.phone.width, height: GILT_US.phone.height },
       phoneAlt: "The Gilt Edged Bathrooms website on a phone",

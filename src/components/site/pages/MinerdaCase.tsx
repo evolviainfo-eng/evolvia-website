@@ -24,11 +24,8 @@ const SITE = "https://minerda.lt";
 
 export function minerdaCaseMetadata(locale: Locale): Metadata {
   const c = minerdaCase[locale];
-  /* Noindex, follow: as the live site has served it (content/site.ts). */
-  return {
-    ...pageMetadata({ locale, title: c.metaTitle, description: c.metaDescription, path: PATH }),
-    robots: { index: false, follow: true },
-  };
+  /* Noindex, follow comes from content/site.ts through pageMetadata(). */
+  return pageMetadata({ locale, title: c.metaTitle, description: c.metaDescription, path: PATH });
 }
 
 export function MinerdaCase({ locale }: { locale: Locale }) {

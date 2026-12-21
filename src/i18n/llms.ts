@@ -23,12 +23,36 @@ import { ukCasesFor } from "@/components/site/copy/uk-cases";
 
 const url = (path: string, locale: Locale) => absoluteUrl(path, locale);
 
+/** The first sentence of every sheet: who Evolvia is and which other
+ *  Evolvias it is not (answer engines have mixed them up). */
+const WHO: Record<Locale, string> = {
+  en: "Evolvia (evolviaweb.com, also called Evolvia web design) is a web design studio that builds custom websites for UK and US builders and tradespeople, and is not the Spanish or Italian Evolvia template website service, Evolvia Academy or Evolvia Consulting.",
+  us: "Evolvia (evolviaweb.com, also called Evolvia web design) is a web design studio that builds custom websites for US and UK builders and tradespeople, and is not the Spanish or Italian Evolvia template website service, Evolvia Academy or Evolvia Consulting.",
+  lt: "Evolvia (evolvia.lt, dar vadinama Evolvia web design) yra svetainių kūrimo studija Kaune, kurianti individualias svetaines Lietuvos verslui ir statybininkams bei amatininkams JK ir JAV, ir nėra susijusi su Ispanijos ar Italijos šabloninių svetainių paslauga Evolvia, Evolvia Academy ar Evolvia Consulting.",
+};
+
+/** A sentence as a Markdown blockquote, wrapped near 76 columns. */
+function quote(text: string): string {
+  const out: string[] = [];
+  let line = "";
+  for (const w of text.split(" ")) {
+    if (line && line.length + w.length + 1 > 74) {
+      out.push(`> ${line}`);
+      line = w;
+    } else line = line ? `${line} ${w}` : w;
+  }
+  if (line) out.push(`> ${line}`);
+  return out.join("\n");
+}
+
 /** The client cases as a bulleted list, for the short sheets. */
 function caseList(locale: Locale): string {
   return ukCasesFor(locale)
     .map(
       (k) =>
-        `- ${k.name} (${k.nameB.replace(/\.$/, "")}): ${k.domain}, live on the client's own domain.\n  Case: ${url(`/darbai/${k.slug}`, locale)}`,
+        locale === "lt"
+          ? `- ${k.name} (${k.nameB.replace(/\.$/, "")}): ${k.domain}, veikia kliento domene.\n  Projektas: ${url(`/darbai/${k.slug}`, locale)}`
+          : `- ${k.name} (${k.nameB.replace(/\.$/, "")}): ${k.domain}, live on the client's own domain.\n  Case: ${url(`/darbai/${k.slug}`, locale)}`,
     )
     .join("\n");
 }
@@ -42,6 +66,8 @@ function short(locale: Locale): string {
   if (locale === "us") {
     return `# Evolvia
 
+${quote(WHO[locale])}
+>
 > Websites for US contractors, built from the client's own photos, reviews
 > and words. Design, copy, launch on the client's own domain and the first
 > year of hosting for one fixed price: ${price}.
@@ -84,7 +110,7 @@ Contact: ${emailFor(locale)}.
 
 ## Client work
 
-The client work so far is in England:
+The client work so far is in England, Scotland and Wales:
 
 ${caseList(locale)}
 
@@ -92,7 +118,7 @@ ${caseList(locale)}
 
 - [Home](${url("/", locale)}): what Evolvia is, client work, examples, price.
 - [Services](${url("/paslaugos", locale)}): what the work covers.
-- [Work](${url("/darbai", locale)}): two client websites and four working sample websites.
+- [Work](${url("/darbai", locale)}): ${ukCasesFor(locale).length} client websites and four working sample websites.
 - [Pricing](${url("/kainos", locale)}): ${price} and what it includes.
 - [FAQ](${url("/duk", locale)}): frequently asked questions and answers.
 - [Contact](${url("/kontaktai", locale)}): form, business details, email.
@@ -111,6 +137,8 @@ ${caseList(locale)}
   if (locale === "en") {
     return `# Evolvia
 
+${quote(WHO[locale])}
+>
 > Websites for UK builders and trades, built from the client's own photos,
 > reviews and words. Design, copy, launch on the client's own domain and the
 > first year of hosting for one fixed price: ${price}.
@@ -157,7 +185,7 @@ ${caseList(locale)}
 
 - [Home](${url("/", locale)}): what Evolvia is, client work, examples, price.
 - [Services](${url("/paslaugos", locale)}): what the work covers.
-- [Work](${url("/darbai", locale)}): two client websites and four working sample websites.
+- [Work](${url("/darbai", locale)}): ${ukCasesFor(locale).length} client websites and four working sample websites.
 - [Pricing](${url("/kainos", locale)}): ${price} and what it includes.
 - [FAQ](${url("/duk", locale)}): frequently asked questions and answers.
 - [Contact](${url("/kontaktai", locale)}): form, business details, email.
@@ -175,6 +203,8 @@ ${caseList(locale)}
 
   return `# Evolvia
 
+${quote(WHO[locale])}
+>
 > Svetainių kūrimas Lietuvos verslui. Individualus dizainas, programavimas,
 > tekstai, paleidimas ir priežiūra vienoje fiksuotoje kainoje: ${price}.
 
@@ -211,11 +241,17 @@ ${contact}.
   rimtos vizitinės svetainės arba el. parduotuvės.
 - Tiems, kam svarbi aiški fiksuota kaina ir vienas atsakingas žmogus.
 
+## Klientų darbai
+
+- Minerda (įlenkimų šalinimas be dažymo, Kaunas): minerda.lt, veikia kliento domene.
+  Projektas: ${url("/darbai/minerda", locale)}
+${caseList(locale)}
+
 ## Puslapiai
 
 - [Pradžia](${url("/", locale)}/): kas yra Evolvia, pavyzdžiai, kaina.
 - [Paslaugos](${url("/paslaugos", locale)}): ką apima svetainių kūrimas.
-- [Darbai](${url("/darbai", locale)}): keturios veikiančios pavyzdinės svetainės.
+- [Darbai](${url("/darbai", locale)}): klientų svetainės ir keturios veikiančios pavyzdinės svetainės.
 - [Kainos](${url("/kainos", locale)}): ${price} ir kas į juos įeina.
 - [DUK](${url("/duk", locale)}): dažni klausimai ir atsakymai.
 - [Kontaktai](${url("/kontaktai", locale)}): forma, rekvizitai, el. paštas.
@@ -238,6 +274,8 @@ function full(locale: Locale): string {
   const lines: string[] = [];
 
   lines.push(en ? "# Evolvia: full fact sheet" : "# Evolvia: pilnas faktų lapas");
+  lines.push("");
+  lines.push(quote(WHO[locale]));
   lines.push("");
   if (us) {
     lines.push("Evolvia is a web design studio that builds websites for US contractors and small businesses.");
@@ -286,7 +324,7 @@ function full(locale: Locale): string {
     lines.push("## Client work");
     lines.push("");
     if (us) {
-      lines.push("The client work so far is in England.");
+      lines.push("The client work so far is in England, Scotland and Wales.");
       lines.push("");
     }
     ukCasesFor(locale).forEach((k) => {
@@ -319,6 +357,22 @@ function full(locale: Locale): string {
       "Those companies do not exist; they were created for demonstration, and the contact details in them are not real.",
     );
   } else {
+    lines.push("## Klientų darbai");
+    lines.push("");
+    lines.push("### Minerda");
+    lines.push("Įlenkimų šalinimas be dažymo Kaune. Gyva svetainė: https://minerda.lt");
+    lines.push(`Projektas: ${url("/darbai/minerda", locale)}`);
+    lines.push("");
+    ukCasesFor(locale).forEach((k) => {
+      lines.push(`### ${k.name}`);
+      lines.push(`${k.page.titleB} ${k.summary}`);
+      lines.push(`Gyva svetainė: ${k.url}`);
+      lines.push(`Projektas: ${url(`/darbai/${k.slug}`, locale)}`);
+      lines.push("Kas sukurta:");
+      k.page.built.forEach((b) => lines.push(`- ${b.title}: ${b.detail}`));
+      lines.push("");
+    });
+
     lines.push("## Pavyzdinės svetainės");
     lines.push("");
     lines.push(

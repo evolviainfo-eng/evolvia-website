@@ -47,7 +47,18 @@ pairs only `en-GB` with `en-US`.
   - **Rewrites** (run after files): evolviaweb.com serves `out/en` at its
     root, except `/us`, which is a real folder; every other host serves
     `out/lt`.
-  - **Headers**: `X-Robots-Tag: noindex` on the demo pages.
+  - **Headers**: `X-Robots-Tag: noindex` on the demo pages and on every
+    `llms.txt` / `llms-full.txt` (answer engines still read them; Google
+    does not list them).
+
+## Client cases and noindex
+
+The client cases (`/darbai/<slug>`, data in `components/site/copy/uk-cases.ts`
+and `more-cases.ts`) and `/darbai` itself are `noindex, follow`, so a search
+for a client's name finds the client's own website, not our page about it.
+`sitePages` in `content/site.ts` is the one switch: `pageMetadata()` writes the
+robots tag for every page marked `noindex` there, and the sitemaps leave
+those pages out.
 - **Preview deployments** have no evolviaweb.com host, so they show the
   Lithuanian site. `?site=web` on any preview address sets a cookie that
   makes it behave like evolviaweb.com until `?site=lt` clears it (a small

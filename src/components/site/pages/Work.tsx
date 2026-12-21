@@ -5,14 +5,14 @@ import { JsonLd } from "@/components/ui/JsonLd";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
 import { Arrow, Chapter, External } from "@/components/site/ui/Primitives";
 import { minerdaWork, work } from "@/components/site/copy/work";
-import { ukCasesCopyFor, ukCasesFor } from "@/components/site/copy/uk-cases";
+import { HOME_CASES, ukCasesCopyFor, ukCasesFor, type UkCase } from "@/components/site/copy/uk-cases";
 import { Device } from "./work/Device";
 import s from "./Work.module.css";
 
 /* /darbai. The order is the argument: the sites real companies paid for
    and use come first, each on its own band with its real domain in the
-   window (Minerda on the Lithuanian page, the two UK clients on the English
-   one, in the same markup); the four demo sites follow, each labelled Demo
+   window (Minerda and TSP Statyba on the Lithuanian page; on the English
+   ones the two home-page clients as bands, then six more in a grid); the four demo sites follow, each labelled Demo
    or Koncepcija, each with its real first screen, what it is, what to try
    in it and the link to try it. Then one centred closing line with the
    enquiry.
@@ -53,47 +53,41 @@ export function Work({ locale }: { locale: Locale }) {
           </div>
         </section>
 
-        {/* ── The client work: Minerda (lt), the two UK clients (en) ── */}
+        {/* ── The client work. English-language sites: the two home-page
+             clients as full bands, then the other six in a grid. Lithuanian
+             site: Minerda, then TSP Statyba, both as full bands. ── */}
         {en ? (
-          ukCasesFor(locale).map((k, i) => (
-            <ClientBlock
-              key={k.slug}
-              id={`${k.slug}-h`}
-              first={i === 0}
-              ratio="16 / 10"
-              caseHref={localizePath(`/darbai/${k.slug}`, locale)}
-              site={k.url}
-              domain={k.domain}
-              desktop={k.desktop}
-              phone={k.phone}
-              label={k.label}
-              nameA={k.nameA}
-              nameB={k.nameB}
-              summary={k.summary}
-              caseLink={ukCasesCopyFor(locale).caseLink}
-              open={`${ukCasesCopyFor(locale).openPrefix} ${k.domain}`}
-              newWindow={ukCasesCopyFor(locale).newWindow}
-              facts={k.facts}
-            />
-          ))
+          <>
+            {ukCasesFor(locale)
+              .slice(0, HOME_CASES)
+              .map((k, i) => (
+                <CaseBand key={k.slug} k={k} locale={locale} first={i === 0} />
+              ))}
+            <MoreClients cases={ukCasesFor(locale).slice(HOME_CASES)} locale={locale} />
+          </>
         ) : (
-          <ClientBlock
-            id="minerda-h"
-            first
-            caseHref={localizePath("/darbai/minerda", locale)}
-            site="https://minerda.lt"
-            domain="minerda.lt"
-            desktop={{ src: "/site/minerda-top.webp", width: 1680, height: 1050, alt: minerdaWork.altDesktop }}
-            phone={{ src: "/site/minerda-top-m.webp", width: 600, height: 1300, alt: minerdaWork.altPhone }}
-            label={minerdaWork.label}
-            nameA={minerdaWork.nameA}
-            nameB={minerdaWork.nameB}
-            summary={minerdaWork.summary}
-            caseLink={minerdaWork.caseLink}
-            open={minerdaWork.open}
-            newWindow={minerdaWork.newWindow}
-            facts={minerdaWork.facts}
-          />
+          <>
+            <ClientBlock
+              id="minerda-h"
+              first
+              caseHref={localizePath("/darbai/minerda", locale)}
+              site="https://minerda.lt"
+              domain="minerda.lt"
+              desktop={{ src: "/site/minerda-top.webp", width: 1680, height: 1050, alt: minerdaWork.altDesktop }}
+              phone={{ src: "/site/minerda-top-m.webp", width: 600, height: 1300, alt: minerdaWork.altPhone }}
+              label={minerdaWork.label}
+              nameA={minerdaWork.nameA}
+              nameB={minerdaWork.nameB}
+              summary={minerdaWork.summary}
+              caseLink={minerdaWork.caseLink}
+              open={minerdaWork.open}
+              newWindow={minerdaWork.newWindow}
+              facts={minerdaWork.facts}
+            />
+            {ukCasesFor(locale).map((k) => (
+              <CaseBand key={k.slug} k={k} locale={locale} first={false} />
+            ))}
+          </>
         )}
 
         {/* ── The four demo sites ── */}
@@ -167,6 +161,77 @@ export function Work({ locale }: { locale: Locale }) {
 }
 
 type Shot = { src: string; width: number; height: number; alt: string };
+
+/** A client case from copy/uk-cases.ts as a full band. */
+function CaseBand({ k, locale, first }: { k: UkCase; locale: Locale; first: boolean }) {
+  const c = ukCasesCopyFor(locale);
+  return (
+    <ClientBlock
+      id={`${k.slug}-h`}
+      first={first}
+      ratio="16 / 10"
+      caseHref={localizePath(`/darbai/${k.slug}`, locale)}
+      site={k.url}
+      domain={k.domain}
+      desktop={k.desktop}
+      phone={k.phone}
+      label={k.label}
+      nameA={k.nameA}
+      nameB={k.nameB}
+      summary={k.summary}
+      caseLink={c.caseLink}
+      open={`${c.openPrefix} ${k.domain}`}
+      newWindow={c.newWindow}
+      facts={k.facts ?? []}
+    />
+  );
+}
+
+/** The clients after the first two: a two-column grid, each with its real
+ *  home page in a window (the phone on its corner), the label, the
+ *  two-tone name, the summary, the case and the live site. The same pieces
+ *  as a full band, at half the width. */
+function MoreClients({ cases, locale }: { cases: readonly UkCase[]; locale: Locale }) {
+  if (!cases.length) return null;
+  const c = ukCasesCopyFor(locale);
+  return (
+    <section className={`sec ${s.more}`} data-tone="dark" aria-labelledby="more-clients-h">
+      <div className="wrap">
+        <Chapter id="more-clients-h" a={c.moreTitleA} b={c.moreTitleB} lead={c.moreLead || undefined} />
+        <ul className={s.grid}>
+          {cases.map((k) => {
+            const caseHref = localizePath(`/darbai/${k.slug}`, locale);
+            return (
+              <li key={k.slug} className={s.tile} aria-labelledby={`${k.slug}-h`}>
+                <a className={s.shot} href={caseHref} tabIndex={-1} aria-hidden="true" data-scrub="">
+                  <Device address={k.domain} ratio="16 / 10" phoneFirst desktop={k.desktop} phone={k.phone} />
+                </a>
+                <div className={s.tileText} data-in="">
+                  <p className={s.label}>{k.label}</p>
+                  <h3 id={`${k.slug}-h`} className={`t-h3 ${s.tileName}`}>
+                    {k.nameA} <span className="dim">{k.nameB}</span>
+                  </h3>
+                  <p className={s.tileSummary}>{k.summary}</p>
+                  <div className={`actions ${s.tileActions}`}>
+                    <a className={`btn btn-ghost ${s.open}`} href={caseHref}>
+                      {c.caseLink}
+                      <Arrow />
+                    </a>
+                    <a className={s.ext} href={k.url} target="_blank" rel="noopener">
+                      {c.openPrefix} {k.domain}
+                      <External />
+                      <span className="sr-only"> {c.newWindow}</span>
+                    </a>
+                  </div>
+                </div>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    </section>
+  );
+}
 
 /** One client: the real home page in a window with the phone on its
  *  corner (on a phone, the phone alone), the label and two-tone name, the

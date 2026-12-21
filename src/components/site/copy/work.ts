@@ -55,11 +55,11 @@ type MinerdaWork = {
 const lt: WorkCopy = {
   metaTitle: "Darbai",
   metaDescription:
-    "Minerda: svetainė Kauno kėbulo studijai, veikianti kliento serveryje ir randama Google. Šalia keturios pavyzdinės svetainės, kurias galite atidaryti ir išbandyti.",
+    "Minerda ir TSP Statyba: klientų svetainės Kauno kėbulo studijai ir Šiaulių statybos įmonei. Šalia keturios pavyzdinės svetainės, kurias galite atidaryti ir išbandyti.",
   crumb: "Darbai",
   titleA: "Darbai.",
-  titleB: "Viena kliento svetainė ir keturios, kurias galite išbandyti.",
-  lead: "Minerda yra gyva svetainė: ją naudoja Kauno kėbulo studija, ji veikia kliento serveryje ir yra randama Google. Po ja keturi pavyzdžiai, kuriuos galite atidaryti ir paspaudinėti.",
+  titleB: "Klientų svetainės ir keturios, kurias galite išbandyti.",
+  lead: "Minerda ir TSP Statyba yra gyvos svetainės: jas naudoja Kauno kėbulo studija ir Šiaulių statybos įmonė, kiekviena veikia savo domene. Po jomis keturi pavyzdžiai, kuriuos galite atidaryti ir paspaudinėti.",
   demos: {
     titleA: "Keturios svetainės,",
     titleB: "kurias galite išbandyti.",
@@ -135,11 +135,11 @@ export const minerdaWork: MinerdaWork = {
 const en: WorkCopy = {
   metaTitle: "Work",
   metaDescription:
-    "Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth: two client websites, live on their own .co.uk domains. Alongside them, four sample websites you can open and try.",
+    "Eight client websites for UK trades, from a bathroom company in Essex to joiners in the Highlands, each live on its own domain. Alongside them, four sample websites you can open and try.",
   crumb: "Work",
   titleA: "Work.",
-  titleB: "Two client websites and four you can try out.",
-  lead: "Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth are real clients, and both websites are live on their own .co.uk domains. Below them are four examples you can open and click through.",
+  titleB: "Client websites and four you can try out.",
+  lead: "Eight UK trades, from a bathroom company in Essex to joiners in the Highlands, are real clients, and every website is live on the client's own .co.uk domain. Below them are four examples you can open and click through.",
   demos: {
     titleA: "Four websites",
     titleB: "you can try out.",
@@ -196,11 +196,11 @@ const en: WorkCopy = {
 const us: WorkCopy = {
   metaTitle: "Work",
   metaDescription:
-    "Gilt Edged Bathrooms in Essex, England, and A F Building Solutions in Whitworth, England: two client websites, live on their own domains. Alongside them, four sample websites you can open and try.",
+    "Eight client websites for trades in England, Scotland and Wales, each live on its own domain. Alongside them, four sample websites you can open and try.",
   crumb: "Work",
   titleA: "Work.",
-  titleB: "Two client websites and four you can try out.",
-  lead: "Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth, both in England, are real clients, and both websites are live on their own domains. Below them are four examples you can open and click through.",
+  titleB: "Client websites and four you can try out.",
+  lead: "Eight contractors in England, Scotland and Wales, from a bathroom company in Essex to joiners in the Scottish Highlands, are real clients, and every website is live on the client's own domain. Below them are four examples you can open and click through.",
   demos: {
     titleA: "Four websites",
     titleB: "you can try out.",

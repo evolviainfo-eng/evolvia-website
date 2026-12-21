@@ -1,4 +1,5 @@
 import type { Locale } from "@/i18n/config";
+import { ltCases, moreCasesEn, moreCasesUs } from "./more-cases";
 
 /* The UK client work, shown on the English site in place of Minerda (the
    Lithuanian site keeps Minerda): the home band (sections/UkCases.tsx),
@@ -27,8 +28,19 @@ import type { Locale } from "@/i18n/config";
 
 export type Shot = { src: string; width: number; height: number; alt: string };
 
+export type CaseSlug =
+  | "gilt-edged-bathrooms"
+  | "af-building-solutions"
+  | "iw-brickwork"
+  | "penman-plumbing-drainage"
+  | "jr-building-maintenance"
+  | "gracewood-carpentry"
+  | "fev-electrical"
+  | "tucks-joinery"
+  | "tsp-statyba";
+
 export type UkCase = {
-  slug: "gilt-edged-bathrooms" | "af-building-solutions";
+  slug: CaseSlug;
   domain: string;
   url: string;
   name: string;
@@ -37,13 +49,16 @@ export type UkCase = {
   nameB: string;
   label: string;
   summary: string;
-  /** Four captions beside the devices on the home page. */
-  captions: ReadonlyArray<{ a: string; b: string }>;
-  /** Four short facts under the case on /darbai. */
-  facts: ReadonlyArray<{ a: string; b: string }>;
+  /** Four captions beside the devices on the home page (the two home
+   *  cases only). */
+  captions?: ReadonlyArray<{ a: string; b: string }>;
+  /** Four short facts under the case on /darbai (the cases shown as a
+   *  full band there). */
+  facts?: ReadonlyArray<{ a: string; b: string }>;
   /** The home page's real <title> and meta description, as a search engine
-   *  reads them (fetched from the live site). */
-  search: { title: string; description: string };
+   *  reads them (fetched from the live site). Gilt Edged only: the search
+   *  snippet on /paslaugos and the home page. */
+  search?: { title: string; description: string };
   desktop: Shot;
   phone: Shot;
   /** The full case page. */
@@ -259,6 +274,11 @@ export const ukCasesCopy = {
   resultA: "is live.",
   resultB: "Open it and look around yourself.",
   all: "All work",
+  /** /darbai: the grid of the cases after the first two. */
+  moreTitleA: "More client work.",
+  moreTitleB: "Six more trades, each on its own domain.",
+  moreLead:
+    "A bricklayer in Hertfordshire, drainage specialists in Fife, a builder in Surrey, a carpenter in Cardiff, an electrician in West Yorkshire and joiners in the Highlands.",
 } as const;
 
 export type UkCasesCopy = { readonly [K in keyof typeof ukCasesCopy]: string };
@@ -403,21 +423,63 @@ export const ukCasesCopyUs: UkCasesCopy = {
   resultA: "is live.",
   resultB: "Open it and look around yourself.",
   all: "All work",
+  moreTitleA: "More client work.",
+  moreTitleB: "Six more trades, each on its own domain.",
+  moreLead:
+    "A bricklayer in Hertfordshire and a builder in Surrey, England; drainage specialists in Fife and joiners in the Highlands, Scotland; a carpenter in Cardiff, Wales; and an electrician in West Yorkshire, England.",
 };
 
-/** The two client cases as a site shows them: the US set on the US site,
- *  the UK set everywhere else. */
+/** Shared strings around the cases on the Lithuanian site (TSP Statyba;
+ *  Minerda has its own page, pages/MinerdaCase.tsx). */
+export const ltCasesCopy: UkCasesCopy = {
+  titleA: "Klientų darbai.",
+  titleB: "Svetainės, kurias naudoja Lietuvos įmonės.",
+  lead: "Kiekviena svetainė veikia kliento domene ir sukurta iš jo nuotraukų, atsiliepimų ir žodžių.",
+  caseLink: "Visas projektas",
+  openPrefix: "Atidaryti",
+  newWindow: "(atsidaro naujame lange)",
+  crumbWork: "Darbai",
+  back: "Visi darbai",
+  builtTitle: "Ką sukūrėme.",
+  builtLead: "Viskas, kas sudaro veikiančią svetainę, ne tik pirmas ekranas.",
+  pagesTitleA: "Tikri puslapiai.",
+  pagesTitleB: "Atidarykite patys.",
+  open: "Atidaryti",
+  resultA: "veikia.",
+  resultB: "Atidarykite ir apžiūrėkite patys.",
+  all: "Visi darbai",
+  moreTitleA: "Daugiau klientų darbų.",
+  moreTitleB: "Kiekviena kliento domene.",
+  moreLead: "",
+};
+
+/** Every client case a site shows, in order: on the English-language sites
+ *  Gilt Edged and A F Building first (the two on the home page), then the
+ *  six from copy/more-cases.ts; on the Lithuanian site TSP Statyba (Minerda
+ *  has a page of its own). */
 export function ukCasesFor(locale: Locale): readonly UkCase[] {
-  return locale === "us" ? ukCasesUs : ukCases;
+  if (locale === "lt") return ltCases;
+  return locale === "us" ? [...ukCasesUs, ...moreCasesUs] : [...ukCases, ...moreCasesEn];
 }
+
+/** The cases on the home page band: the first two. */
+export const HOME_CASES = 2;
 
 /** The words around the cases, per site, as ukCasesFor(). */
 export function ukCasesCopyFor(locale: Locale): UkCasesCopy {
+  if (locale === "lt") return ltCasesCopy;
   return locale === "us" ? ukCasesCopyUs : ukCasesCopy;
 }
 
-export function ukCaseBySlug(slug: UkCase["slug"], locale: Locale = "en"): UkCase {
+export function ukCaseBySlug(slug: CaseSlug, locale: Locale = "en"): UkCase {
   const c = ukCasesFor(locale).find((x) => x.slug === slug);
   if (!c) throw new Error(`No UK case ${slug}`);
   return c;
+}
+
+/** A case's own search title and description, for the cases that carry
+ *  them (Gilt Edged). Fails the build rather than render an empty snippet. */
+export function searchOf(k: UkCase): { title: string; description: string } {
+  if (!k.search) throw new Error(`No search snippet for ${k.slug}`);
+  return k.search;
 }

@@ -4,7 +4,7 @@ import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
 import { Arrow, Chapter, External } from "@/components/site/ui/Primitives";
-import { ukCaseBySlug, ukCasesCopyFor, type UkCase } from "@/components/site/copy/uk-cases";
+import { ukCaseBySlug, ukCasesCopyFor, type CaseSlug } from "@/components/site/copy/uk-cases";
 import { Device } from "./work/Device";
 import s from "./MinerdaCase.module.css";
 import cc from "./ClientCase.module.css";
@@ -22,14 +22,14 @@ import cc from "./ClientCase.module.css";
    built, the real pages, the closing line. Left chapters throughout; the
    closing is the one centred section. */
 
-const pathOf = (slug: UkCase["slug"]) => `/darbai/${slug}`;
+const pathOf = (slug: CaseSlug) => `/darbai/${slug}`;
 
-export function clientCaseMetadata(slug: UkCase["slug"], locale: Locale = "en"): Metadata {
+export function clientCaseMetadata(slug: CaseSlug, locale: Locale = "en"): Metadata {
   const k = ukCaseBySlug(slug, locale);
   return pageMetadata({ locale, title: k.page.metaTitle, description: k.page.metaDescription, path: pathOf(slug) });
 }
 
-export function ClientCase({ slug, locale = "en" }: { slug: UkCase["slug"]; locale?: Locale }) {
+export function ClientCase({ slug, locale = "en" }: { slug: CaseSlug; locale?: Locale }) {
   const k = ukCaseBySlug(slug, locale);
   const c = ukCasesCopyFor(locale);
   const p = k.page;

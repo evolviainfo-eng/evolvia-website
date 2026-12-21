@@ -132,6 +132,48 @@
   text-wrap: pretty;
 }
 
+/* ── More clients: a two-column grid ───────────────── */
+.more {
+  padding-top: clamp(80px, 7vw, 112px);
+  border-top: 1px solid var(--line);
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(72px, 7vw, 104px) clamp(32px, 4vw, 56px);
+  margin-top: clamp(48px, 5vw, 72px);
+}
+.tile {
+  display: grid;
+  align-content: start;
+  min-width: 0;
+}
+.tileText {
+  min-width: 0;
+  margin-top: clamp(28px, 3vw, 40px);
+}
+.tileName {
+  max-width: 24ch;
+  margin: 0;
+  text-wrap: balance;
+}
+.tileSummary {
+  max-width: 34em;
+  margin-top: 14px;
+  font-size: 16px;
+  line-height: 1.55;
+  color: var(--fg-2);
+  text-wrap: pretty;
+}
+.tileActions {
+  margin-top: 24px;
+  gap: 12px 24px;
+  align-items: center;
+}
+.tileActions .open {
+  margin-top: 0;
+}
+
 /* ── Demo rows ─────────────────────────────────────── */
 .rows {
   display: grid;
@@ -211,6 +253,9 @@
 }
 
 @media (max-width: 1023px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .caseMeta {
     grid-template-columns: minmax(0, 1fr);
   }

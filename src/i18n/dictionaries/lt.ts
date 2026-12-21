@@ -596,6 +596,10 @@ export const lt = {
   /** Structured data. Read by Google and answer engines, not by people,
    *  but it quotes the offer, so it is translated with everything else. */
   schema: {
+    /** Kas yra Evolvia ir su kuriomis kitomis „Evolvia“ ji nesusijusi:
+     *  disambiguatingDescription struktūriniuose duomenyse. */
+    disambiguation:
+      "Evolvia (evolvia.lt), dar vadinama Evolvia web design ir evolviaweb, yra Martio Kuckailio svetainių kūrimo studija Kaune, kurianti individualias svetaines Lietuvos verslui, taip pat statybininkams ir amatininkams Jungtinėje Karalystėje ir JAV, iš jų pačių nuotraukų, atsiliepimų ir žodžių, už fiksuotą kainą. Tai ne Ispanijos ar Italijos šabloninių svetainių paslauga, taip pat vadinama Evolvia, ir ne Evolvia Academy ar Evolvia Consulting.",
     businessDescription:
       "Evolvia kuria svetaines Lietuvos verslui. Individualus dizainas, programavimas, tekstai, paleidimas ir priežiūra vienoje fiksuotoje kainoje.",
     jobTitle: "Svetainių kūrėjas",
