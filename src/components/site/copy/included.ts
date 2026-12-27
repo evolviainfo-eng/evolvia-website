@@ -1,9 +1,10 @@
 import { eur, gbp, pricesFor, usd } from "@/i18n/prices";
-import { searchOf, ukCaseBySlug } from "./uk-cases";
+import { searchOf, ukCaseBySlug, type Shot } from "./uk-cases";
 
 /* Words of the home "what is included" section: the statement, the four
    bento cells and the strings inside their live mini UIs. Prices come from
-   i18n/prices.ts: euros for lt, pounds for en, dollars for us. The search
+   i18n/prices.ts: euros for lt, pounds for en, dollars for us. The phone
+   cell shows a client's real phone page (TSP Statyba, FEV Electrical). The search
    cell shows a client's real search result, in the client's own words:
    Minerda's (Lithuanian) on the Lithuanian site, Gilt Edged Bathrooms' on
    the English-language ones (the <title> and meta description of
@@ -11,6 +12,8 @@ import { searchOf, ukCaseBySlug } from "./uk-cases";
    English by the client, hence en-GB on both). */
 
 const GILT = ukCaseBySlug("gilt-edged-bathrooms");
+const FEV = ukCaseBySlug("fev-electrical");
+const TSP = ukCaseBySlug("tsp-statyba", "lt");
 
 const LT = pricesFor.lt;
 const EN = pricesFor.en;
@@ -22,7 +25,8 @@ export type IncludedCopy = {
   lead: string;
   rest: string;
   cells: readonly [Cell, Cell, Cell, Cell];
-  phone: { name: string; tag: string; src: string; alt: string };
+  /** The phone cell: a client's real phone page. */
+  phone: { name: string; shot: Shot };
   /** The search cell: one real result. `lang` is the language it is
    *  written in, for the cell's lang attribute. */
   snippet: { host: string; title: string; desc: string; lang: string };
@@ -42,7 +46,7 @@ const lt: IncludedCopy = {
       desc: `Domenas, SSL ir Google Search Console prijungiami prieš atiduodant. Vėliau ${eur(LT.renewalPerYear)} per metus, failai lieka jūsų.`,
     },
   ],
-  phone: { name: "Konstrukta", tag: "Koncepcija", src: "/work/shot-konstrukta-m.webp", alt: "Konstrukta koncepcija telefono ekrane" },
+  phone: { name: TSP.name, shot: TSP.phone },
   snippet: {
     host: "minerda.lt",
     title: "Minerda | Įlenkimų šalinimas be dažymo Kaune",
@@ -74,7 +78,7 @@ const en: IncludedCopy = {
       desc: `Domain, SSL and Google Search Console are connected before handover. After that ${gbp(EN.renewalPerYear)} a year, and the files stay yours.`,
     },
   ],
-  phone: { name: "Konstrukta", tag: "Concept", src: "/work/shot-konstrukta-en-m.webp", alt: "The Konstrukta concept on a phone screen" },
+  phone: { name: FEV.name, shot: FEV.phone },
   snippet: {
     host: GILT.domain,
     title: searchOf(GILT).title,
@@ -106,7 +110,7 @@ const us: IncludedCopy = {
       desc: `Domain, SSL and Google Search Console are connected before handover. After that ${usd(US.renewalPerYear)} a year, and the files stay yours.`,
     },
   ],
-  phone: { name: "Konstrukta", tag: "Concept", src: "/work/shot-konstrukta-en-m.webp", alt: "The Konstrukta concept on a phone screen" },
+  phone: { name: FEV.name, shot: FEV.phone },
   snippet: {
     host: GILT.domain,
     title: searchOf(GILT).title,

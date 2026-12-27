@@ -1,8 +1,8 @@
 /* /darbai. Type scale used here (site.css tokens plus two local sizes):
    page h1 64 px desktop / 40 px phone (between .t-h2 and .t-hero), .t-h2,
-   .t-h3 for demo names, .t-lead 20/17, body 16, small labels 14 in --fg-2
+   .t-h3 for the names in the grid, .t-lead 20/17, body 16, small labels 14 in --fg-2
    (contrast 7:1 on the ground). Rhythm: page head 96 px under the nav,
-   sections on the shared --sec, demo rows 72 px apart with one hairline. */
+   sections on the shared --sec. */
 
 /* ── Page head ─────────────────────────────────────── */
 .head {
@@ -135,7 +135,6 @@
 /* ── More clients: a two-column grid ───────────────── */
 .more {
   padding-top: clamp(80px, 7vw, 112px);
-  border-top: 1px solid var(--line);
 }
 .grid {
   display: grid;
@@ -152,8 +151,14 @@
   min-width: 0;
   margin-top: clamp(28px, 3vw, 40px);
 }
+.more :global(.chapter .t-h2) {
+  max-width: none;
+}
+.more :global(.chapter .t-h2 .dim),
+.tileName :global(.dim) {
+  display: block;
+}
 .tileName {
-  max-width: 24ch;
   margin: 0;
   text-wrap: balance;
 }
@@ -174,53 +179,6 @@
   margin-top: 0;
 }
 
-/* ── Demo rows ─────────────────────────────────────── */
-.rows {
-  display: grid;
-}
-.row {
-  display: grid;
-  grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-  gap: 32px 72px;
-  align-items: center;
-  padding-block: clamp(56px, 6vw, 88px);
-  border-top: 1px solid var(--line);
-}
-.row:last-child {
-  padding-bottom: 0;
-}
-.text {
-  min-width: 0;
-}
-.demoName {
-  margin: 0;
-}
-.tagline {
-  margin-top: 12px;
-  font-size: 16px;
-  line-height: 1.55;
-  color: var(--fg-2);
-  text-wrap: pretty;
-}
-.try {
-  margin-top: 20px;
-  font-size: 16px;
-  line-height: 1.5;
-  color: var(--fg);
-}
-.scope {
-  margin-top: 20px;
-}
-.scope li {
-  padding: 9px 0;
-  border-top: 1px solid var(--line);
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--fg-2);
-}
-.scope li:last-child {
-  border-bottom: 1px solid var(--line);
-}
 .open {
   margin-top: 28px;
   height: 44px;
@@ -230,9 +188,6 @@
 }
 .open:hover :global(.glyph) {
   transform: translateX(2px);
-}
-.openName {
-  margin-left: -4px;
 }
 
 /* ── Closing: fully centred ────────────────────────── */
@@ -265,12 +220,6 @@
   .facts {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-  .row .shot {
-    order: -1;
-  }
 }
 
 @media (max-width: 767px) {
@@ -289,10 +238,6 @@
   }
   .fact {
     padding-block: 14px;
-  }
-  .row {
-    gap: 24px;
-    padding-block: 48px;
   }
   .caseActions :global(.btn) {
     width: 100%;

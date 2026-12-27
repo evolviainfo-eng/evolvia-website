@@ -1,109 +1,49 @@
-/* Darbai: a centred chapter, then one calm 2 x 2 lineup of browser windows
-   (1240 max, 24 px gap). Each window's screen is 16:10 and shows its demo's
-   real first screen, then one quiet link to the work page. Hover on fine pointers: the window lifts 3 px
-   and its hairline brightens. Phone: one column, 40 px apart. */
+/* Darbai: four pictures on one grid of three columns, 24 px apart. The first
+   work takes the whole first row. Hover on fine pointers: the picture grows a
+   touch inside its frame. */
 
-.sec {
-  overflow: clip;
-}
-
-/* ── Chapter: fully centred ─────────────────────────── */
 .head {
-  display: grid;
-  justify-items: center;
-  gap: 28px;
-  margin-bottom: clamp(56px, 7vw, 104px);
-  text-align: center;
-}
-.h2 {
-  max-width: 18ch;
-}
-.statement {
-  max-width: 30ch;
-  margin-inline: auto;
+  margin-bottom: clamp(48px, 5vw, 72px);
 }
 
-/* ── The lineup ─────────────────────────────────────── */
 .grid {
   display: grid;
-  gap: 24px;
-  max-width: 1240px;
-  margin-inline: auto;
-  min-width: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 56px 24px;
 }
-.row {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-  min-width: 0;
+.wide {
+  grid-column: 1 / -1;
 }
 
 .card {
-  display: grid;
-  align-content: start;
-  gap: 20px;
+  display: block;
   min-width: 0;
   color: inherit;
   text-decoration: none;
   border-radius: 14px;
-  outline: none;
   -webkit-tap-highlight-color: transparent;
 }
-.card > * {
-  min-width: 0;
-}
-
-.win {
-  transition:
-    transform 0.4s var(--ease-ui),
-    box-shadow 0.4s var(--ease-ui);
-}
-.win :global(.win-bar) {
-  grid-template-columns: 1fr minmax(0, auto) 1fr;
-  gap: 12px;
-}
-.win :global(.win-addr) {
-  min-width: 0;
-  max-width: 100%;
+.shot {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
   overflow: hidden;
+  background: var(--surface-3) var(--soft) center / cover;
 }
-.win :global(.win-addr-t) {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.wide .shot {
+  aspect-ratio: 21 / 9;
 }
-.win :global(.win-addr .glyph-lock) {
-  flex: none;
-}
-.win :global(.win-body) {
-  aspect-ratio: 16 / 10;
-  overflow: hidden;
-  background: var(--surface);
-}
-
-/* The screenshot fills the screen from its top left corner. */
-.media {
+.shot img {
   position: absolute;
   inset: 0;
-  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: left top;
-}
-
-/* The line under the window: two-tone at the left, the label at the right. */
-.meta {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 24px;
-  min-width: 0;
+  transition: transform 0.6s var(--ease-out);
 }
 .line {
-  margin: 0;
-  min-width: 0;
+  margin-top: 18px;
   font-size: 18px;
   font-weight: 400;
   line-height: 1.4;
@@ -111,30 +51,14 @@
   color: var(--fg);
   text-wrap: pretty;
 }
-.tag {
-  flex: none;
-  font-size: 13px;
-  line-height: 1.4;
-  color: var(--fg-3);
-  white-space: nowrap;
-}
 
 @media (hover: hover) and (pointer: fine) {
-  .card:hover .win {
-    transform: translateY(-3px);
-    box-shadow:
-      inset 0 0 0 1px var(--line-3),
-      0 36px 90px -30px rgba(0, 0, 0, 0.85);
+  .card:hover .shot img {
+    transform: scale(1.02);
   }
 }
-.card:focus-visible .win {
-  box-shadow:
-    inset 0 0 0 1px var(--line-3),
-    0 0 0 2px var(--ink),
-    0 0 0 4px var(--fg-2);
-}
 
-/* The quiet link to the work page: plain text, centred under the lineup. */
+/* The quiet link to the work page: plain text, centred under the pictures. */
 .more {
   display: flex;
   justify-content: center;
@@ -156,33 +80,24 @@
 .moreLink:hover { color: var(--fg); }
 .moreLink:hover :global(.glyph) { transform: translateX(3px); }
 
-/* Two narrower columns: the label lives under the window only. */
-@media (max-width: 1023px) {
-  .win :global(.win-addr .chip) {
-    display: none;
-  }
-}
-
-/* Phone: one column, the line under each window. */
+/* Phone: one picture under the other, all 4:5. */
 @media (max-width: 767px) {
-  .grid,
-  .row {
+  .grid {
     grid-template-columns: minmax(0, 1fr);
     gap: 40px;
   }
-  .card {
-    gap: 16px;
+  .wide .shot {
+    aspect-ratio: 4 / 5;
+    background-image: var(--soft-m);
   }
-  .meta {
-    gap: 16px;
+  .line {
+    margin-top: 14px;
+    font-size: 17px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .win {
-    transition: none;
-  }
-  .card:hover .win {
+  .card:hover .shot img {
     transform: none;
   }
 }

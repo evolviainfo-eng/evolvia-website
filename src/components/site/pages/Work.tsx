@@ -1,27 +1,28 @@
 import type { Metadata } from "next";
-import { displayHost, isEnglish, localizePath, type Locale } from "@/i18n/config";
+import { isEnglish, localizePath, type Locale } from "@/i18n/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/ui/JsonLd";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
 import { Arrow, Chapter, External } from "@/components/site/ui/Primitives";
+import { workTiles } from "@/components/site/copy/clients";
 import { minerdaWork, work } from "@/components/site/copy/work";
 import { HOME_CASES, ukCasesCopyFor, ukCasesFor, type UkCase } from "@/components/site/copy/uk-cases";
+import { Works } from "@/components/site/sections/Works";
 import { Device } from "./work/Device";
 import s from "./Work.module.css";
 
-/* /darbai. The order is the argument: the sites real companies paid for
-   and use come first, each on its own band with its real domain in the
-   window (Minerda and TSP Statyba on the Lithuanian page; on the English
-   ones the two home-page clients as bands, then six more in a grid); the four demo sites follow, each labelled Demo
-   or Koncepcija, each with its real first screen, what it is, what to try
-   in it and the link to try it. Then one centred closing line with the
-   enquiry.
+/* /darbai. The clients first, all of them: the lead ones each on its own
+   band with its real domain in the window (Minerda and TSP Statyba on the
+   Lithuanian page, the two home-page clients on the English ones), the rest
+   in a two-column grid (the UK clients on the Lithuanian page; the other UK
+   clients and then the two Lithuanian ones on the English pages). After them
+   the 3D works, the same pictures as on the home page. Then one centred
+   closing line with the enquiry.
 
    Motion: headlines fade up once (data-split), small text enters once
-   (data-in), the demo rows rise with the scroll (data-scrub). The first
+   (data-in), the client windows rise with the scroll (data-scrub). The first
    client window is on the first screen, so it only fades in once (a
-   scrubbed panel there would sit half revealed until the visitor scrolls);
-   the second client's window rises with the scroll like the demo rows. */
+   scrubbed panel there would sit half revealed until the visitor scrolls). */
 
 const PATH = "/darbai";
 
@@ -54,8 +55,8 @@ export function Work({ locale }: { locale: Locale }) {
         </section>
 
         {/* ── The client work. English-language sites: the two home-page
-             clients as full bands, then the other six in a grid. Lithuanian
-             site: Minerda, then TSP Statyba, both as full bands. ── */}
+             clients as full bands. Lithuanian site: Minerda, then TSP
+             Statyba. Everyone else follows in the grid. ── */}
         {en ? (
           <>
             {ukCasesFor(locale)
@@ -63,7 +64,6 @@ export function Work({ locale }: { locale: Locale }) {
               .map((k, i) => (
                 <CaseBand key={k.slug} k={k} locale={locale} first={i === 0} />
               ))}
-            <MoreClients cases={ukCasesFor(locale).slice(HOME_CASES)} locale={locale} />
           </>
         ) : (
           <>
@@ -89,53 +89,10 @@ export function Work({ locale }: { locale: Locale }) {
             ))}
           </>
         )}
+        <MoreClients locale={locale} />
 
-        {/* ── The four demo sites ── */}
-        <section className={`sec ${s.demos}`} data-tone="dark" aria-labelledby="demos-h">
-          <div className="wrap">
-            <Chapter id="demos-h" a={c.demos.titleA} b={c.demos.titleB} lead={c.demos.lead} />
-
-            <ol className={s.rows}>
-              {c.demos.items.map((d) => {
-                const href = localizePath(`/demo/${d.slug}`, locale);
-                const shot = `/work/shot-${d.slug}${en ? "-en" : ""}`;
-                const name = d.name.replace(/\.$/, "");
-                return (
-                  <li key={d.slug} className={s.row}>
-                    <div className={s.text} data-in="">
-                      <p className={s.label}>
-                        {d.label} <span aria-hidden="true">·</span> {d.sector}
-                      </p>
-                      <h3 id={`demo-${d.slug}`} className={`t-h3 ${s.demoName}`}>
-                        {d.name}
-                      </h3>
-                      <p className={s.tagline}>{d.tagline}</p>
-                      <p className={s.try}>
-                        {c.demos.tryLabel} <span className="dim">{d.feature}</span>
-                      </p>
-                      <ul className={s.scope}>
-                        {d.scope.map((x) => (
-                          <li key={x}>{x}</li>
-                        ))}
-                      </ul>
-                      <a className={`btn btn-ghost ${s.open}`} href={href}>
-                        {c.demos.open} <span className={s.openName}>{name}</span>
-                        <Arrow />
-                      </a>
-                    </div>
-                    <a className={s.shot} href={href} tabIndex={-1} aria-hidden="true" data-scrub="">
-                      <Device
-                        address={`${displayHost(locale)}${localizePath(`/demo/${d.slug}`, locale)}`}
-                        desktop={{ src: `${shot}.webp`, width: 1500, height: 938, alt: "" }}
-                        phone={{ src: `${shot}-m.webp`, width: 360, height: 735, alt: "" }}
-                      />
-                    </a>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-        </section>
+        {/* ── The 3D works, the same composition as on the home page ── */}
+        <Works locale={locale} more={false} />
 
         {/* ── Closing: fully centred ── */}
         <section className={`sec ${s.close}`} data-tone="dark" aria-labelledby="darbai-close">
@@ -187,41 +144,57 @@ function CaseBand({ k, locale, first }: { k: UkCase; locale: Locale; first: bool
   );
 }
 
-/** The clients after the first two: a two-column grid, each with its real
- *  home page in a window (the phone on its corner), the label, the
- *  two-tone name, the summary, the case and the live site. The same pieces
- *  as a full band, at half the width. */
-function MoreClients({ cases, locale }: { cases: readonly UkCase[]; locale: Locale }) {
-  if (!cases.length) return null;
+/** Every other client: a two-column grid, each with its real home page in a
+ *  window (the phone on its corner; on a phone the window alone, so eight
+ *  clients stay a short read), the label, the two-tone name, the summary and
+ *  the live site. Where this site has a page about the project,
+ *  the picture and the button lead to it; where it has none, both open the
+ *  client's own website. */
+function MoreClients({ locale }: { locale: Locale }) {
+  const w = work[locale];
   const c = ukCasesCopyFor(locale);
   return (
     <section className={`sec ${s.more}`} data-tone="dark" aria-labelledby="more-clients-h">
       <div className="wrap">
-        <Chapter id="more-clients-h" a={c.moreTitleA} b={c.moreTitleB} lead={c.moreLead || undefined} />
+        <Chapter id="more-clients-h" a={w.more.titleA} b={w.more.titleB} lead={w.more.lead} />
         <ul className={s.grid}>
-          {cases.map((k) => {
-            const caseHref = localizePath(`/darbai/${k.slug}`, locale);
+          {workTiles(locale).map((k) => {
+            const live = { href: k.url, target: "_blank", rel: "noopener" };
+            const caseHref = k.casePath ? localizePath(k.casePath, locale) : undefined;
+            const openLive = (
+              <>
+                {c.openPrefix} {k.domain}
+                <External />
+                <span className="sr-only"> {c.newWindow}</span>
+              </>
+            );
             return (
-              <li key={k.slug} className={s.tile} aria-labelledby={`${k.slug}-h`}>
-                <a className={s.shot} href={caseHref} tabIndex={-1} aria-hidden="true" data-scrub="">
-                  <Device address={k.domain} ratio="16 / 10" phoneFirst desktop={k.desktop} phone={k.phone} />
+              <li key={k.key} className={s.tile} aria-labelledby={`${k.key}-h`}>
+                <a className={s.shot} {...(caseHref ? { href: caseHref } : live)} tabIndex={-1} aria-hidden="true" data-scrub="">
+                  <Device address={k.domain} ratio="16 / 10" desktop={k.desktop} phone={k.phone} />
                 </a>
                 <div className={s.tileText} data-in="">
                   <p className={s.label}>{k.label}</p>
-                  <h3 id={`${k.slug}-h`} className={`t-h3 ${s.tileName}`}>
+                  <h3 id={`${k.key}-h`} className={`t-h3 ${s.tileName}`}>
                     {k.nameA} <span className="dim">{k.nameB}</span>
                   </h3>
                   <p className={s.tileSummary}>{k.summary}</p>
                   <div className={`actions ${s.tileActions}`}>
-                    <a className={`btn btn-ghost ${s.open}`} href={caseHref}>
-                      {c.caseLink}
-                      <Arrow />
-                    </a>
-                    <a className={s.ext} href={k.url} target="_blank" rel="noopener">
-                      {c.openPrefix} {k.domain}
-                      <External />
-                      <span className="sr-only"> {c.newWindow}</span>
-                    </a>
+                    {caseHref ? (
+                      <>
+                        <a className={`btn btn-ghost ${s.open}`} href={caseHref}>
+                          {c.caseLink}
+                          <Arrow />
+                        </a>
+                        <a className={s.ext} {...live}>
+                          {openLive}
+                        </a>
+                      </>
+                    ) : (
+                      <a className={`btn btn-ghost ${s.open}`} {...live}>
+                        {openLive}
+                      </a>
+                    )}
                   </div>
                 </div>
               </li>

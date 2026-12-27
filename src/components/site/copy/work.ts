@@ -1,16 +1,8 @@
-/* /darbai: the real client work first, then the four demo sites. Facts
-   only (evolvia-facts.md, dictionaries pages.work, demos, demoNote): every
-   demo is labelled Demo or Koncepcija / Concept and none is presented as a
-   client commission. The Lithuanian page shows Minerda (minerdaWork below;
-   its phone number and street address never appear); the English page
-   shows the two UK clients from copy/uk-cases.ts. The English demo lines
-   follow the UK relocation of the demos: a builder in Manchester, an
-   open-fire restaurant in Bristol, an interior studio in London and a
-   candle workshop in Edinburgh. The US page shows the same two clients,
-   marked as work in England, and names no city for the demos: add one here
-   once the US demos have theirs. */
-
-export type DemoSlug = "konstrukta" | "fume" | "forma" | "skalsa";
+/* /darbai: the words of the page itself. The clients come first, then the
+   3D works (copy/works.ts). The client texts are facts only: Minerda's band
+   below (its phone number and street address never appear), the UK clients
+   and TSP Statyba in copy/uk-cases.ts and more-cases.ts, and the grid in
+   copy/clients.ts. The US page marks places with their country. */
 
 type WorkCopy = {
   metaTitle: string;
@@ -19,22 +11,8 @@ type WorkCopy = {
   titleA: string;
   titleB: string;
   lead: string;
-  demos: {
-    titleA: string;
-    titleB: string;
-    lead: string;
-    tryLabel: string;
-    open: string;
-    items: ReadonlyArray<{
-      slug: DemoSlug;
-      name: string;
-      label: string;
-      sector: string;
-      tagline: string;
-      feature: string;
-      scope: readonly string[];
-    }>;
-  };
+  /** The heading over the client grid. */
+  more: { titleA: string; titleB: string; lead: string };
   close: { lineA: string; lineB: string; sub: string; prices: string };
 };
 
@@ -55,55 +33,15 @@ type MinerdaWork = {
 const lt: WorkCopy = {
   metaTitle: "Darbai",
   metaDescription:
-    "Minerda ir TSP Statyba: klientų svetainės Kauno kėbulo studijai ir Šiaulių statybos įmonei. Šalia keturios pavyzdinės svetainės, kurias galite atidaryti ir išbandyti.",
+    "Klientų svetainės Lietuvoje ir Britanijoje: Kauno kėbulo studija, Šiaulių statybos įmonė, mūrininkai, elektrikas, staliai. Ir 3D svetainės, kuriose daiktas juda slenkant.",
   crumb: "Darbai",
   titleA: "Darbai.",
-  titleB: "Klientų svetainės ir keturios, kurias galite išbandyti.",
-  lead: "Minerda ir TSP Statyba yra gyvos svetainės: jas naudoja Kauno kėbulo studija ir Šiaulių statybos įmonė, kiekviena veikia savo domene. Po jomis keturi pavyzdžiai, kuriuos galite atidaryti ir paspaudinėti.",
-  demos: {
-    titleA: "Keturios svetainės,",
-    titleB: "kurias galite išbandyti.",
-    lead: "Tai pavyzdinės svetainės, ne klientų užsakymai. Kiekviena turi veikiančią funkciją: atidarykite ir paspaudinėkite patys. Tokios kokybės ir tikėkitės.",
-    tryLabel: "Ką išbandyti.",
-    open: "Atidaryti",
-    items: [
-      {
-        slug: "konstrukta",
-        name: "Konstrukta.",
-        label: "Koncepcija",
-        sector: "Statybos bendrovė",
-        tagline: "Statybų bendrovės svetainė: tvirta, struktūruota ir įtikinama nuo pirmo ekrano.",
-        feature: "Veikianti sąmatos skaičiuoklė.",
-        scope: ["Vizitinė svetainė", "Projektų galerija", "Sąmatos skaičiuoklė"],
-      },
-      {
-        slug: "fume",
-        name: "Fumé.",
-        label: "Demo",
-        sector: "Restoranas ir vyno baras Užupyje",
-        tagline: "Trisdešimt keturių vietų restoranas su meniu ir stalo rezervacija. Atmosfera juntama dar prieš atveriant duris.",
-        feature: "Veikianti stalo rezervacija.",
-        scope: ["Meniu", "Stalo rezervacija", "Atmosferos fotografija"],
-      },
-      {
-        slug: "forma",
-        name: "Forma.",
-        label: "Demo",
-        sector: "Interjero architektūros studija Vilniuje",
-        tagline: "Interjero studijos portfolio: projektų indeksas, kuriame darbai kalba patys.",
-        feature: "Filtruojamas projektų indeksas su galerija.",
-        scope: ["Portfolio", "Projektų filtras", "Galerija"],
-      },
-      {
-        slug: "skalsa",
-        name: "Skalsa.",
-        label: "Koncepcija",
-        sector: "Rankų darbo žvakių el. parduotuvė",
-        tagline: "Katalogas, krepšelis ir apmokėjimas vienoje švarioje sistemoje.",
-        feature: "Veikiantis krepšelis ir užsakymo eiga.",
-        scope: ["Prekių katalogas", "Krepšelis", "Užsakymo eiga"],
-      },
-    ],
+  titleB: "Klientų svetainės ir\u00a03D.",
+  lead: "Pirmiausia klientai: nuo kėbulo studijos Kaune iki stalių Škotijos šiaurėje. Kiekvieno svetainė gyva ir veikia jo domene, tad atidarykite bet kurią. Po jų 3D svetainės.",
+  more: {
+    titleA: "Klientai Britanijoje.",
+    titleB: "Anglija, Škotija ir\u00a0Velsas.",
+    lead: "Mūrininkas, elektrikas, staliai, statybos įmonės. Kiekvienos svetainė anglų kalba ir veikia jos pačios domene.",
   },
   close: {
     lineA: "Pamatote svetainę gyvai.",
@@ -135,55 +73,15 @@ export const minerdaWork: MinerdaWork = {
 const en: WorkCopy = {
   metaTitle: "Work",
   metaDescription:
-    "Eight client websites for UK trades, from a bathroom company in Essex to joiners in the Highlands, each live on its own domain. Alongside them, four sample websites you can open and try.",
+    "Client websites in the UK and Lithuania, from a bathroom company in Essex to joiners in the Highlands, each live on its own domain. And 3D websites that move as you scroll.",
   crumb: "Work",
   titleA: "Work.",
-  titleB: "Client websites and four you can try out.",
-  lead: "Eight UK trades, from a bathroom company in Essex to joiners in the Highlands, are real clients, and every website is live on the client's own .co.uk domain. Below them are four examples you can open and click through.",
-  demos: {
-    titleA: "Four websites",
-    titleB: "you can try out.",
-    lead: "These are sample websites, not client commissions. Each one has a working feature: open it and click through yourself. This is the level of quality to expect.",
-    tryLabel: "What to try.",
-    open: "Open",
-    items: [
-      {
-        slug: "konstrukta",
-        name: "Konstrukta.",
-        label: "Concept",
-        sector: "Builder in Manchester",
-        tagline: "A builder working across Greater Manchester: a website that is solid, structured and convincing from the first screen.",
-        feature: "A working estimate calculator.",
-        scope: ["Brochure website", "Project gallery", "Estimate calculator"],
-      },
-      {
-        slug: "fume",
-        name: "Fumé.",
-        label: "Demo",
-        sector: "Open-fire restaurant and wine bar in Stokes\u00a0Croft, Bristol",
-        tagline: "A 34-seat restaurant with a menu and table booking. You feel the atmosphere before you open the door.",
-        feature: "Working table booking.",
-        scope: ["Menu", "Table booking", "Atmosphere photography"],
-      },
-      {
-        slug: "forma",
-        name: "Forma.",
-        label: "Demo",
-        sector: "Interior design studio in London",
-        tagline: "An interior studio portfolio: a project index where the work speaks for itself.",
-        feature: "A filterable project index with a gallery.",
-        scope: ["Portfolio", "Project filter", "Gallery"],
-      },
-      {
-        slug: "skalsa",
-        name: "Skalsa.",
-        label: "Concept",
-        sector: "Candle workshop in Edinburgh, delivering across the UK",
-        tagline: "Handmade candles online: catalogue, basket and checkout in one clean system.",
-        feature: "A working basket and checkout flow.",
-        scope: ["Product catalogue", "Basket", "Checkout flow"],
-      },
-    ],
+  titleB: "Client websites and\u00a03D.",
+  lead: "Clients first, from a bathroom company in Essex to a dent repair studio in Kaunas, Lithuania. Every one of their websites is live on the client's own domain, so open any of them. After them, 3D websites.",
+  more: {
+    titleA: "More client websites.",
+    titleB: "The UK and\u00a0Lithuania.",
+    lead: "Extensions, drainage, fitted furniture, electrics, joinery, dent repair and interior finishing, each on the client's own domain.",
   },
   close: {
     lineA: "See it live.",
@@ -196,55 +94,15 @@ const en: WorkCopy = {
 const us: WorkCopy = {
   metaTitle: "Work",
   metaDescription:
-    "Eight client websites for trades in England, Scotland and Wales, each live on its own domain. Alongside them, four sample websites you can open and try.",
+    "Client websites for trades in England, Scotland, Wales and Lithuania, each live on its own domain. And 3D websites that move as you scroll.",
   crumb: "Work",
   titleA: "Work.",
-  titleB: "Client websites and four you can try out.",
-  lead: "Eight contractors in England, Scotland and Wales, from a bathroom company in Essex to joiners in the Scottish Highlands, are real clients, and every website is live on the client's own domain. Below them are four examples you can open and click through.",
-  demos: {
-    titleA: "Four websites",
-    titleB: "you can try out.",
-    lead: "These are sample websites, not client commissions. Each one has a working feature: open it and click through yourself. This is the level of quality to expect.",
-    tryLabel: "What to try.",
-    open: "Open",
-    items: [
-      {
-        slug: "konstrukta",
-        name: "Konstrukta.",
-        label: "Concept",
-        sector: "General contractor",
-        tagline: "A website for a general contractor: solid, structured and convincing from the first screen.",
-        feature: "A working estimate calculator.",
-        scope: ["Business website", "Project gallery", "Estimate calculator"],
-      },
-      {
-        slug: "fume",
-        name: "Fumé.",
-        label: "Demo",
-        sector: "Open-fire restaurant and wine bar",
-        tagline: "A 34-seat restaurant with a menu and table reservations. You feel the atmosphere before you open the door.",
-        feature: "Working table reservations.",
-        scope: ["Menu", "Table reservations", "Atmosphere photography"],
-      },
-      {
-        slug: "forma",
-        name: "Forma.",
-        label: "Demo",
-        sector: "Interior design studio",
-        tagline: "An interior studio portfolio: a project index where the work speaks for itself.",
-        feature: "A filterable project index with a gallery.",
-        scope: ["Portfolio", "Project filter", "Gallery"],
-      },
-      {
-        slug: "skalsa",
-        name: "Skalsa.",
-        label: "Concept",
-        sector: "Candle workshop with an online store",
-        tagline: "Handmade candles online: catalog, cart and checkout in one clean system.",
-        feature: "A working cart and checkout flow.",
-        scope: ["Product catalog", "Cart", "Checkout flow"],
-      },
-    ],
+  titleB: "Client websites and\u00a03D.",
+  lead: "Clients first, from a bathroom company in Essex, England, to a dent repair studio in Kaunas, Lithuania. Every one of their websites is live on the client's own domain, so open any of them. After them, 3D websites.",
+  more: {
+    titleA: "More client websites.",
+    titleB: "The UK and\u00a0Lithuania.",
+    lead: "Home extensions, drainage, fitted furniture, electrical, joinery, dent repair and interior finishing, each on the client's own domain.",
   },
   close: {
     lineA: "See it live.",

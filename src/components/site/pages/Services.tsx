@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
-import { isEnglish, localizePath, type Locale } from "@/i18n/config";
+import { localizePath, type Locale } from "@/i18n/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { serviceJsonLd } from "@/content/schema";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
@@ -19,7 +19,7 @@ import s from "./Services.module.css";
       service, start to launch, as one real result.
    2. What we do: the chapter, then four rows that alternate sides, each a
       claim from pages.services.items beside the real thing it is about:
-      a demo's first screen, the client's search result and phone view,
+      a client's first screen, the client's search result and phone view,
       the launch checklist, the maintenance switches.
    3. The process: the four real steps in order, the second one marked as
       the point before which nothing is paid.
@@ -40,7 +40,6 @@ export function Services({ locale }: { locale: Locale }) {
   const p = d.pages.services;
   const c = servicesCopy[locale];
   const price = priceSet(locale);
-  const en = isEnglish(locale);
   const faqs = c.faq.items.map((i) => d.faq.items[i]).filter(Boolean);
   const [design, search, launch, care] = p.items;
 
@@ -101,19 +100,19 @@ export function Services({ locale }: { locale: Locale }) {
                 <div className={s.text} data-in>
                   <h3 className={`t-h3 ${s.rowTitle}`}>{design.title}</h3>
                   <p className={s.body}>{design.body}</p>
-                  <a className={`${s.more} arrow`} href={localizePath("/demo/fume", locale)}>
+                  <a className={`${s.more} arrow`} href={localizePath(`/darbai/${c.design.client.slug}`, locale)}>
                     {c.design.open}{" "}
                   </a>
                 </div>
                 <div className={s.visual} data-scrub>
-                  <Window address={c.design.address} tag={c.design.tag}>
+                  <Window address={c.design.client.domain}>
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className={s.shotImg}
-                      src={en ? "/work/shot-fume-en.webp" : "/work/shot-fume.webp"}
-                      width={1500}
-                      height={938}
-                      alt={fill(d.demos.frameAlt, { name: "Fumé" })}
+                      src={c.design.client.desktop.src}
+                      width={c.design.client.desktop.width}
+                      height={c.design.client.desktop.height}
+                      alt={c.design.client.desktop.alt}
                       loading="lazy"
                       decoding="async"
                     />

@@ -3,6 +3,8 @@ import { absoluteUrl, emailFor, site } from "@/content/site";
 import { getDictionary } from "@/i18n";
 import type { Locale } from "@/i18n/config";
 import { ukCasesFor } from "@/components/site/copy/uk-cases";
+import { workTiles } from "@/components/site/copy/clients";
+import { works } from "@/components/site/copy/works";
 
 /* ─────────────────────────────────────────────────────────────
    /llms.txt and /llms-full.txt, one pair per site.
@@ -13,10 +15,11 @@ import { ukCasesFor } from "@/components/site/copy/uk-cases";
    written out below, once per site. Each sheet names only its own site's
    addresses and links to no other site.
 
-   The UK sheet (en) describes websites for UK trades and the two client
-   cases from copy/uk-cases.ts. The US sheet (us) describes websites for US
-   contractors, paid by card through a Stripe payment link, and the same two
-   cases marked as work in England (there are no US clients yet). Neither
+   Every sheet lists all the clients, in the UK and in Lithuania (cases from
+   copy/uk-cases.ts, the rest from copy/clients.ts), and then the 3D works
+   with the one sentence that they are Evolvia's own. The UK sheet (en) is
+   for UK trades; the US sheet (us) is for US contractors, paid by card
+   through a Stripe payment link, with each client's country named. Neither
    shows a phone, and neither says where Evolvia is registered: that is in
    the privacy notice on /kontaktai.
    ───────────────────────────────────────────────────────────── */
@@ -38,16 +41,32 @@ function quote(text: string): string {
   return out.join("\n");
 }
 
-/** The client cases as a bulleted list, for the short sheets. */
+/** The client cases as a bulleted list, for the short sheets: the ones with
+ *  a page on this site, then the rest with their live address alone. */
 function caseList(locale: Locale): string {
-  return ukCasesFor(locale)
-    .map(
+  const lt = locale === "lt";
+  const live = lt ? "veikia kliento domene" : "live on the client's own domain";
+  return [
+    ...ukCasesFor(locale).map(
       (k) =>
-        locale === "lt"
-          ? `- ${k.name} (${k.nameB.replace(/\.$/, "")}): ${k.domain}, veikia kliento domene.\n  Projektas: ${url(`/darbai/${k.slug}`, locale)}`
-          : `- ${k.name} (${k.nameB.replace(/\.$/, "")}): ${k.domain}, live on the client's own domain.\n  Case: ${url(`/darbai/${k.slug}`, locale)}`,
-    )
-    .join("\n");
+        `- ${k.name} (${k.nameB.replace(/\.$/, "")}): ${k.domain}, ${live}.\n  ${lt ? "Projektas" : "Case"}: ${url(`/darbai/${k.slug}`, locale)}`,
+    ),
+    ...workTiles(locale)
+      .filter((k) => !k.casePath)
+      .map((k) => `- ${k.name} (${k.line}): ${k.domain}, ${live}.`),
+  ].join("\n");
+}
+
+/** The 3D works: a line each with its address, then the one sentence that
+ *  says whose they are. It is said here and in the works' own footers. */
+function worksList(locale: Locale): string {
+  return [
+    ...works[locale].items.map((w) => `- ${w.name.replace(/\.$/, "")}: ${w.line.replace(/\u00a0/g, " ")} ${url(`/demo/${w.slug}`, locale)}`),
+    "",
+    locale === "lt"
+      ? "Šie keturi /demo/ 3D darbai yra pačios Evolvia koncepcijos, ne klientų užsakymai."
+      : "These four /demo/ 3D works are Evolvia's own concept pieces, not client commissions.",
+  ].join("\n");
 }
 
 function short(locale: Locale): string {
@@ -103,15 +122,19 @@ Contact: ${emailFor(locale)}.
 
 ## Client work
 
-The client work so far is in England, Scotland and Wales:
+The client work so far is in England, Scotland, Wales and Lithuania:
 
 ${caseList(locale)}
 
+## 3D websites
+
+${worksList(locale)}
+
 ## Pages
 
-- [Home](${url("/", locale)}): what Evolvia is, client work, examples, price.
+- [Home](${url("/", locale)}): what Evolvia is, client work, 3D websites, price.
 - [Services](${url("/paslaugos", locale)}): what the work covers.
-- [Work](${url("/darbai", locale)}): ${ukCasesFor(locale).length} client websites and four working sample websites.
+- [Work](${url("/darbai", locale)}): client websites and 3D websites.
 - [Pricing](${url("/kainos", locale)}): ${price} and what it includes.
 - [FAQ](${url("/duk", locale)}): frequently asked questions and answers.
 - [Contact](${url("/kontaktai", locale)}): form, business details, email.
@@ -119,9 +142,6 @@ ${caseList(locale)}
 
 ## Notes
 
-- The companies on the /demo/ pages are fictional, created for
-  demonstration. They are not real clients and their contact details are
-  not real.
 - Evolvia does not publish review ratings or client counts, because no
   verified data of that kind exists yet.
 `;
@@ -174,11 +194,15 @@ Contact: ${emailFor(locale)}.
 
 ${caseList(locale)}
 
+## 3D websites
+
+${worksList(locale)}
+
 ## Pages
 
-- [Home](${url("/", locale)}): what Evolvia is, client work, examples, price.
+- [Home](${url("/", locale)}): what Evolvia is, client work, 3D websites, price.
 - [Services](${url("/paslaugos", locale)}): what the work covers.
-- [Work](${url("/darbai", locale)}): ${ukCasesFor(locale).length} client websites and four working sample websites.
+- [Work](${url("/darbai", locale)}): client websites and 3D websites.
 - [Pricing](${url("/kainos", locale)}): ${price} and what it includes.
 - [FAQ](${url("/duk", locale)}): frequently asked questions and answers.
 - [Contact](${url("/kontaktai", locale)}): form, business details, email.
@@ -186,9 +210,6 @@ ${caseList(locale)}
 
 ## Notes
 
-- The companies on the /demo/ pages are fictional, created for
-  demonstration. They are not real clients and their contact details are
-  not real.
 - Evolvia does not publish review ratings or client counts, because no
   verified data of that kind exists yet.
 `;
@@ -240,11 +261,15 @@ ${contact}.
   Projektas: ${url("/darbai/minerda", locale)}
 ${caseList(locale)}
 
+## 3D svetainės
+
+${worksList(locale)}
+
 ## Puslapiai
 
-- [Pradžia](${url("/", locale)}/): kas yra Evolvia, pavyzdžiai, kaina.
+- [Pradžia](${url("/", locale)}/): kas yra Evolvia, klientų svetainės, 3D svetainės, kaina.
 - [Paslaugos](${url("/paslaugos", locale)}): ką apima svetainių kūrimas.
-- [Darbai](${url("/darbai", locale)}): klientų svetainės ir keturios veikiančios pavyzdinės svetainės.
+- [Darbai](${url("/darbai", locale)}): klientų svetainės ir 3D svetainės.
 - [Kainos](${url("/kainos", locale)}): ${price} ir kas į juos įeina.
 - [DUK](${url("/duk", locale)}): dažni klausimai ir atsakymai.
 - [Kontaktai](${url("/kontaktai", locale)}): forma, rekvizitai, el. paštas.
@@ -252,11 +277,16 @@ ${caseList(locale)}
 
 ## Pastabos
 
-- Svetainėse /demo/ adresais esančios įmonės yra pavyzdinės, sukurtos
-  demonstracijai. Tai ne tikri klientai ir jų kontaktai nėra tikri.
 - Evolvia neskelbia atsiliepimų reitingų ar klientų skaičiaus, nes tokių
   patikrintų duomenų kol kas nėra.
 `;
+}
+
+/** The clients without a page on this site, for the full sheets. */
+function others(locale: Locale): string[] {
+  return workTiles(locale)
+    .filter((k) => !k.casePath)
+    .flatMap((k) => [`### ${k.name}`, `${k.line}. ${k.summary}`, `${locale === "lt" ? "Gyva svetainė" : "Live website"}: ${k.url}`, ""]);
 }
 
 function full(locale: Locale): string {
@@ -317,7 +347,7 @@ function full(locale: Locale): string {
     lines.push("## Client work");
     lines.push("");
     if (us) {
-      lines.push("The client work so far is in England, Scotland and Wales.");
+      lines.push("The client work so far is in England, Scotland, Wales and Lithuania.");
       lines.push("");
     }
     ukCasesFor(locale).forEach((k) => {
@@ -330,25 +360,10 @@ function full(locale: Locale): string {
       lines.push("");
     });
 
-    lines.push("## Sample websites");
+    others(locale).forEach((l) => lines.push(l));
+    lines.push("## 3D websites");
     lines.push("");
-    const [konstrukta, fume, forma, skalsa] = ["konstrukta", "fume", "forma", "skalsa"].map((slug) =>
-      url(`/demo/${slug}`, locale),
-    );
-    lines.push(`At ${konstrukta}, ${fume}, ${forma} and ${skalsa}`);
-    lines.push("there are four sample websites with features that really work:");
-    if (us) {
-      lines.push("an estimate calculator for a general contractor, table reservations for a restaurant,");
-      lines.push("a project index for an interior design studio and a cart for a candle workshop.");
-    } else {
-      lines.push(
-        "an estimate calculator for a builder in Manchester, table booking for a restaurant in Bristol,",
-      );
-      lines.push("a project index for an interior studio in London and a basket for a candle workshop in Edinburgh.");
-    }
-    lines.push(
-      "Those companies do not exist; they were created for demonstration, and the contact details in them are not real.",
-    );
+    lines.push(worksList(locale));
   } else {
     lines.push("## Klientų darbai");
     lines.push("");
@@ -366,20 +381,10 @@ function full(locale: Locale): string {
       lines.push("");
     });
 
-    lines.push("## Pavyzdinės svetainės");
+    others(locale).forEach((l) => lines.push(l));
+    lines.push("## 3D svetainės");
     lines.push("");
-    lines.push(
-      "Adresais evolvia.lt/demo/konstrukta, /demo/fume, /demo/forma ir /demo/skalsa",
-    );
-    lines.push(
-      "veikia keturios pavyzdinės svetainės su realiai veikiančiomis funkcijomis:",
-    );
-    lines.push(
-      "sąmatos skaičiuokle, staliuko rezervacija, projektų katalogu ir krepšeliu.",
-    );
-    lines.push(
-      "Tų įmonių nėra, jos sukurtos demonstracijai, o kontaktai jose nėra tikri.",
-    );
+    lines.push(worksList(locale));
   }
 
   /* The copy keeps "re-roof" whole on screen with a word joiner; plain text

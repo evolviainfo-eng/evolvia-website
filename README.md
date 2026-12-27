@@ -53,6 +53,12 @@ pairs only `en-GB` with `en-US`.
 
 ## Client cases and noindex
 
+Every client is shown on every site (`components/site/copy/clients.ts`): the
+home page has a lead band and a grid of the rest, `/darbai` has bands and a
+larger grid. A client without a case page on a site links straight to the live
+website. After changing a screenshot or a 3D picture run
+`python3 scripts/blur.py`, which writes the blurred stand-ins.
+
 The client cases (`/darbai/<slug>`, data in `components/site/copy/uk-cases.ts`
 and `more-cases.ts`) and `/darbai` itself are `noindex, follow`, so a search
 for a client's name finds the client's own website, not our page about it.
@@ -73,12 +79,19 @@ those pages out.
   to `vercel.json` first. They are not equivalent files and nothing warns you
   if a redirect quietly stops existing.
 
-## The demo sites
+## The 3D works and the old demo sites
 
-`/demo/{konstrukta,fume,forma,skalsa}` are four complete websites for companies
-that **do not exist**, each with one genuinely working feature. Every surface
-that shows one says so: a pinned honesty bar, a closing strip, example contacts
-on `.demo` domains, and forms whose confirmation states nothing was sent.
+`/demo/{glasses,ring,scent,chair}` are the four 3D works the site shows
+(`components/three`, media in `public/3d/<slug>`, `card.webp` for the pictures
+on the home page). The site's own pages show them without any label; that they
+are Evolvia's own concepts and not client commissions is said in the footer of
+each work and in the `llms*.txt` files, and nowhere else.
+
+`/demo/{konstrukta,fume,forma,skalsa}` are the older demo sites, for companies
+that **do not exist**. They stay reachable by address, but nothing on the site
+links to them. Every surface that shows one says so: a pinned honesty bar, a
+closing strip, example contacts on `.demo` domains, and forms whose
+confirmation states nothing was sent.
 
 They are `noindex` twice over — a meta tag from `app/demo/layout.tsx` and the
 HTTP header above. `robots.txt` deliberately does **not** disallow `/demo/`: a

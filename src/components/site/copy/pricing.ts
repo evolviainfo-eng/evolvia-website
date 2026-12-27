@@ -1,6 +1,6 @@
 /* /kainos: the words this page adds to the dictionary. The plan, the
    renewal, the larger-project offer and the FAQ answers come from
-   src/i18n/dictionaries (pricing, pages.pricing, faq, demos); this module
+   src/i18n/dictionaries (pricing, pages.pricing, faq); this module
    holds the page's own headings, the three-year view and the comparison.
    {price}, {renewal} and {total} are filled from prices.ts. Every row of
    the comparison restates the offer; nothing is added to it. */
@@ -52,7 +52,7 @@ export const pricingCopy = {
     larger: {
       a: "Didesnė svetainė",
       b: "ar el. parduotuvė?",
-      demosLead: "Taip atrodo funkcijos, kurios keičia apimtį. Kiekvieną pavyzdį galite atidaryti ir išbandyti.",
+      works: "3D svetainės kaina taip pat priklauso nuo apimties.",
     },
     faq: {
       /** Indexes into faq.items: price, after the first year, see before
@@ -112,7 +112,7 @@ export const pricingCopy = {
     larger: {
       a: "A larger website",
       b: "or an online shop?",
-      demosLead: "This is what the features that change the scope look like. You can open and try every example.",
+      works: "A 3D website is priced by scope too.",
     },
     faq: {
       items: [0, 1, 2, 5, 7],
@@ -170,7 +170,7 @@ export const pricingCopy = {
     larger: {
       a: "A larger website",
       b: "or an online store?",
-      demosLead: "This is what the features that change the scope look like. You can open and try every example.",
+      works: "A 3D website is priced by scope too.",
     },
     faq: {
       items: [0, 1, 2, 5, 7],

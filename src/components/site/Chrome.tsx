@@ -5,6 +5,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 import { anchors, localizePath } from "@/i18n/config";
 import { emailFor, phoneFor } from "@/content/site";
 import { chrome } from "./copy/chrome";
+import { works } from "./copy/works";
 
 /* Links are plain <a>: every page is a full load, so the page motion and
    reveals (Motion.tsx, mounted by the shell) start fresh on each page. */
@@ -108,13 +109,6 @@ export function Nav({ path = "/" }: { path?: string }) {
   );
 }
 
-const DEMOS = [
-  { slug: "konstrukta", name: "Konstrukta", tag: "koncepcija" },
-  { slug: "fume", name: "Fumé", tag: "demo" },
-  { slug: "forma", name: "Forma", tag: "demo" },
-  { slug: "skalsa", name: "Skalsa", tag: "koncepcija" },
-] as const;
-
 export function Footer() {
   const locale = useLocale();
   const c = chrome[locale];
@@ -137,10 +131,10 @@ export function Footer() {
           ))}
         </nav>
         <div className="foot-col">
-          <h3>{c.footDemos}</h3>
-          {DEMOS.map((d) => (
-            <a key={d.slug} href={localizePath(`/demo/${d.slug}`, locale)}>
-              {d.name} <span className="dim">{c.demoTags[d.tag]}</span>
+          <h3>{c.footWorks}</h3>
+          {works[locale].items.map((w) => (
+            <a key={w.slug} href={localizePath(`/demo/${w.slug}`, locale)}>
+              {w.name.replace(/\.$/, "")}
             </a>
           ))}
         </div>

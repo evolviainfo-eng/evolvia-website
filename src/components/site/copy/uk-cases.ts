@@ -274,11 +274,6 @@ export const ukCasesCopy = {
   resultA: "is live.",
   resultB: "Open it and look around yourself.",
   all: "All work",
-  /** /darbai: the grid of the cases after the first two. */
-  moreTitleA: "More client work.",
-  moreTitleB: "Six more trades, each on its own domain.",
-  moreLead:
-    "A bricklayer in Hertfordshire, drainage specialists in Fife, a builder in Surrey, a carpenter in Cardiff, an electrician in West Yorkshire and joiners in the Highlands.",
 } as const;
 
 export type UkCasesCopy = { readonly [K in keyof typeof ukCasesCopy]: string };
@@ -423,10 +418,6 @@ export const ukCasesCopyUs: UkCasesCopy = {
   resultA: "is live.",
   resultB: "Open it and look around yourself.",
   all: "All work",
-  moreTitleA: "More client work.",
-  moreTitleB: "Six more trades, each on its own domain.",
-  moreLead:
-    "A bricklayer in Hertfordshire and a builder in Surrey, England; drainage specialists in Fife and joiners in the Highlands, Scotland; a carpenter in Cardiff, Wales; and an electrician in West Yorkshire, England.",
 };
 
 /** Shared strings around the cases on the Lithuanian site (TSP Statyba;
@@ -448,9 +439,6 @@ export const ltCasesCopy: UkCasesCopy = {
   resultA: "veikia.",
   resultB: "Atidarykite ir apžiūrėkite patys.",
   all: "Visi darbai",
-  moreTitleA: "Daugiau klientų darbų.",
-  moreTitleB: "Kiekviena kliento domene.",
-  moreLead: "",
 };
 
 /** Every client case a site shows, in order: on the English-language sites

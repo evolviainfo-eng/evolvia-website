@@ -28,7 +28,7 @@ const lt: NotFoundCopy = {
   indexTitle: "Kur toliau",
   index: [
     { path: "/paslaugos", label: "Paslaugos", note: "Kas įeina į svetainę" },
-    { path: "/darbai", label: "Darbai", note: "Klientų svetainės ir keturi pavyzdžiai" },
+    { path: "/darbai", label: "Darbai", note: "Klientų svetainės ir 3D darbai" },
     { path: "/kainos", label: "Kainos", note: `${eur(PRICES_EUR.site)}, mokama vieną kartą` },
     { path: "/duk", label: "DUK", note: "Dažni klausimai" },
     { path: "/kontaktai", label: "Kontaktai", note: "Užklausa ir rekvizitai" },
@@ -46,7 +46,7 @@ const en: NotFoundCopy = {
   indexTitle: "Where next",
   index: [
     { path: "/paslaugos", label: "Services", note: "What a website includes" },
-    { path: "/darbai", label: "Work", note: "Client websites and four examples" },
+    { path: "/darbai", label: "Work", note: "Client websites and 3D work" },
     { path: "/kainos", label: "Pricing", note: `${gbp(PRICES_GBP.site)}, paid once` },
     { path: "/duk", label: "FAQ", note: "Common questions" },
     { path: "/kontaktai", label: "Contact", note: "Enquiry and business details" },
@@ -64,7 +64,7 @@ const us: NotFoundCopy = {
   indexTitle: "Where next",
   index: [
     { path: "/paslaugos", label: "Services", note: "What a website includes" },
-    { path: "/darbai", label: "Work", note: "Client websites and four examples" },
+    { path: "/darbai", label: "Work", note: "Client websites and 3D work" },
     { path: "/kainos", label: "Pricing", note: `${usd(PRICES_USD.site)}, paid once` },
     { path: "/duk", label: "FAQ", note: "Common questions" },
     { path: "/kontaktai", label: "Contact", note: "Inquiry and business details" },

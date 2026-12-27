@@ -190,17 +190,6 @@ export const lt = {
     eyebrow: "Darbai",
   },
 
-  work: {
-    eyebrow: "Pavyzdžiai",
-    title: "Pavyzdžiai, kuriuos galite išbandyti.",
-    all: "Visi pavyzdžiai",
-  },
-
-  demoNote: {
-    strong: "Tai pavyzdiniai darbai.",
-    body: "Svetaines galite atidaryti ir paspaudinėti: išbandykite skaičiuoklę, rezervaciją ar krepšelį. Tokios kokybės ir tikėkitės.",
-  },
-
   /** The four demo sites as the portfolio describes them. */
   demos: {
     labels: { demo: "Demo", concept: "Koncepcija" },
@@ -476,19 +465,6 @@ export const lt = {
       priceLink: "Žiūrėti kainas",
       or: "arba",
       examplesLink: "pavyzdžius",
-    },
-
-    work: {
-      metaTitle: "Darbai",
-      metaDescription:
-        "Minerda: svetainė Kauno kėbulo studijai, veikianti kliento serveryje ir randama Google. Šalia keturios pavyzdinės svetainės, kurias galite atidaryti ir išbandyti.",
-      crumb: "Darbai",
-      eyebrow: "Darbai",
-      title: "Kliento svetainė, kuri veikia savo adresu.",
-      lead: "Minerda yra gyva svetainė: ją naudoja Kauno kėbulo studija, ji paleista kliento serveryje ir randama Google. Po ja keturi pavyzdžiai, kuriuos galite atidaryti ir paspaudinėti.",
-      clientChip: "Kliento darbas",
-      examplesEyebrow: "Pavyzdžiai",
-      examplesTitle: "Keturios svetainės, kurias galite išbandyti.",
     },
 
     minerda: {

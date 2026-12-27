@@ -354,14 +354,10 @@
   mask-image: linear-gradient(to bottom, #000 74%, transparent);
 }
 .phoneCap {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   font-size: 15px;
   line-height: 24px;
   color: var(--fg);
 }
-.phoneCap :global(.chip) { height: 22px; font-size: 12px; }
 .phone {
   position: relative;
   align-self: start;

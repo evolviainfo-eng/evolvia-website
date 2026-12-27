@@ -1,59 +1,49 @@
-/* Home, Works: the four demo sites. Facts only (evolvia-facts.md): every
-   demo is labelled Demo or Koncepcija / Concept, and none is presented as
-   a client commission. */
+import type { Locale } from "@/i18n/config";
 
-export type DemoSlug = "konstrukta" | "fume" | "forma" | "skalsa";
+/* The four 3D works, wherever the site shows them: the home page and /darbai
+   (sections/Works.tsx), the larger-websites part of /kainos and the footer.
+   Each lives at /demo/<slug> (components/three). What they are is said on
+   their own pages; here they carry a name and one line, no label. */
+
+export type WorkSlug = "glasses" | "ring" | "scent" | "chair";
+
+type Work = { slug: WorkSlug; name: string; line: string };
 
 type WorksCopy = {
   titleA: string;
   titleB: string;
-  statementA: string;
-  statementB: string;
   /** The quiet link to the full work page. */
   more: string;
-  demos: ReadonlyArray<{ slug: DemoSlug; name: string; caption: string; tag: string }>;
+  items: readonly [Work, Work, Work, Work];
 };
 
 const lt: WorksCopy = {
-  titleA: "Keturios svetainės,",
-  titleB: "kurias galite išbandyti.",
-  statementA: "Kiekviena su veikiančia funkcija.",
-  statementB: "Demonstracinės svetainės, ne klientų užsakymai.",
+  titleA: "3D svetainės.",
+  titleB: "Daiktas juda, kai\u00a0slenkate.",
   more: "Visi darbai",
-  demos: [
-    { slug: "konstrukta", name: "Konstrukta.", caption: "Statybos įmonė su sąmatos skaičiuokle.", tag: "Koncepcija" },
-    { slug: "fume", name: "Fumé.", caption: "Restoranas ir vyno baras su stalo rezervacija.", tag: "Demo" },
-    { slug: "forma", name: "Forma.", caption: "Interjero studija su projektų filtru.", tag: "Demo" },
-    { slug: "skalsa", name: "Skalsa.", caption: "Žvakių parduotuvė su krepšeliu.", tag: "Koncepcija" },
+  items: [
+    { slug: "glasses", name: "Akiniai.", line: "Juos nešioja šešėlis." },
+    { slug: "ring", name: "Žiedas.", line: "Nuo deimanto vidaus iki viso žiedo." },
+    { slug: "scent", name: "Kvapas.", line: "Vienas buteliukas nuo saulėtekio iki nakties." },
+    { slug: "chair", name: "Kėdė.", line: "Iš vieno ąžuolo gabalo." },
   ],
 };
 
 const en: WorksCopy = {
-  titleA: "Four websites",
-  titleB: "you can try out.",
-  statementA: "Each one has a working feature.",
-  statementB: "Sample websites, not client commissions.",
+  titleA: "3D websites.",
+  titleB: "The object moves as you scroll.",
   more: "All work",
-  demos: [
-    { slug: "konstrukta", name: "Konstrukta.", caption: "A builder with an estimate calculator.", tag: "Concept" },
-    { slug: "fume", name: "Fumé.", caption: "A restaurant and wine bar with table booking.", tag: "Demo" },
-    { slug: "forma", name: "Forma.", caption: "An interior studio with a project filter.", tag: "Demo" },
-    { slug: "skalsa", name: "Skalsa.", caption: "A candle shop with a basket and checkout.", tag: "Concept" },
+  items: [
+    { slug: "glasses", name: "Shades.", line: "Worn by a shadow." },
+    { slug: "ring", name: "Ring.", line: "From inside the diamond to the whole ring." },
+    { slug: "scent", name: "Scent.", line: "One bottle, from sunrise to night." },
+    { slug: "chair", name: "Chair.", line: "Cut from a single block of oak." },
   ],
 };
 
-const us: WorksCopy = {
-  titleA: "Four websites",
-  titleB: "you can try out.",
-  statementA: "Each one has a working feature.",
-  statementB: "Sample websites, not client commissions.",
-  more: "All work",
-  demos: [
-    { slug: "konstrukta", name: "Konstrukta.", caption: "A general contractor with an estimate calculator.", tag: "Concept" },
-    { slug: "fume", name: "Fumé.", caption: "A restaurant and wine bar with table reservations.", tag: "Demo" },
-    { slug: "forma", name: "Forma.", caption: "An interior studio with a project filter.", tag: "Demo" },
-    { slug: "skalsa", name: "Skalsa.", caption: "A candle store with a cart and checkout.", tag: "Concept" },
-  ],
-};
+export const works: Record<Locale, WorksCopy> = { lt, en, us: en };
 
-export const works = { lt, en, us };
+/** The pictures. `card` is 4:5, except the sunglasses', which is 21:9 for the
+ *  wide place at the top; `cardTall` is their 4:5. */
+export const card = (slug: WorkSlug) => `/3d/${slug}/card.webp`;
+export const cardTall = (slug: WorkSlug) => (slug === "glasses" ? "/3d/glasses/card-m.webp" : card(slug));

@@ -183,17 +183,6 @@ export const en: Dictionary = {
     eyebrow: "Work",
   },
 
-  work: {
-    eyebrow: "Examples",
-    title: "Examples you can try out.",
-    all: "All examples",
-  },
-
-  demoNote: {
-    strong: "These are sample projects.",
-    body: "You can open the sites and click around: try the calculator, the booking or the basket. That is the quality to expect.",
-  },
-
   demos: {
     labels: { demo: "Demo", concept: "Concept" },
     open: "Open demo",
@@ -453,19 +442,6 @@ export const en: Dictionary = {
       priceLink: "See pricing",
       or: "or",
       examplesLink: "the examples",
-    },
-
-    work: {
-      metaTitle: "Work",
-      metaDescription:
-        "Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth: two client websites, live on their own .co.uk domains. Alongside them, four sample websites you can open and try.",
-      crumb: "Work",
-      eyebrow: "Work",
-      title: "Two client websites, live on their own domains.",
-      lead: "Gilt Edged Bathrooms in Essex and A F Building Solutions in Whitworth are real clients, and both websites are live on their own .co.uk domains. Below them are four examples you can open and click through.",
-      clientChip: "Client work",
-      examplesEyebrow: "Examples",
-      examplesTitle: "Four websites you can try out.",
     },
 
     minerda: {

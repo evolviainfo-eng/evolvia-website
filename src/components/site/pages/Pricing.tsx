@@ -1,12 +1,13 @@
 import type { Metadata } from "next";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
-import { isEnglish, localizePath, type Locale } from "@/i18n/config";
+import { localizePath, type Locale } from "@/i18n/config";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import { serviceJsonLd } from "@/content/schema";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
 import { Chapter, Tick } from "@/components/site/ui/Primitives";
 import { pricingCopy } from "@/components/site/copy/pricing";
+import { cardTall, works } from "@/components/site/copy/works";
 import { Closing, PageHead, Questions, TextLink } from "./pricing/Parts";
 import { Amount, priceSet } from "./pricing/money";
 import s from "./Pricing.module.css";
@@ -21,8 +22,8 @@ import s from "./Pricing.module.css";
       what each costs and covers, and the sum. Arithmetic on prices.ts only.
    3. The comparison: every item of the offer in one table, what the
       one-off price covers and what carries on under the yearly fee.
-   4. Larger websites and shops: priced by scope, and the four demos whose
-      working feature is the kind of thing that changes the scope.
+   4. Larger websites and shops: priced by scope, and so is a 3D website:
+      the four 3D works in one small row.
    5. Questions about price (faq.items 0, 1, 2, 5, 7).
    6. The closing line and the enquiry.
 
@@ -33,10 +34,6 @@ export function pricingMetadata(locale: Locale): Metadata {
   const p = getDictionary(locale).pages.pricing;
   return pageMetadata({ locale, title: p.metaTitle, description: p.metaDescription, path: "/kainos" });
 }
-
-const DEMOS = ["skalsa", "fume", "konstrukta", "forma"] as const;
-const DEMO_NAME = { skalsa: "Skalsa", fume: "Fumé", konstrukta: "Konstrukta", forma: "Forma" } as const;
-const DEMO_KIND = { skalsa: "concept", fume: "demo", konstrukta: "concept", forma: "demo" } as const;
 
 type Cell = "yes" | "done" | "firstYear" | "none" | "yours" | "yoursAlways";
 const TABLE: { row: "design" | "copy" | "launch" | "seo" | "phone" | "hosting" | "updates" | "support" | "monthly" | "files"; site: Cell; care: Cell }[] = [
@@ -59,7 +56,6 @@ export function Pricing({ locale }: { locale: Locale }) {
   const larger = d.pricing.larger;
   const c = pricingCopy[locale];
   const price = priceSet(locale);
-  const en = isEnglish(locale);
   const faqs = c.faq.items.map((i) => d.faq.items[i]).filter(Boolean);
   const vars = { price: price.site.text, renewal: price.renewal.text, total: price.threeYears.text };
   const cols = c.compare.cols.map((col) => ({ name: col.name, note: fill(col.note, vars) }));
@@ -178,28 +174,18 @@ export function Pricing({ locale }: { locale: Locale }) {
               <p className={s.scopePrice}>{larger.price}</p>
               <EnquiryLink className="btn btn-ghost btn-lg">{larger.cta}</EnquiryLink>
             </div>
-            <p className={s.demosLead} data-in>
-              {c.larger.demosLead}
-            </p>
-            <ul className={s.demos} data-stagger="0.08">
-              {DEMOS.map((slug) => (
-                <li key={slug} data-in>
-                  <a className={s.demo} href={localizePath(`/demo/${slug}`, locale)}>
-                    <span className={s.demoShot}>
+            <h3 className={s.worksLead}>{c.larger.works}</h3>
+            <ul className={s.works}>
+              {works[locale].items.map((w) => (
+                <li key={w.slug}>
+                  <a className={s.work} href={localizePath(`/demo/${w.slug}`, locale)}>
+                    <span className={s.workShot}>
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img
-                        src={`/work/shot-${slug}${en ? "-en" : ""}.webp`}
-                        width={1500}
-                        height={938}
-                        alt={fill(d.demos.frameAlt, { name: DEMO_NAME[slug] })}
-                        loading="lazy"
-                        decoding="async"
-                      />
+                      <img src={cardTall(w.slug)} alt="" loading="lazy" decoding="async" />
                     </span>
-                    <span className={s.demoName}>
-                      {DEMO_NAME[slug]} <span className="dim">{d.demos.labels[DEMO_KIND[slug]]}</span>
+                    <span className={s.workName}>
+                      {w.name} <span className="dim">{w.line}</span>
                     </span>
-                    <span className={s.demoFeat}>{d.demos.items[slug].feature}</span>
                   </a>
                 </li>
               ))}

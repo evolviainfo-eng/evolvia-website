@@ -6,6 +6,7 @@ import { Footer, Nav } from "./Chrome";
 import { Hero } from "./sections/Hero";
 import { Included } from "./sections/Included";
 import { Works } from "./sections/Works";
+import { Clients } from "./sections/Clients";
 import { Minerda } from "./sections/Minerda";
 import { UkCases } from "./sections/UkCases";
 import { Price } from "./sections/Price";
@@ -30,9 +31,11 @@ export function Home({ locale }: { locale: Locale }) {
       <Nav path="/" />
       <main id="main">
         <Hero locale={locale} />
-        <Included locale={locale} />
-        <Works locale={locale} />
+        {/* All the clients first: the lead band, then the rest in a grid. */}
         {isEnglish(locale) ? <UkCases locale={locale} /> : <Minerda locale={locale} />}
+        <Clients locale={locale} />
+        <Works locale={locale} />
+        <Included locale={locale} />
         <Price locale={locale} />
         <Faq locale={locale} />
         <Cta locale={locale} />

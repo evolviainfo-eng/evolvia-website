@@ -7,14 +7,18 @@ import { searchOf, ukCaseBySlug } from "./uk-cases";
    closing. {price} and {renewal} are filled from prices.ts. No dates or
    durations: the facts give none.
 
-   The client example is the market's own: Minerda (minerda.lt) on the
-   Lithuanian page; on the English-language pages the two clients from
+   The client examples are the market's own: Minerda (minerda.lt) and, in
+   the design row, TSP Statyba on the Lithuanian page; on the English-language pages the two clients from
    copy/uk-cases.ts (the US site marks them as work in England), the
    bricklayer's live home page in the head and the bathroom company's real
-   search result and phone view in the search row. */
+   search result and phone view in the search row, and Gracewood Carpentry
+   in the design row. */
 
 const AF = ukCaseBySlug("af-building-solutions");
 const GILT = ukCaseBySlug("gilt-edged-bathrooms");
+/** The design row: a client's first screen. */
+const TSP = ukCaseBySlug("tsp-statyba", "lt");
+const GRACEWOOD = ukCaseBySlug("gracewood-carpentry");
 const AF_US = ukCaseBySlug("af-building-solutions", "us");
 const GILT_US = ukCaseBySlug("gilt-edged-bathrooms", "us");
 
@@ -40,11 +44,7 @@ export const servicesCopy = {
       b: "Nuo eskizo iki priežiūros.",
       lead: "Vienas žmogus atsako už dizainą, kodą, tekstus, paleidimą ir tai, kas būna po jo. Nereikia derinti dizainerio, programuotojo ir hostingo.",
     },
-    design: {
-      address: "evolvia.lt/demo/fume",
-      tag: "Demo",
-      open: "Atidaryti Fumé demo",
-    },
+    design: { client: TSP, open: "Apie TSP Statyba projektą" },
     search: {
       label: "Paieškos rezultatas",
       site: "Minerda",
@@ -124,11 +124,7 @@ export const servicesCopy = {
       b: "From the draft to maintenance.",
       lead: "We take care of the design, the code, the copy, the launch and everything after it. No designer, developer and host to coordinate.",
     },
-    design: {
-      address: "evolviaweb.com/demo/fume",
-      tag: "Demo",
-      open: "Open the Fumé demo",
-    },
+    design: { client: GRACEWOOD, open: "About the Gracewood project" },
     search: {
       label: "Search result",
       site: GILT.name,
@@ -204,11 +200,7 @@ export const servicesCopy = {
       b: "From the draft to maintenance.",
       lead: "We take care of the design, the code, the copy, the launch and everything after it. No designer, developer and host to coordinate.",
     },
-    design: {
-      address: "evolviaweb.com/us/demo/fume",
-      tag: "Demo",
-      open: "Open the Fumé demo",
-    },
+    design: { client: GRACEWOOD, open: "About the Gracewood project" },
     search: {
       label: "Search result",
       site: GILT_US.name,

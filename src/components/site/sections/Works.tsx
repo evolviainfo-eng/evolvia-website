@@ -1,61 +1,66 @@
-import { Arrow, Window } from "@/components/site/ui/Primitives";
-import { displayHost, localizePath, type Locale } from "@/i18n/config";
-import { works } from "@/components/site/copy/works";
-import { Screen } from "./works/Screen";
+import type { CSSProperties } from "react";
+import { Arrow } from "@/components/site/ui/Primitives";
+import { localizePath, type Locale } from "@/i18n/config";
+import { card, cardTall, works } from "@/components/site/copy/works";
+import blur from "@/components/site/copy/blur.json";
 import s from "./Works.module.css";
 
-/* Darbai: the demo sites as one calm lineup, not a screen each. A centred
-   chapter (headline, statement), then a 2 x 2 grid of browser windows, each
-   showing the demo's real first screen. The whole card is the link to the
-   demo. Under each window a two-tone line and, at the right, its label.
-   The two rows enter with the scroll (data-scrub); then one quiet link to
-   the work page. */
-export function Works({ locale = "lt" }: { locale?: Locale } = {}) {
+/* Darbai: the four 3D works, pictures only. The sunglasses wide across the top
+   (21:9, on a phone 4:5), the other three upright in a row under it (4:5; on
+   a phone one below the other). The name and one line under each picture;
+   the whole of it is the link to the work. Used by the home page and by
+   /darbai, which leaves out the link to itself.
+
+   The pictures stand still and never fade in; a blurred stand-in is under
+   each one while it loads. */
+
+const soft = blur as Record<string, string>;
+
+export function Works({ locale = "lt", more = true }: { locale?: Locale; more?: boolean } = {}) {
   const c = works[locale];
-  const rows = [c.demos.slice(0, 2), c.demos.slice(2, 4)];
   return (
-    <section id="darbai" className={`sec ${s.sec}`} data-tone="dark" aria-labelledby="darbai-h">
+    <section id="darbai" className="sec" data-tone="dark" aria-labelledby="darbai-h">
       <div className="wrap">
         <header className={s.head}>
-          <h2 id="darbai-h" className={`t-h2 ${s.h2}`} data-split>
-            {c.titleA} <span className="dim">{c.titleB}</span>
+          <h2 id="darbai-h" className="t-h2" data-split>
+            {c.titleA}{" "}
+            <br />
+            <span className="dim">{c.titleB}</span>
           </h2>
-          <p className={`t-statement ${s.statement}`} data-words>
-            {c.statementA} <span className="dim">{c.statementB}</span>
-          </p>
         </header>
 
         <div className={s.grid}>
-          {rows.map((row, i) => (
-            <div key={i} className={s.row} data-scrub>
-              {row.map((d) => {
-                const href = localizePath(`/demo/${d.slug}`, locale);
-                return (
-                  <a key={d.slug} className={s.card} href={href}>
-                    <div aria-hidden="true">
-                      <Window address={`${displayHost(locale)}${href}`} tag={d.tag} className={s.win}>
-                        <Screen slug={d.slug} locale={locale} />
-                      </Window>
-                    </div>
-                    <div className={s.meta}>
-                      <h3 className={s.line}>
-                        {d.name} <span className="dim">{d.caption}</span>
-                      </h3>
-                      <span className={s.tag}>{d.tag}</span>
-                    </div>
-                  </a>
-                );
-              })}
-            </div>
-          ))}
+          {c.items.map((w) => {
+            const tall = cardTall(w.slug);
+            const wide = tall !== card(w.slug);
+            const vars = {
+              "--soft": `url("${soft[card(w.slug)]}")`,
+              "--soft-m": `url("${soft[tall]}")`,
+            } as CSSProperties;
+            return (
+              <a key={w.slug} className={`${s.card} ${wide ? s.wide : ""}`} href={localizePath(`/demo/${w.slug}`, locale)}>
+                <span className={s.shot} style={vars}>
+                  <picture>
+                    {wide ? <source media="(max-width: 767px)" srcSet={tall} /> : null}
+                    <img src={card(w.slug)} alt="" loading="lazy" decoding="async" />
+                  </picture>
+                </span>
+                <h3 className={s.line}>
+                  {w.name} <span className="dim">{w.line}</span>
+                </h3>
+              </a>
+            );
+          })}
         </div>
 
-        <p className={s.more} data-in>
-          <a className={s.moreLink} href={localizePath("/darbai", locale)}>
-            {c.more}
-            <Arrow />
-          </a>
-        </p>
+        {more ? (
+          <p className={s.more} data-in>
+            <a className={s.moreLink} href={localizePath("/darbai", locale)}>
+              {c.more}
+              <Arrow />
+            </a>
+          </p>
+        ) : null}
       </div>
     </section>
   );
