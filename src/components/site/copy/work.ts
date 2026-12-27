@@ -52,7 +52,7 @@ const lt: WorkCopy = {
 };
 
 export const minerdaWork: MinerdaWork = {
-  label: "Kliento darbas, Kaunas",
+  label: "Klientas, Kaunas",
   nameA: "Minerda.",
   nameB: "Įlenkimų šalinimas be dažymo.",
   summary:

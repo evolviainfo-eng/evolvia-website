@@ -31,7 +31,7 @@ const lt: WorksCopy = {
 
 const en: WorksCopy = {
   titleA: "3D websites.",
-  titleB: "The object moves as you scroll.",
+  titleB: "The object moves as you\u00a0scroll.",
   more: "All work",
   items: [
     { slug: "glasses", name: "Shades.", line: "Worn by a shadow." },

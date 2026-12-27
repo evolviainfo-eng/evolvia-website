@@ -562,7 +562,7 @@ export const tsp: UkCase = {
   name: "TSP Statyba",
   nameA: "TSP Statyba.",
   nameB: "Statyba ir apdaila Šiauliuose.",
-  label: "Kliento darbas, Šiauliai",
+  label: "Klientas, Šiauliai",
   summary:
     "Šiaulių statybos įmonė: vidaus apdaila, šiltinimas, klinkerio fasadai ir NT vystymas. Tamsi, solidi svetainė su jų pačių objektų nuotraukomis, kiekviena paslauga savo puslapyje, o naujausi įrašai iš Facebook rodomi pačioje svetainėje.",
   facts: [

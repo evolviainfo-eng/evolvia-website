@@ -26,7 +26,7 @@ export function Hero({ locale = "lt" }: { locale?: Locale } = {}) {
         </p>
         <div className={`actions ${s.actions}`} data-hi="1.08">
           <EnquiryLink className="btn btn-primary btn-lg" />
-          <a className="btn btn-ghost btn-lg" href="#darbai">
+          <a className="btn btn-ghost btn-lg" href={isEnglish(locale) ? "#clients" : "#minerda"}>
             {c.works}
           </a>
         </div>

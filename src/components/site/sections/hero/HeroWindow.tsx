@@ -366,7 +366,6 @@ export function HeroWindow() {
                       <div className={s.bbar}>
                         <Lock />
                         <span className={`mono ${s.burl}`}>{w.live.url}</span>
-                        <span className="chip chip-xs">{w.live.tag}</span>
                       </div>
                       <div className={s.vp}>
                         {/* eslint-disable-next-line @next/next/no-img-element */}

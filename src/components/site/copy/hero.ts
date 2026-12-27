@@ -38,7 +38,6 @@ export type HeroCopy = {
     };
     live: {
       url: string;
-      tag: string;
       src: string;
       alt: string;
       cap: string;
@@ -87,10 +86,9 @@ const lt: HeroCopy = {
       send: "Siųsti",
     },
     live: {
-      url: "evolvia.lt/demo/fume",
-      tag: "Demo",
-      src: "/site/hero-fume-lt.webp",
-      alt: "Fumé demonstracinės svetainės pradžios puslapis",
+      url: "tspstatyba.lt",
+      src: "/site/hero-client-lt.webp",
+      alt: "TSP Statyba svetainės pradžios puslapis",
       cap: "Tikra svetainė naršyklėje, ne paveikslėlis.",
       comment: "Komentuoti",
       approve: "Patvirtinti",
@@ -146,10 +144,9 @@ const en: HeroCopy = {
       send: "Send",
     },
     live: {
-      url: "evolviaweb.com/demo/fume",
-      tag: "Demo",
-      src: "/site/hero-fume-en.webp",
-      alt: "Home page of the Fumé demo website",
+      url: "gracewoodcarpentry.co.uk",
+      src: "/site/hero-client-en.webp",
+      alt: "Home page of the Gracewood Carpentry website",
       cap: "A real website in your browser, not a picture.",
       comment: "Comment",
       approve: "Approve",
@@ -205,10 +202,9 @@ const us: HeroCopy = {
       send: "Send",
     },
     live: {
-      url: "evolviaweb.com/us/demo/fume",
-      tag: "Demo",
-      src: "/site/hero-fume-us.webp",
-      alt: "Home page of the Fumé demo website",
+      url: "gracewoodcarpentry.co.uk",
+      src: "/site/hero-client-en.webp",
+      alt: "Home page of the Gracewood Carpentry website",
       cap: "A real website in your browser, not a picture.",
       comment: "Comment",
       approve: "Approve",

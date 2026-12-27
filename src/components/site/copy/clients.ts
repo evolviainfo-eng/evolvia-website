@@ -30,7 +30,7 @@ const LINES: Record<Locale, Partial<Record<Key, string>>> = {
   lt: {
     "tsp-statyba": "Statyba ir apdaila, Šiauliai",
     "gilt-edged-bathrooms": "Vonios kambariai, Eseksas, Anglija",
-    "af-building-solutions": "Mūrininkas, Ročdeilas, Anglija",
+    "af-building-solutions": "Mūrininkas prie Ročdeilo, Anglija",
     "iw-brickwork": "Namų priestatai, Hartfordšyras, Anglija",
     "penman-plumbing-drainage": "Nuotekos ir santechnika, Faifas, Škotija",
     "jr-building-maintenance": "Statyba ir renovacija, Saris, Anglija",
@@ -147,49 +147,49 @@ type Words = Pick<WorkTile, "label" | "nameB" | "summary">;
 /** The UK clients in Lithuanian. */
 const UK_IN_LT: Partial<Record<CaseSlug, Words>> = {
   "gilt-edged-bathrooms": {
-    label: "Kliento darbas, Eseksas",
+    label: "Klientas, Eseksas",
     nameB: "Vonios kambariai Esekse.",
     summary:
       "Įmonė iš Billericay projektuoja, tiekia ir įrengia vonios kambarius. Tamsi svetainė su auksiniais akcentais: kiekvienas baigtas projektas turi savo puslapį, o vaizdai prieš ir po sudėti iš jų pačių nuotraukų.",
   },
   "af-building-solutions": {
-    label: "Kliento darbas, Ročdeilas",
+    label: "Klientas, prie Ročdeilo",
     nameB: "Mūrininkas prie Ročdeilo.",
     summary:
-      "Andy Foster yra kvalifikuotas mūrininkas, plytas mūrijantis pats. Šviesi, paprasta svetainė: baigti darbai per visą ekraną, vaizdai prieš ir po iš jo telefono ir atskiras puslapis kiekvienam naujausiam darbui.",
+      "Andy Foster yra kvalifikuotas mūrininkas ir mūrija pats. Šviesi, paprasta svetainė: baigti darbai per visą ekraną, vaizdai prieš ir po iš jo telefono ir atskiras puslapis kiekvienam naujausiam darbui.",
   },
   "iw-brickwork": {
-    label: "Kliento darbas, Hartfordšyras",
+    label: "Klientas, Hartfordšyras",
     nameB: "Namų priestatai Hartfordšyre.",
     summary:
-      "Ian Warren pagal amatą yra mūrininkas, o jo komanda pastato visą priestatą. Svetainė parodo vieną priestatą nuo pamatų tranšėjos iki virtuvės, o kiekvienas baigtas projektas turi savo puslapį.",
+      "Ian Warren iš profesijos yra mūrininkas, o jo komanda pastato visą priestatą. Svetainė parodo vieną priestatą nuo pamatų tranšėjos iki virtuvės, o kiekvienas baigtas projektas turi savo puslapį.",
   },
   "penman-plumbing-drainage": {
-    label: "Kliento darbas, Faifas",
+    label: "Klientas, Faifas",
     nameB: "Nuotekos ir santechnika Škotijoje.",
     summary:
-      "Jamie Penman nuotekų įmonė iš Glenrothes, turinti savo aukšto slėgio plovimo įrangą ir vamzdžių kamerą. Svetainėje matyti, ką kamera rodo vamzdyje, kiekviena paslauga turi savo puslapį, o darbai aprašyti taip, kaip juos skelbė pats Jamie.",
+      "Jamie Penman nuotekų įmonė iš Glenrothes su savo plovimo įranga ir vamzdžių kamera. Svetainėje matyti, ką kamera rodo vamzdyje, kiekviena paslauga turi savo puslapį, o darbai aprašyti taip, kaip juos skelbė pats Jamie.",
   },
   "jr-building-maintenance": {
-    label: "Kliento darbas, Saris",
+    label: "Klientas, Saris",
     nameB: "Statyba ir renovacija Saryje.",
     summary:
       "Statybos įmonė iš Woking, kuri namą sutvarko nuo pamatų iki baigto vonios kambario. Svetainės pagrindas yra statybos dienoraštis: vienas namas Guildford mieste, savaitė po savaitės, jų pačių žodžiais iš Facebook.",
   },
   "gracewood-carpentry": {
-    label: "Kliento darbas, Kardifas",
+    label: "Klientas, Kardifas",
     nameB: "Stalius Kardife.",
     summary:
       "Rich Williams gamina ir įrengia nišų baldus, sieneles televizoriui, spintas ir virtuves. Šilta, rami svetainė, kurioje kiekvienas baigtas kambarys turi savo nuotraukas ir sakinį, kaip jis padarytas.",
   },
   "fev-electrical": {
-    label: "Kliento darbas, Vakarų Jorkšyras",
+    label: "Klientas, Vakarų Jorkšyras",
     nameB: "Elektrikas Lidse ir aplink.",
     summary:
       "Karl yra NAPIT registruotas elektrikas iš Morley. Tamsi, tiksli svetainė: kiekviena paslauga įjungiama jungikliu, nuotraukos prieš ir po nušvinta, o saulės elektrinės su baterijomis turi atskirą puslapį.",
   },
   "tucks-joinery": {
-    label: "Kliento darbas, Škotija",
+    label: "Klientas, Škotija",
     nameB: "Stalystė ir statyba Škotijoje.",
     summary:
       "Stalių ir statybos įmonė iš Lairg, dirbanti Škotijos šiaurėje. Drąsi, paprasta svetainė: nauji namai, priestatai ir stogai jų pačių nuotraukose, o kiekvienas projektas turi savo puslapį.",

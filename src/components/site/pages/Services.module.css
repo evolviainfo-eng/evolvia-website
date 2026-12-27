@@ -12,7 +12,7 @@
 .hero { padding-top: 0; }
 .shot { margin-top: clamp(56px, 6vw, 80px); }
 .shotWin { border-radius: 16px; }
-.shotImg { width: 100%; height: auto; aspect-ratio: 2240 / 1110; object-fit: cover; object-position: 50% 0; }
+.shotImg { width: 100%; height: auto; aspect-ratio: 1680 / 1020; object-fit: cover; object-position: 50% 0; }
 .caption { margin-top: 18px; font-size: 14px; line-height: 1.5; color: var(--fg-2); text-wrap: pretty; }
 
 /* ── 2. What we do: alternating rows ────────────────── */
