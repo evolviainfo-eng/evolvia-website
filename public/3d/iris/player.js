@@ -119,6 +119,8 @@ function tick(t) {
     need(film[inA ? 0 : film.length - 1]); if (inA) { need(film[1]); need(film[2]); }
   } else {
     const i = at(p + 1e-6), dir = p >= pos || pos >= A0 ? 1 : -1; A = film[i]; B = film[i + 1]; f = B === undefined ? 0 : clamp((p - A) / (B - A));
+    /* a picture made up between two frames tears at the rims when the parts move fast: there only real frames are shown */
+    if (f && !flowScale[A]) { f = Math.round(f); p = f ? B : A; }
     for (let k = 0; k < 11; k++) { need(film[i + k * dir + (dir < 0 ? 1 : 0)]); if (k < 3) need(film[i - k * dir]); }
   }
   if (Math.abs(p - pos) > 1e-4) dirty = true;
