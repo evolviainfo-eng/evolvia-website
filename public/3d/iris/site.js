@@ -87,7 +87,10 @@ document.addEventListener("click", (e) => {
   scrollTo({ top: y, behavior: Math.abs(y - scrollY) > innerHeight * 3 ? "instant" : "smooth" });
 });
 
-/* ---- the names of the parts over the film ---- */
+/* ---- the names over the film ---- */
+const notes = $$(".note").map((n) => ({ n, a: +n.dataset.from, b: +n.dataset.to }));
+const lay = () => notes.forEach(({ n, a, b }) => { n.style.top = (a - 0.4) * innerHeight + "px"; n.style.height = `calc(${(b - a + 0.8) * innerHeight}px + 100svh)`; });
+let w0 = innerWidth; lay(); addEventListener("resize", () => { if (innerWidth === w0 && "ontouchstart" in window) return; w0 = innerWidth; lay(); });
 const shade = $(".shade"), box = $(".labels");
 const film = new Promise((r) => (window.__film ? r(window.__film) : addEventListener("film", (e) => r(e.detail), { once: true })));
 write();
@@ -96,7 +99,9 @@ const L = lab[K], spans = Object.entries(L.parts).map(([p, v]) => { const s = do
 write();
 const n0 = L.ids[0], step = L.ids[1] - n0, cnt = L.ids.length;
 dispatchEvent(new CustomEvent("hud", { detail: (y, p, fit, turn, lens) => {
-  if (K === "p") shade.style.opacity = (1 - ease(0.05, 0.55, y)).toFixed(3);
+  let dark = K === "p" ? 1 - ease(0.05, 0.55, y) : 0;
+  for (const { n, a, b } of notes) { const o = ease(a - 0.3, a, y) * (1 - ease(b, b + 0.3, y)); dark = Math.max(dark, o); n.style.opacity = o.toFixed(3); n.style.visibility = o ? "" : "hidden"; }
+  shade.style.opacity = dark.toFixed(3);
   /* the first words are gone before they reach the gold */
   if (K === "p") { const o = 1 - ease(0.02, 0.13, y); $(".hero").style.opacity = o.toFixed(3); $(".hero").style.visibility = o ? "" : "hidden"; }
   const on = (K === "p" ? ease(688, 704, p) : ease(668, 690, p)) * (1 - ease(748, 760, p)); box.style.opacity = on.toFixed(3); if (!on) return;

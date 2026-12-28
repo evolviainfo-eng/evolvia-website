@@ -74,7 +74,11 @@ export default {
   "altBack": "Laikrodžio nugarėlė",
   "altDial": "Ciferblatas iš arti",
   "altStrap": "Dirželis",
-  "altCrown": "Karūnėlė"
+  "altCrown": "Karūnėlė",
+  "hDial": "Ciferblatas",
+  "hBalance": "Balansas",
+  "hChoose": "Išsirinkite savo",
+  "hBack": "Nugarėlė"
  },
  "en": {
   "navMovement": "Movement",
@@ -151,6 +155,10 @@ export default {
   "altBack": "The back of the watch",
   "altDial": "The dial close up",
   "altStrap": "The strap",
-  "altCrown": "The crown"
+  "altCrown": "The crown",
+  "hDial": "Dial",
+  "hBalance": "Balance",
+  "hChoose": "Choose yours",
+  "hBack": "Case back"
  }
 };
