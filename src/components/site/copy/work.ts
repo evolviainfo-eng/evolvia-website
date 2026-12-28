@@ -1,5 +1,5 @@
 /* /darbai: the words of the page itself. The clients come first, then the
-   3D works (copy/works.ts). The client texts are facts only: Minerda's band
+   3D work (copy/works.ts). The client texts are facts only: Minerda's band
    below (its phone number and street address never appear), the UK clients
    and TSP Statyba in copy/uk-cases.ts and more-cases.ts, and the grid in
    copy/clients.ts. The US page marks places with their country. */
@@ -33,11 +33,11 @@ type MinerdaWork = {
 const lt: WorkCopy = {
   metaTitle: "Darbai",
   metaDescription:
-    "Klientų svetainės Lietuvoje ir Britanijoje: Kauno kėbulo studija, Šiaulių statybos įmonė, mūrininkai, elektrikas, staliai. Ir 3D svetainės, kuriose daiktas juda slenkant.",
+    "Klientų svetainės Lietuvoje ir Britanijoje: Kauno kėbulo studija, Šiaulių statybos įmonė, mūrininkai, elektrikas, staliai. Ir 3D svetainė, kurioje daiktas juda slenkant.",
   crumb: "Darbai",
   titleA: "Darbai.",
   titleB: "Klientų svetainės ir\u00a03D.",
-  lead: "Pirmiausia klientai: nuo kėbulo studijos Kaune iki stalių Škotijos šiaurėje. Kiekvieno svetainė gyva ir veikia jo domene, tad atidarykite bet kurią. Po jų 3D svetainės.",
+  lead: "Pirmiausia klientai: nuo kėbulo studijos Kaune iki stalių Škotijos šiaurėje. Kiekvieno svetainė gyva ir veikia jo domene, tad atidarykite bet kurią. Po jų 3D svetainė.",
   more: {
     titleA: "Klientai Britanijoje.",
     titleB: "Anglija, Škotija ir\u00a0Velsas.",
@@ -73,11 +73,11 @@ export const minerdaWork: MinerdaWork = {
 const en: WorkCopy = {
   metaTitle: "Work",
   metaDescription:
-    "Client websites in the UK and Lithuania, from a bathroom company in Essex to joiners in the Highlands, each live on its own domain. And 3D websites that move as you scroll.",
+    "Client websites in the UK and Lithuania, from a bathroom company in Essex to joiners in the Highlands, each live on its own domain. And a 3D website that moves as you scroll.",
   crumb: "Work",
   titleA: "Work.",
   titleB: "Client websites and\u00a03D.",
-  lead: "Clients first, from a bathroom company in Essex to a dent repair studio in Kaunas, Lithuania. Every one of their websites is live on the client's own domain, so open any of them. After them, 3D websites.",
+  lead: "Clients first, from a bathroom company in Essex to a dent repair studio in Kaunas, Lithuania. Every one of their websites is live on the client's own domain, so open any of them. After them, a 3D website.",
   more: {
     titleA: "More client websites.",
     titleB: "The UK and\u00a0Lithuania.",
@@ -94,11 +94,11 @@ const en: WorkCopy = {
 const us: WorkCopy = {
   metaTitle: "Work",
   metaDescription:
-    "Client websites for trades in England, Scotland, Wales and Lithuania, each live on its own domain. And 3D websites that move as you scroll.",
+    "Client websites for trades in England, Scotland, Wales and Lithuania, each live on its own domain. And a 3D website that moves as you scroll.",
   crumb: "Work",
   titleA: "Work.",
   titleB: "Client websites and\u00a03D.",
-  lead: "Clients first, from a bathroom company in Essex, England, to a dent repair studio in Kaunas, Lithuania. Every one of their websites is live on the client's own domain, so open any of them. After them, 3D websites.",
+  lead: "Clients first, from a bathroom company in Essex, England, to a dent repair studio in Kaunas, Lithuania. Every one of their websites is live on the client's own domain, so open any of them. After them, a 3D website.",
   more: {
     titleA: "More client websites.",
     titleB: "The UK and\u00a0Lithuania.",

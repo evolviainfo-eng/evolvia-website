@@ -45,3 +45,6 @@ next-env.d.ts
 
 # film specs, start frames and generated takes (local only, see _film/specs/README.md)
 _film/
+
+# the film of /demo/iris, until it is made lighter (scripts/iris.mjs brings it in)
+/public/3d/iris/m2/

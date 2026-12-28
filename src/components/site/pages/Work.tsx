@@ -16,7 +16,7 @@ import s from "./Work.module.css";
    Lithuanian page, the two home-page clients on the English ones), the rest
    in a two-column grid (the UK clients on the Lithuanian page; the other UK
    clients and then the two Lithuanian ones on the English pages). After them
-   the 3D works, the same pictures as on the home page. Then one centred
+   the 3D work, the same picture as on the home page. Then one centred
    closing line with the enquiry.
 
    Motion: headlines fade up once (data-split), small text enters once
@@ -91,7 +91,7 @@ export function Work({ locale }: { locale: Locale }) {
         )}
         <MoreClients locale={locale} />
 
-        {/* ── The 3D works, the same composition as on the home page ── */}
+        {/* ── The 3D work, the same composition as on the home page ── */}
         <Works locale={locale} more={false} />
 
         {/* ── Closing: fully centred ── */}

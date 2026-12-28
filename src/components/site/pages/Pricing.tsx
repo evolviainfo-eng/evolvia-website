@@ -7,7 +7,7 @@ import { serviceJsonLd } from "@/content/schema";
 import { EnquiryLink, Footer, Nav } from "@/components/site/Chrome";
 import { Chapter, Tick } from "@/components/site/ui/Primitives";
 import { pricingCopy } from "@/components/site/copy/pricing";
-import { cardTall, works } from "@/components/site/copy/works";
+import { WorkCard } from "@/components/site/sections/WorkCard";
 import { Closing, PageHead, Questions, TextLink } from "./pricing/Parts";
 import { Amount, priceSet } from "./pricing/money";
 import s from "./Pricing.module.css";
@@ -23,7 +23,7 @@ import s from "./Pricing.module.css";
    3. The comparison: every item of the offer in one table, what the
       one-off price covers and what carries on under the yearly fee.
    4. Larger websites and shops: priced by scope, and so is a 3D website:
-      the four 3D works in one small row.
+      the 3D work under it.
    5. Questions about price (faq.items 0, 1, 2, 5, 7).
    6. The closing line and the enquiry.
 
@@ -175,21 +175,7 @@ export function Pricing({ locale }: { locale: Locale }) {
               <EnquiryLink className="btn btn-ghost btn-lg">{larger.cta}</EnquiryLink>
             </div>
             <h3 className={s.worksLead}>{c.larger.works}</h3>
-            <ul className={s.works}>
-              {works[locale].items.map((w) => (
-                <li key={w.slug}>
-                  <a className={s.work} href={localizePath(`/demo/${w.slug}`, locale)}>
-                    <span className={s.workShot}>
-                      {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={cardTall(w.slug)} alt="" loading="lazy" decoding="async" />
-                    </span>
-                    <span className={s.workName}>
-                      {w.name} <span className="dim">{w.line}</span>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <WorkCard locale={locale} />
           </div>
         </section>
 

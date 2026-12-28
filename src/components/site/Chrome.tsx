@@ -5,7 +5,7 @@ import { useLocale } from "@/i18n/LocaleProvider";
 import { anchors, localizePath } from "@/i18n/config";
 import { emailFor, phoneFor } from "@/content/site";
 import { chrome } from "./copy/chrome";
-import { works } from "./copy/works";
+import { WORK_PATH, works } from "./copy/works";
 
 /* Links are plain <a>: every page is a full load, so the page motion and
    reveals (Motion.tsx, mounted by the shell) start fresh on each page. */
@@ -132,11 +132,7 @@ export function Footer() {
         </nav>
         <div className="foot-col">
           <h3>{c.footWorks}</h3>
-          {works[locale].items.map((w) => (
-            <a key={w.slug} href={localizePath(`/demo/${w.slug}`, locale)}>
-              {w.name.replace(/\.$/, "")}
-            </a>
-          ))}
+          <a href={localizePath(WORK_PATH, locale)}>{works[locale].name.replace(/\.$/, "")}</a>
         </div>
         <div className="foot-col">
           <h3>{c.footContact}</h3>

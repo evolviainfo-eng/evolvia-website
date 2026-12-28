@@ -1,18 +1,8 @@
-/* Darbai: four pictures on one grid of three columns, 24 px apart. The first
-   work takes the whole first row. Hover on fine pointers: the picture grows a
-   touch inside its frame. */
+/* Darbai: one wide picture. Hover on fine pointers: it grows a touch inside
+   its frame. */
 
 .head {
   margin-bottom: clamp(48px, 5vw, 72px);
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 56px 24px;
-}
-.wide {
-  grid-column: 1 / -1;
 }
 
 .card {
@@ -26,13 +16,10 @@
 .shot {
   position: relative;
   display: block;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 21 / 9;
   border-radius: 14px;
   overflow: hidden;
   background: var(--surface-3) var(--soft) center / cover;
-}
-.wide .shot {
-  aspect-ratio: 21 / 9;
 }
 .shot img {
   position: absolute;
@@ -80,13 +67,9 @@
 .moreLink:hover { color: var(--fg); }
 .moreLink:hover :global(.glyph) { transform: translateX(3px); }
 
-/* Phone: one picture under the other, all 4:5. */
+/* Phone: 4:5. */
 @media (max-width: 767px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 40px;
-  }
-  .wide .shot {
+  .shot {
     aspect-ratio: 4 / 5;
     background-image: var(--soft-m);
   }

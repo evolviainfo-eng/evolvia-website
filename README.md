@@ -79,13 +79,18 @@ those pages out.
   to `vercel.json` first. They are not equivalent files and nothing warns you
   if a redirect quietly stops existing.
 
-## The 3D works and the old demo sites
+## The 3D work and the old demo sites
 
-`/demo/{glasses,ring,scent,chair}` are the four 3D works the site shows
-(`components/three`, media in `public/3d/<slug>`, `card.webp` for the pictures
-on the home page). The site's own pages show them without any label; that they
-are Evolvia's own concepts and not client commissions is said in the footer of
-each work and in the `llms*.txt` files, and nowhere else.
+`/demo/iris` is the 3D work the site shows: the page of a watch, a finished
+static page made in `evolvia-3d/watch` and copied in with
+`node scripts/iris.mjs` (`components/watch`, files in `public/3d/iris`). The
+site's own pages show it without any label; that it is Evolvia's own concept
+and not a client commission is said at the end of the page itself and in the
+`llms*.txt` files, and nowhere else.
+
+The film, `public/3d/iris/m2` (62 MB), is **not in git**: it has to be made
+lighter before this goes live. Until then run the script after a fresh clone,
+and do not deploy.
 
 `/demo/{konstrukta,fume,forma,skalsa}` are the older demo sites, for companies
 that **do not exist**. They stay reachable by address, but nothing on the site

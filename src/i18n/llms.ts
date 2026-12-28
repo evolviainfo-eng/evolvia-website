@@ -4,7 +4,7 @@ import { getDictionary } from "@/i18n";
 import type { Locale } from "@/i18n/config";
 import { ukCasesFor } from "@/components/site/copy/uk-cases";
 import { workTiles } from "@/components/site/copy/clients";
-import { works } from "@/components/site/copy/works";
+import { WORK_PATH, works } from "@/components/site/copy/works";
 
 /* ─────────────────────────────────────────────────────────────
    /llms.txt and /llms-full.txt, one pair per site.
@@ -16,8 +16,8 @@ import { works } from "@/components/site/copy/works";
    addresses and links to no other site.
 
    Every sheet lists all the clients, in the UK and in Lithuania (cases from
-   copy/uk-cases.ts, the rest from copy/clients.ts), and then the 3D works
-   with the one sentence that they are Evolvia's own. The UK sheet (en) is
+   copy/uk-cases.ts, the rest from copy/clients.ts), and then the 3D work
+   with the one sentence that it is Evolvia's own. The UK sheet (en) is
    for UK trades; the US sheet (us) is for US contractors, paid by card
    through a Stripe payment link, with each client's country named. Neither
    shows a phone, and neither says where Evolvia is registered: that is in
@@ -57,15 +57,16 @@ function caseList(locale: Locale): string {
   ].join("\n");
 }
 
-/** The 3D works: a line each with its address, then the one sentence that
- *  says whose they are. It is said here and in the works' own footers. */
+/** The 3D work: its line and address, then the one sentence that says whose
+ *  it is. It is said here and on the work's own page. */
 function worksList(locale: Locale): string {
+  const w = works[locale];
   return [
-    ...works[locale].items.map((w) => `- ${w.name.replace(/\.$/, "")}: ${w.line.replace(/\u00a0/g, " ")} ${url(`/demo/${w.slug}`, locale)}`),
+    `- ${w.name.replace(/\.$/, "")}: ${w.line} ${url(WORK_PATH, locale)}`,
     "",
     locale === "lt"
-      ? "Šie keturi /demo/ 3D darbai yra pačios Evolvia koncepcijos, ne klientų užsakymai."
-      : "These four /demo/ 3D works are Evolvia's own concept pieces, not client commissions.",
+      ? "Šis 3D darbas yra pačios Evolvia koncepcija, ne kliento užsakymas."
+      : "This 3D work is Evolvia's own concept piece, not a client commission.",
   ].join("\n");
 }
 
@@ -126,15 +127,15 @@ The client work so far is in England, Scotland, Wales and Lithuania:
 
 ${caseList(locale)}
 
-## 3D websites
+## 3D website
 
 ${worksList(locale)}
 
 ## Pages
 
-- [Home](${url("/", locale)}): what Evolvia is, client work, 3D websites, price.
+- [Home](${url("/", locale)}): what Evolvia is, client work, a 3D website, price.
 - [Services](${url("/paslaugos", locale)}): what the work covers.
-- [Work](${url("/darbai", locale)}): client websites and 3D websites.
+- [Work](${url("/darbai", locale)}): client websites and a 3D website.
 - [Pricing](${url("/kainos", locale)}): ${price} and what it includes.
 - [FAQ](${url("/duk", locale)}): frequently asked questions and answers.
 - [Contact](${url("/kontaktai", locale)}): form, business details, email.
@@ -194,15 +195,15 @@ Contact: ${emailFor(locale)}.
 
 ${caseList(locale)}
 
-## 3D websites
+## 3D website
 
 ${worksList(locale)}
 
 ## Pages
 
-- [Home](${url("/", locale)}): what Evolvia is, client work, 3D websites, price.
+- [Home](${url("/", locale)}): what Evolvia is, client work, a 3D website, price.
 - [Services](${url("/paslaugos", locale)}): what the work covers.
-- [Work](${url("/darbai", locale)}): client websites and 3D websites.
+- [Work](${url("/darbai", locale)}): client websites and a 3D website.
 - [Pricing](${url("/kainos", locale)}): ${price} and what it includes.
 - [FAQ](${url("/duk", locale)}): frequently asked questions and answers.
 - [Contact](${url("/kontaktai", locale)}): form, business details, email.
@@ -261,15 +262,15 @@ ${contact}.
   Projektas: ${url("/darbai/minerda", locale)}
 ${caseList(locale)}
 
-## 3D svetainės
+## 3D svetainė
 
 ${worksList(locale)}
 
 ## Puslapiai
 
-- [Pradžia](${url("/", locale)}/): kas yra Evolvia, klientų svetainės, 3D svetainės, kaina.
+- [Pradžia](${url("/", locale)}/): kas yra Evolvia, klientų svetainės, 3D svetainė, kaina.
 - [Paslaugos](${url("/paslaugos", locale)}): ką apima svetainių kūrimas.
-- [Darbai](${url("/darbai", locale)}): klientų svetainės ir 3D svetainės.
+- [Darbai](${url("/darbai", locale)}): klientų svetainės ir 3D svetainė.
 - [Kainos](${url("/kainos", locale)}): ${price} ir kas į juos įeina.
 - [DUK](${url("/duk", locale)}): dažni klausimai ir atsakymai.
 - [Kontaktai](${url("/kontaktai", locale)}): forma, rekvizitai, el. paštas.
@@ -361,7 +362,7 @@ function full(locale: Locale): string {
     });
 
     others(locale).forEach((l) => lines.push(l));
-    lines.push("## 3D websites");
+    lines.push("## 3D website");
     lines.push("");
     lines.push(worksList(locale));
   } else {
@@ -382,7 +383,7 @@ function full(locale: Locale): string {
     });
 
     others(locale).forEach((l) => lines.push(l));
-    lines.push("## 3D svetainės");
+    lines.push("## 3D svetainė");
     lines.push("");
     lines.push(worksList(locale));
   }
