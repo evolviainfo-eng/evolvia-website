@@ -132,7 +132,7 @@ export function Footer() {
         </nav>
         <div className="foot-col">
           <h3>{c.footWorks}</h3>
-          <a href={localizePath(WORK_PATH, locale)}>{works[locale].name.replace(/\.$/, "")}</a>
+          <a href={localizePath(WORK_PATH, locale)}>{works[locale].name}</a>
         </div>
         <div className="foot-col">
           <h3>{c.footContact}</h3>

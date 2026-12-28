@@ -26,7 +26,6 @@ async function dress() {
   show.append(im); im.offsetWidth; im.classList.add("on"); im.alt = names();
   setTimeout(() => $$("img", show).forEach((i) => i.dataset.s !== wanted && (i.classList.remove("on"), (i.alt = ""))), 520);
 }
-let relight = () => {};
 const names = () => Object.entries(groups).map(([g, [, n, o]]) => T[n][o[pick[g]]]).join(", ");
 $(".conf form").addEventListener("change", (e) => { pick[e.target.name] = e.target.value; write(); dress(); });
 $(".conf form").addEventListener("submit", (e) => e.preventDefault());
@@ -43,15 +42,14 @@ const own = root.hasAttribute("data-site");
 let lang = own ? (root.lang === "lt" ? "lt" : "en") : new URLSearchParams(location.search).get("lang") ?? "lt", T = copy[lang] ?? copy.lt;
 function write() {
   $$("[data-t]").forEach((n) => (n.textContent = T[n.dataset.t]));
-  $("canvas").setAttribute("aria-label", T.canvas); $(".back img").alt = T.back; $(".draw").setAttribute("aria-label", T.drawing); 
+  $("canvas").setAttribute("aria-label", T.canvas); $$("[data-l]").forEach((n) => n.setAttribute("aria-label", T[n.dataset.l])); $$("[data-alt]").forEach((n) => (n.alt = T[n.dataset.alt])); 
   $(".burger").setAttribute("aria-label", T.menu); 
-  if (!own) { $("[data-c]").content = T.heroLine; $(".end .btn").href = T.contact; $(".lang").textContent = T.lang; $(".lang").setAttribute("aria-label", T.lang === "EN" ? "English" : "Lietuvių"); root.lang = lang; }
+  if (!own) { $("[data-c]").content = T.description; $(".end .btn").href = T.contact; $(".lang").textContent = T.lang; $(".lang").setAttribute("aria-label", T.lang === "EN" ? "English" : "Lietuvių"); root.lang = lang; }
   for (const [g, [title, n, o]] of Object.entries(groups)) {
     const f = $(`[data-group=${g}]`); $("legend span", f).textContent = T[title]; $("legend b", f).textContent = T[n][o[pick[g]]];
     $$("input", f).forEach((i) => i.setAttribute("aria-label", T[n][o[i.value]]));
   }
   $("dl").innerHTML = T.specs.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join("");
-  relight();
   const now = $$("img.on", show).pop(); if (now) now.alt = names();
   $$(".labels span").forEach((s) => ($("b", s).textContent = T.parts[s.dataset.p]));
 }
@@ -82,38 +80,25 @@ const tone = () => {
   const y = scrollY; if (Math.abs(y - was) > 6) { top_.classList.toggle("away", y > was && y > innerHeight * 0.35); was = y; }
   const s = parts.find((p) => { const r = p.getBoundingClientRect(); return r.top <= 34 && r.bottom > 34; }); if (s) root.dataset.tone = s.dataset.tone; };
 addEventListener("scroll", tone, { passive: true }); tone();
-/* a link into the film goes to the place where its words stand */
+/* a link into the film goes to its moment, counted in screens */
 document.addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"]'); if (!a) return; e.preventDefault(); menu(false); free();
-  const n = $(a.getAttribute("href")), y = n.dataset.from ? (+n.dataset.from + 0.15) * innerHeight : n.id === "top" ? 0 : n.getBoundingClientRect().top + scrollY;
+  const n = $(a.getAttribute("href")), y = n.dataset.at ? n.dataset.at * innerHeight : n.id === "top" ? 0 : n.getBoundingClientRect().top + scrollY;
   scrollTo({ top: y, behavior: Math.abs(y - scrollY) > innerHeight * 3 ? "instant" : "smooth" });
 });
 
-/* ---- the words over the film ---- */
-const notes = $$(".note").map((n) => ({ n, a: +n.dataset.from, b: +n.dataset.to, k: n.dataset.shade ?? 1 }));
-/* the words stand still and light up one after another with the scroll, then go out the same way */
-const IN = 0.5, lit = (n) => { n.w = $$("h2,p", n.n).flatMap((e) => { const t = e.textContent; e.setAttribute("aria-label", t); e.innerHTML = t.split(" ").map((x) => `<span aria-hidden="true">${x}</span>`).join(" "); return [...e.children]; }); n.was = -1; };
-const lay = () => notes.forEach(({ n, a, b, hero }) => { if (hero) return; n.style.top = (a - IN) * innerHeight + "px"; n.style.height = `calc(${(b - a + IN + 0.36) * innerHeight}px + 100svh)`; });
-let w0 = innerWidth; lay(); addEventListener("resize", () => { if (innerWidth === w0 && "ontouchstart" in window) return; w0 = innerWidth; lay(); });
-/* the first words have the same shade behind them, on a phone */
-notes.push({ n: $(".hero"), a: 0, b: 0, k: 0, hero: 1 });
-relight = () => notes.forEach((n) => n.hero || lit(n));
+/* ---- the names of the parts over the film ---- */
 const shade = $(".shade"), box = $(".labels");
 const film = new Promise((r) => (window.__film ? r(window.__film) : addEventListener("film", (e) => r(e.detail), { once: true })));
 write();
 const [{ K }, lab] = await Promise.all([film, fetch("/3d/iris/labels.json").then((r) => r.json())]);
 const L = lab[K], spans = Object.entries(L.parts).map(([p, v]) => { const s = document.createElement("span"); s.className = v[0]; s.dataset.p = p; s.innerHTML = "<b></b>"; box.append(s); return { s, v }; });
 write();
-const words = $("[data-t=f4Title]"), n0 = L.ids[0], step = L.ids[1] - n0, cnt = L.ids.length;
+const n0 = L.ids[0], step = L.ids[1] - n0, cnt = L.ids.length;
 dispatchEvent(new CustomEvent("hud", { detail: (y, p, fit, turn, lens) => {
-  shade.style.opacity = Math.max(...notes.map(({ a, b, k }) => (K === "p" ? 1 : k) * ease(a - 0.42, a - 0.02, y) * (1 - ease(b + 0.05, b + 0.55, y)))).toFixed(3);
-  /* the words are gone before they reach the gold */
+  if (K === "p") shade.style.opacity = (1 - ease(0.05, 0.55, y)).toFixed(3);
+  /* the first words are gone before they reach the gold */
   if (K === "p") { const o = 1 - ease(0.02, 0.13, y); $(".hero").style.opacity = o.toFixed(3); $(".hero").style.visibility = o ? "" : "hidden"; }
-  for (const q of notes) if (!q.hero && q.w) {
-    const i = clamp((y - q.a + IN) / IN), o = clamp((y - q.b - 0.02) / 0.34), k = i * (1 - o) === 0 ? 0 : i - o; if (k === q.was) continue; q.was = k;
-    const m = q.w.length, soft = 0.4; q.w.forEach((e, j) => { const c = (j / m) * (1 - soft); e.style.opacity = (ease(c, c + soft, i) * (1 - ease(c, c + soft, o))).toFixed(3); });
-    q.n.style.visibility = k ? "" : "hidden";
-  }
   const on = (K === "p" ? ease(688, 704, p) : ease(668, 690, p)) * (1 - ease(748, 760, p)); box.style.opacity = on.toFixed(3); if (!on) return;
   const q = clamp((p - n0) / (step * (cnt - 1))) * (cnt - 1), i = Math.min(cnt - 2, Math.floor(q)), f = q - i, W = box.clientWidth, H = box.clientHeight;
   const X = (v) => ((v[1 + 2 * i] * (1 - f) + v[3 + 2 * i] * f - 0.5) / fit[0] + 0.5) * W, away = top_.classList.contains("away");
@@ -126,6 +111,6 @@ dispatchEvent(new CustomEvent("hud", { detail: (y, p, fit, turn, lens) => {
     const z = v[2 + 2 * i] * (1 - f) + v[4 + 2 * i] * f + dy, x = X(v) + (dx / fit[0]) * W, t = ((z - fit[3]) / fit[1] + 0.5) * H;
     if (K === "p" && v[0] === "r") s.style.setProperty("--len", Math.max(8, col - x).toFixed(1) + "px");
     s.style.transform = `translate(${x.toFixed(1)}px,${t.toFixed(1)}px)` + (v[0] === "l" ? " translateX(-100%)" : "");
-    s.style.opacity = x < 6 || x > W - 40 || t < (away ? (K === "p" ? 16 : 56) : K === "p" ? 70 : 118) || t > (K === "p" ? words.offsetTop - 34 : H * 0.97) ? 0 : 1;
+    s.style.opacity = x < 6 || x > W - 40 || t < (away ? (K === "p" ? 16 : 56) : K === "p" ? 70 : 118) || t > H * 0.97 ? 0 : 1;
   }
 } }));

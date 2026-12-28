@@ -5,15 +5,16 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const smooth = (a, b, x) => ((x = clamp((x - a) / (b - a))), x * x * (3 - 2 * x));
 const pad = (n) => String(n).padStart(4, "0");
 const A0 = 1000, Z0 = 2000;
+const PACE = 0.72;
 /* [screens scrolled, film frame]: slow where much happens. Frame ids count quarters, so extra frames fit in between */
-const MAP = [[0, 0], [0.9, 21], [1.7, 40], [2.4, 52], [3, 61], [3.8, 77], [4.7, 98], [5.2, 104], [5.5, 112], [6.2, 125], [6.9, 138], [7.6, 154], [8.2, 171], [9.1, 189], [9.7, 200], [10.6, 212], [11.2, 226], [11.8, 239]].map(([a, b]) => [a, b * 4]);
+const MAP = [[0, 0], [0.9, 21], [1.7, 40], [2.4, 52], [3, 61], [3.8, 77], [4.7, 98], [5.2, 104], [5.5, 112], [6.2, 125], [6.9, 138], [7.6, 154], [8.2, 171], [9.1, 189], [9.7, 200], [10.6, 212], [11.2, 226], [11.8, 239]].map(([a, b]) => [a * PACE, b * 4]);
 function curve(p) {
   const m = p.map((k, i) => {
     if (!i || i === p.length - 1) return 0;
     const a = (k[1] - p[i - 1][1]) / (k[0] - p[i - 1][0]), b = (p[i + 1][1] - k[1]) / (p[i + 1][0] - k[0]);
     return (2 * a * b) / (a + b);
   });
-  m[0] = 48;
+  m[0] = 48 / PACE;
   return (x) => {
     x = clamp(x, p[0][0], p[p.length - 1][0]);
     let i = 0;
@@ -121,8 +122,6 @@ function tick(t) {
     for (let k = 0; k < 11; k++) { need(film[i + k * dir + (dir < 0 ? 1 : 0)]); if (k < 3) need(film[i - k * dir]); }
   }
   if (Math.abs(p - pos) > 1e-4) dirty = true;
-  /* on a phone the open watch stands a little higher, clear of the words under it */
-  if (phone) fit[3] = 0.5 + Math.min((1 - fit[1]) / 2, 0.05) * (A < A0 ? smooth(620, 690, p) * (1 - smooth(752, 810, p)) : 0);
   /* depth and lens of this very moment: value scale, lens x, lens y, how far it may turn here */
   const dA = inA ? film[0] : inZ ? last : A, dB = inA || inZ || B === undefined ? dA : B, tA = L.t[dA], tB = L.t[dB], g = dA === dB ? 0 : f, mixT = (i) => tA[i] + (tB[i] - tA[i]) * g;
   const lens = [mixT(1), mixT(2), phone ? 1 : 0.5, 0], now = [turn[0] * mixT(3), turn[1] * mixT(3)];

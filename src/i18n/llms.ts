@@ -62,7 +62,7 @@ function caseList(locale: Locale): string {
 function worksList(locale: Locale): string {
   const w = works[locale];
   return [
-    `- ${w.name.replace(/\.$/, "")}: ${w.line} ${url(WORK_PATH, locale)}`,
+    `- ${w.name}: ${w.line} ${url(WORK_PATH, locale)}`,
     "",
     locale === "lt"
       ? "Šis 3D darbas yra pačios Evolvia koncepcija, ne kliento užsakymas."

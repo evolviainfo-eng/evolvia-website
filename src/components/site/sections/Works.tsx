@@ -14,9 +14,7 @@ export function Works({ locale = "lt", more = true }: { locale?: Locale; more?: 
       <div className="wrap">
         <header className={s.head}>
           <h2 id="darbai-h" className="t-h2" data-split>
-            {c.titleA}{" "}
-            <br />
-            <span className="dim">{c.titleB}</span>
+            {c.title}
           </h2>
         </header>
 

@@ -44,7 +44,7 @@ const body = (T, all) => {
 writeFileSync(
   join(here, "src/components/watch/iris.json"),
   JSON.stringify(
-    Object.fromEntries([["lt", "Visi darbai"], ["en", "All work"]].map(([l, all]) => [l, { description: copy[l].heroLine, body: body(copy[l], all) }])),
+    Object.fromEntries([["lt", "Visi darbai"], ["en", "All work"]].map(([l, all]) => [l, { description: copy[l].description, body: body(copy[l], all) }])),
     null,
     1,
   ) + "\n",
