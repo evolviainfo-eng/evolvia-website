@@ -39,7 +39,6 @@ export function Clients({ locale }: { locale: Locale }) {
             </>
           }
           b={c.titleB}
-          lead={c.lead}
         />
         <ul className={s.grid} data-cols={locale === "lt" ? 3 : 4}>
           {tiles.map((t, i) => {

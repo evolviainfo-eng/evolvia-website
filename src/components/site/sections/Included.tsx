@@ -12,7 +12,7 @@ import type { Locale } from "@/i18n/config";
    with the scroll, then one 2 x 2 bento that rises into view (data-scrub).
    Four cells, each one object: the page reflowing between screens, a
    phone, a search result, the launch checklist. Nothing else in a cell
-   but a title and one sentence. */
+   but a title. */
 
 const UI: Record<IncludedCopy["cells"][number]["key"], ReactNode> = {
   dizainas: <Reflow />,
@@ -27,8 +27,7 @@ export function Included({ locale = "lt" }: { locale?: Locale } = {}) {
     <section id="ieina" className={`sec ${s.root}`} data-tone="dark" aria-labelledby="ieina-h" data-live-root>
       <div className="wrap">
         <h2 id="ieina-h" className={`t-statement ${s.statement}`} data-words>
-          {c.lead}{" "}
-          <span className="dim">{c.rest}</span>
+          {c.lead}
         </h2>
 
         <Bento>
@@ -37,7 +36,6 @@ export function Included({ locale = "lt" }: { locale?: Locale } = {}) {
               <div className={s.ui}>{UI[cell.key]}</div>
               <div className={s.text}>
                 <h3 className={s.title}>{cell.title}</h3>
-                <p className={s.desc}>{cell.desc}</p>
               </div>
             </article>
           ))}

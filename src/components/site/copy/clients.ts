@@ -105,23 +105,20 @@ export function clientTiles(locale: Locale): readonly ClientTile[] {
 }
 
 /** The heading over that grid. */
-export const clientsCopy: Record<Locale, { titleA: string; titleB: string; lead: string; newWindow: string }> = {
+export const clientsCopy: Record<Locale, { titleA: string; titleB: string; newWindow: string }> = {
   lt: {
     titleA: "Klientų svetainės",
     titleB: "Lietuvoje ir\u00a0Britanijoje.",
-    lead: "Tikros įmonės, kiekvienos svetainė veikia jos pačios domene. Paspauskite ir apžiūrėkite.",
     newWindow: "(atsidaro naujame lange)",
   },
   en: {
     titleA: "More client websites",
     titleB: "in the UK and\u00a0Lithuania.",
-    lead: "Real companies, each with a website live on its own domain. Open any of them and look around.",
     newWindow: "(opens in a new window)",
   },
   us: {
     titleA: "More client websites",
     titleB: "in the UK and\u00a0Lithuania.",
-    lead: "Real companies, each with a website live on its own domain. Open any of them and look around.",
     newWindow: "(opens in a new window)",
   },
 };

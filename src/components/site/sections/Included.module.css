@@ -71,14 +71,6 @@
   letter-spacing: -0.014em;
   color: var(--fg);
 }
-.desc {
-  margin-top: 6px;
-  font-size: 15px;
-  line-height: 1.5;
-  letter-spacing: -0.006em;
-  color: var(--fg-2);
-  max-width: 38em;
-}
 
 /* Pointer light: a soft spotlight that follows the mouse inside the cell
    and the cell's top edge lighting up nearest the pointer. --mx / --my

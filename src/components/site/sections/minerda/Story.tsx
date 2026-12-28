@@ -17,8 +17,8 @@ export function Story({ locale }: { locale: Locale }) {
         <div className={s.side}>
           <div className={s.caps} data-stagger="0.08">
             {c.captions.map((cap) => (
-              <p key={cap.a} className={s.cap} data-in="">
-                {cap.a} <span className="dim">{cap.b}</span>
+              <p key={cap} className={s.cap} data-in="">
+                {cap}
               </p>
             ))}
           </div>

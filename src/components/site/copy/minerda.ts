@@ -8,7 +8,7 @@ type MinerdaCopy = {
   titleA: string;
   titleB: string;
   lead: string;
-  captions: ReadonlyArray<{ a: string; b: string }>;
+  captions: readonly string[];
   altDesktop: string;
   altPhone: string;
   client: string;
@@ -21,12 +21,12 @@ type MinerdaCopy = {
 const lt: MinerdaCopy = {
   titleA: "Minerda.",
   titleB: "Nuo nulio iki\u00a0paieškos.",
-  lead: "Kėbulo studija Kaune, kuri neturėjo svetainės. Dabar yra randama Google ir priima užklausas per savo svetainę, veikiančią jos pačios serveryje.",
+  lead: "Kėbulo studija Kaune. Svetainės iki tol neturėjo.",
   captions: [
-    { a: "Svetainė nuo nulio.", b: "Struktūra, tekstai, nuotraukų paruošimas ir kodas, be šablono." },
-    { a: "Darbas kalba pats.", b: "Prieš ir po palyginimai iš tikrų jų darbų." },
-    { a: "Randama Google.", b: "Keturi straipsniai paieškai, DUK puslapis, Search Console prijungta, puslapiai suindeksuoti." },
-    { a: "Veikia kliento serveryje.", b: "Su galiojančiu SSL ir užklausų forma į įmonės el. paštą." },
+    "Struktūra, tekstai, nuotraukos ir kodas",
+    "Prieš ir po iš jų pačių darbų",
+    "Keturi straipsniai Google paieškai",
+    "Veikia kliento serveryje",
   ],
   altDesktop: "minerda.lt kompiuteryje: įlenkimų šalinimas be dažymo Kaune",
   altPhone: "minerda.lt telefone",
@@ -39,12 +39,12 @@ const lt: MinerdaCopy = {
 const en: MinerdaCopy = {
   titleA: "Minerda.",
   titleB: "From nothing to\u00a0search.",
-  lead: "A paintless dent repair studio that had no website. Now it is found on Google and takes enquiries through a website of its own, running on its own server.",
+  lead: "A paintless dent repair studio that had no website.",
   captions: [
-    { a: "A website from scratch.", b: "Structure, copy, photo preparation and code, no template." },
-    { a: "The work speaks for itself.", b: "Before and after comparisons from their real jobs." },
-    { a: "Found on Google.", b: "Four articles for search, an FAQ page, Search Console connected, pages indexed." },
-    { a: "Runs on the client's server.", b: "With valid SSL and an enquiry form that lands in the company inbox." },
+    "Structure, copy, photos and code",
+    "Before and after from their own jobs",
+    "Four articles for Google",
+    "Runs on the client's own server",
   ],
   altDesktop: "minerda.lt on a computer: paintless dent repair",
   altPhone: "minerda.lt on a phone",
@@ -57,12 +57,12 @@ const en: MinerdaCopy = {
 const us: MinerdaCopy = {
   titleA: "Minerda.",
   titleB: "From nothing to\u00a0search.",
-  lead: "A paintless dent repair studio that had no website. Now it is found on Google and takes inquiries through a website of its own, running on its own server.",
+  lead: "A paintless dent repair studio that had no website.",
   captions: [
-    { a: "A website from scratch.", b: "Structure, copy, photo preparation and code, no template." },
-    { a: "The work speaks for itself.", b: "Before and after comparisons from their real jobs." },
-    { a: "Found on Google.", b: "Four articles for search, an FAQ page, Search Console connected, pages indexed." },
-    { a: "Runs on the client's server.", b: "With valid SSL and an inquiry form that lands in the company inbox." },
+    "Structure, copy, photos and code",
+    "Before and after from their own jobs",
+    "Four articles for Google",
+    "Runs on the client's own server",
   ],
   altDesktop: "minerda.lt on a computer: paintless dent repair",
   altPhone: "minerda.lt on a phone",

@@ -51,7 +51,7 @@ export type UkCase = {
   summary: string;
   /** Four captions beside the devices on the home page (the two home
    *  cases only). */
-  captions?: ReadonlyArray<{ a: string; b: string }>;
+  captions?: readonly string[];
   /** Four short facts under the case on /darbai (the cases shown as a
    *  full band there). */
   facts?: ReadonlyArray<{ a: string; b: string }>;
@@ -91,10 +91,10 @@ export const ukCases: readonly UkCase[] = [
     summary:
       "A Billericay company that designs, supplies and installs bathrooms. A dark, gold-edged website with a page for each finished project and before and after sliders from their own photos.",
     captions: [
-      { a: "A page for every project.", b: "Eight finished projects, each on its own page named after the town, from Canvey Island to Hatfield Peverel." },
-      { a: "Before and after, from the same spot.", b: "Four sliders built from the company's own Instagram photos." },
-      { a: "The colours of the logo.", b: "Charcoal, warm stone and the gold of the Gilt Edged mark." },
-      { a: "A quote form that takes photos.", b: "Customers describe the room, choose a start and attach photos of it." },
+      "Eight finished projects, a page each",
+      "Four before and after sliders",
+      "Colours from the company's logo",
+      "Quote form that takes photos",
     ],
     facts: [
       { a: "Eight project pages.", b: "Each one named after its town." },
@@ -177,10 +177,10 @@ export const ukCases: readonly UkCase[] = [
     summary:
       "Andy Foster, a fully qualified bricklayer who lays the bricks himself. A bright, plain website: his finished work full screen, before and after from his own phone, and every recent job on a page of its own.",
     captions: [
-      { a: "Before and after, from his own phone.", b: "Drag the line: two windows in a stone wall become one wide sliding door." },
-      { a: "Seven recent jobs, each with a page.", b: "From a garage extension in Lobden to a retaining wall in Syke, built to an engineer's drawing." },
-      { a: "How a job runs, in customers' words.", b: "Every step quoted from a recommendation on his Facebook page." },
-      { a: "A quote form that takes photos.", b: "Up to six photos of the space, so Andy can price the job before he comes out." },
+      "Before and after from his own phone",
+      "Seven recent jobs, a page each",
+      "Customers' own words from Facebook",
+      "Quote form that takes photos",
     ],
     facts: [
       { a: "Three before and after pairs.", b: "From Andy's own phone, drag to compare." },
@@ -259,7 +259,7 @@ export const ukCases: readonly UkCase[] = [
 export const ukCasesCopy = {
   titleA: "Client work.",
   titleB: "Websites UK trades already use.",
-  lead: "A bathroom company in Essex and a bricklayer in Whitworth. Each website is live on the company's own .co.uk domain and built from its own photographs, reviews and words.",
+  lead: "A bathroom company in Essex and a bricklayer in Whitworth.",
   caseLink: "The full case",
   openPrefix: "Open",
   newWindow: "(opens in a new window)",
@@ -296,10 +296,10 @@ export const ukCasesUs: readonly UkCase[] = [
     summary:
       "A company in Billericay, Essex, England, that designs, supplies and installs bathrooms. A dark, gold-edged website with a page for each finished project and before and after sliders from their own photos.",
     captions: [
-      { a: "A page for every project.", b: "Eight finished projects, each on its own page named after the town, from Canvey Island to Hatfield Peverel." },
-      { a: "Before and after, from the same spot.", b: "Four sliders built from the company's own Instagram photos." },
-      { a: "The colors of the logo.", b: "Charcoal, warm stone and the gold of the Gilt Edged mark." },
-      { a: "An estimate form that takes photos.", b: "Customers describe the room, choose a start and attach photos of it." },
+      "Eight finished projects, a page each",
+      "Four before and after sliders",
+      "Colors from the company's logo",
+      "Estimate form that takes photos",
     ],
     facts: [
       { a: "Eight project pages.", b: "Each one named after its town." },
@@ -350,10 +350,10 @@ export const ukCasesUs: readonly UkCase[] = [
     summary:
       "Andy Foster, a fully qualified bricklayer in Whitworth, England, who lays the bricks himself. A bright, plain website: his finished work full screen, before and after from his own phone, and every recent job on a page of its own.",
     captions: [
-      { a: "Before and after, from his own phone.", b: "Drag the line: two windows in a stone wall become one wide sliding door." },
-      { a: "Seven recent jobs, each with a page.", b: "From a garage extension in Lobden to a retaining wall in Syke, built to an engineer's drawing." },
-      { a: "How a job runs, in customers' words.", b: "Every step taken word for word from a recommendation on his Facebook page." },
-      { a: "An estimate form that takes photos.", b: "Up to six photos of the space, so Andy can price the job before he comes out." },
+      "Before and after from his own phone",
+      "Seven recent jobs, a page each",
+      "Customers' own words from Facebook",
+      "Estimate form that takes photos",
     ],
     facts: [
       { a: "Three before and after pairs.", b: "From Andy's own phone, drag to compare." },
@@ -404,7 +404,7 @@ export const ukCasesUs: readonly UkCase[] = [
 export const ukCasesCopyUs: UkCasesCopy = {
   titleA: "Client work.",
   titleB: "Websites contractors in England already use.",
-  lead: "A bathroom company in Essex and a bricklayer in Whitworth, both in England. Each website is live on the company's own domain and built from its own photographs, reviews and words.",
+  lead: "A bathroom company in Essex and a bricklayer in Whitworth, both in England.",
   caseLink: "The full case",
   openPrefix: "Open",
   newWindow: "(opens in a new window)",

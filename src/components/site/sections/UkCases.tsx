@@ -67,8 +67,8 @@ function CaseStory({ k, mirror }: { k: UkCase; mirror: boolean }) {
         <div className={s.side}>
           <div className={s.caps} data-stagger="0.08">
             {(k.captions ?? []).map((cap) => (
-              <p key={cap.a} className={s.cap} data-in="">
-                {cap.a} <span className="dim">{cap.b}</span>
+              <p key={cap} className={s.cap} data-in="">
+                {cap}
               </p>
             ))}
           </div>

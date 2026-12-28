@@ -19,11 +19,10 @@ const LT = pricesFor.lt;
 const EN = pricesFor.en;
 const US = pricesFor.us;
 
-type Cell = { key: "dizainas" | "telefonas" | "paieska" | "paleidimas"; title: string; desc: string };
+type Cell = { key: "dizainas" | "telefonas" | "paieska" | "paleidimas"; title: string };
 
 export type IncludedCopy = {
   lead: string;
-  rest: string;
   cells: readonly [Cell, Cell, Cell, Cell];
   /** The phone cell: a client's real phone page. */
   phone: { name: string; shot: Shot };
@@ -35,15 +34,13 @@ export type IncludedCopy = {
 
 const lt: IncludedCopy = {
   lead: `Viena svetainė už ${eur(LT.site)}, mokama vieną kartą.`,
-  rest: "Dizainas ir programavimas, tekstai ir nuotraukos, domenas ir paleidimas, Google paieška, talpinimas ir atnaujinimai pirmus metus.",
   cells: [
-    { key: "dizainas", title: "Individualus dizainas ir programavimas", desc: "Kiekviena svetainė kuriama nuo nulio, ne iš šablono." },
-    { key: "telefonas", title: "Telefonui ir planšetei", desc: "Tas pats turinys, sudėliotas kiekvienam ekranui." },
-    { key: "paieska", title: "Google paieškai", desc: "Pavadinimai, aprašymai ir struktūriniai duomenys kiekviename puslapyje." },
+    { key: "dizainas", title: "Individualus dizainas ir programavimas" },
+    { key: "telefonas", title: "Telefonui ir planšetei" },
+    { key: "paieska", title: "Google paieškai" },
     {
       key: "paleidimas",
       title: "Paleidimas jūsų domene",
-      desc: `Domenas, SSL ir Google Search Console prijungiami prieš atiduodant. Vėliau ${eur(LT.renewalPerYear)} per metus, failai lieka jūsų.`,
     },
   ],
   phone: { name: TSP.name, shot: TSP.phone },
@@ -67,15 +64,13 @@ const lt: IncludedCopy = {
 
 const en: IncludedCopy = {
   lead: `One website for ${gbp(EN.site)}, paid once.`,
-  rest: "Design and code, copy and photos, domain and launch, Google search, plus hosting and updates for the first year.",
   cells: [
-    { key: "dizainas", title: "Designed and coded by hand", desc: "Every website is built from scratch, never from a template." },
-    { key: "telefonas", title: "Made for phone and tablet", desc: "The same content, laid out for every screen." },
-    { key: "paieska", title: "Ready for Google search", desc: "Titles, descriptions and structured data on every page." },
+    { key: "dizainas", title: "Designed and coded by hand" },
+    { key: "telefonas", title: "Made for phone and tablet" },
+    { key: "paieska", title: "Ready for Google search" },
     {
       key: "paleidimas",
       title: "Launched on your domain",
-      desc: `Domain, SSL and Google Search Console are connected before handover. After that ${gbp(EN.renewalPerYear)} a year, and the files stay yours.`,
     },
   ],
   phone: { name: FEV.name, shot: FEV.phone },
@@ -99,15 +94,13 @@ const en: IncludedCopy = {
 
 const us: IncludedCopy = {
   lead: `One website for ${usd(US.site)}, paid once.`,
-  rest: "Design and code, copy and photos, domain and launch, Google search, plus hosting and updates for the first year.",
   cells: [
-    { key: "dizainas", title: "Designed and coded by hand", desc: "Every website is built from scratch, never from a template." },
-    { key: "telefonas", title: "Made for phone and tablet", desc: "The same content, laid out for every screen." },
-    { key: "paieska", title: "Ready for Google search", desc: "Titles, descriptions and structured data on every page." },
+    { key: "dizainas", title: "Designed and coded by hand" },
+    { key: "telefonas", title: "Made for phone and tablet" },
+    { key: "paieska", title: "Ready for Google search" },
     {
       key: "paleidimas",
       title: "Launched on your domain",
-      desc: `Domain, SSL and Google Search Console are connected before handover. After that ${usd(US.renewalPerYear)} a year, and the files stay yours.`,
     },
   ],
   phone: { name: FEV.name, shot: FEV.phone },

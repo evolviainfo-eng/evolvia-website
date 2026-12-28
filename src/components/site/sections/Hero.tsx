@@ -5,8 +5,7 @@ import { EnquiryLink } from "../Chrome";
 import { hero } from "../copy/hero";
 import { isEnglish, type Locale } from "@/i18n/config";
 
-/** First fold: a centred two-tone headline, one lead, two buttons, a
- *  one-line caption that says what the window below is, and the
+/** First fold: a centred two-tone headline, one lead, two buttons and the
  *  "path to a website" window on a flat slab. The window plays the four
  *  real steps of working with Evolvia, one step per view, and settles flat
  *  with the first 360 px of scroll. Nothing above the headline. */
@@ -30,9 +29,6 @@ export function Hero({ locale = "lt" }: { locale?: Locale } = {}) {
             {c.works}
           </a>
         </div>
-        <p className={s.note} data-hi="1.2">
-          {c.note}
-        </p>
       </div>
 
       <div className={s.stage} data-hi="1.28" data-hi-kind="stage">

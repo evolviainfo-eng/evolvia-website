@@ -17,7 +17,6 @@ export type HeroCopy = {
   h1b: string;
   sub: string;
   works: string;
-  note: string;
   sr: string;
   win: {
     address: string;
@@ -61,7 +60,6 @@ const lt: HeroCopy = {
   h1b: "Pamatote gyvai. Tik tada mokate.",
   sub: `Dizainas, tekstai, programavimas ir paleidimas Lietuvos verslui. ${eur(LT.site)}, mokama vieną kartą.`,
   works: "Pamatyti darbus",
-  note: "Taip atrodo kelias iki jūsų svetainės, nuo laiško iki paleidimo.",
   sr: `Kaip vyksta darbas: pirma užklausa el. paštu, tada gyvas eskizas, kurį patvirtinate, tada apmokėjimas ir paleidimas jūsų domene, tada priežiūra. Svetainė kainuoja ${eur(LT.site)} vieną kartą, nuo antrų metų ${eur(LT.renewalPerYear)} per metus, failai lieka jūsų.`,
   win: {
     address: "jūsų-domenas.lt",
@@ -119,7 +117,6 @@ const en: HeroCopy = {
   h1b: "See\u00a0yours\u00a0live. Only\u00a0then\u00a0do\u00a0you\u00a0pay.",
   sub: `Built from your own photos, reviews and words: design, copy and launch on your own domain, with the first year of hosting. ${gbp(EN.site)},\u00a0paid\u00a0once.`,
   works: "See the work",
-  note: "This is the path to your website, from the first email to launch.",
   sr: `How it works: first an enquiry by email, then a live draft that you approve, then payment and launch on your domain, then maintenance. A website costs ${gbp(EN.site)} once, then ${gbp(EN.renewalPerYear)} a year from the second year, and the files stay yours.`,
   win: {
     address: "your-business.co.uk",
@@ -177,7 +174,6 @@ const us: HeroCopy = {
   h1b: "See\u00a0yours\u00a0live. Only\u00a0then\u00a0do\u00a0you\u00a0pay.",
   sub: `Built from your own photos, reviews and words: design, copy and launch on your own domain, with the first year of hosting. ${usd(US.site)},\u00a0paid\u00a0once.`,
   works: "See the work",
-  note: "This is the path to your website, from the first email to launch.",
   sr: `How it works: first an inquiry by email, then a live draft that you approve, then payment by card and launch on your domain, then maintenance. A website costs ${usd(US.site)} once, then ${usd(US.renewalPerYear)} a year from the second year, and the files stay yours.`,
   win: {
     address: "your-business.com",
