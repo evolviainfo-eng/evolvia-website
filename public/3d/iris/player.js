@@ -85,7 +85,7 @@ addEventListener("touchmove", (e) => { mx = clamp((e.touches[0].clientX / innerW
 const YAW = 0.075, PITCH = 0.05, PUSH = 0.045;
 const frameAt = curve(MAP), END = MAP[MAP.length - 1][0];
 dispatchEvent(new CustomEvent('film', { detail: (window.__film = { K, END }) }));
-let prev = 0, born = 0, rest = 0, moved = 0, top = -1;
+let shut = 0, prev = 0, born = 0, rest = 0, moved = 0, top = -1;
 function tick(t) {
   requestAnimationFrame(tick);
   if (scrollY > (END + 1.1) * vh) { prev = t; return; }
@@ -124,6 +124,9 @@ function tick(t) {
     for (let k = 0; k < 11; k++) { need(film[i + k * dir + (dir < 0 ? 1 : 0)]); if (k < 3) need(film[i - k * dir]); }
   }
   if (Math.abs(p - pos) > 1e-4) dirty = true;
+  /* how much of the way to the next frame passes while the shutter is open (half of 1/60 s) */
+  const gap = B === undefined || inA || inZ || pos >= A0 ? 0 : B - A, pace = gap && dt ? Math.min(1.5, (0.5 * Math.abs(p - pos)) / dt / gap) : 0;
+  shut += (pace - shut) * (1 - Math.pow(0.6, dt)); if (shut > 0.02) dirty = true; else shut = 0;
   /* depth and lens of this very moment: value scale, lens x, lens y, how far it may turn here */
   const dA = inA ? film[0] : inZ ? last : A, dB = inA || inZ || B === undefined ? dA : B, tA = L.t[dA], tB = L.t[dB], g = dA === dB ? 0 : f, mixT = (i) => tA[i] + (tB[i] - tA[i]) * g;
   const lens = [mixT(1), mixT(2), phone ? 1 : 0.5, 0], now = [turn[0] * mixT(3), turn[1] * mixT(3)];
@@ -136,14 +139,15 @@ function tick(t) {
     if (best === null) return; A = best; f = 0; dirty = true;
   }
   G.frame(0, A, bitmaps.get(A));
-  if (f) {
+  const blur = still || B === undefined || !bitmaps.has(B) ? 0 : shut;
+  if (f || (blur && flows.has(A))) {
     G.frame(1, B, bitmaps.get(B));
     if (A < A0 && flows.has(A)) { if (G.flowOf !== A) { G.upload("flow", flows.get(A)); G.flowOf = A; } s = flowScale[A][1]; }
     else if (A < A0) f = Math.round(f);
   }
   const uA = A < A0 ? A : dA, uB = A < A0 && f ? B : uA, ok = depths.has(uA) && depths.has(uB);
   if (ok) { G.frame(4, uA, depths.get(uA)); G.frame(5, uB, depths.get(uB)); }
-  G.draw({ mv: A < A0 ? [f, s, aspect] : [f, 0, aspect], fit, hiA: 0, turn: ok ? [...now, L.t[uA][0], L.t[uB][0]] : [0, 0, 0, 0], lens });
+  G.draw({ blur, mv: A < A0 ? [f, s, aspect] : [f, 0, aspect], fit, hiA: 0, turn: ok ? [...now, L.t[uA][0], L.t[uB][0]] : [0, 0, 0, 0], lens });
 }
 size();
 document.querySelector("#track").style.height = `calc(${END * 100}vh + 100svh)`;

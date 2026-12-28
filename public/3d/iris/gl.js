@@ -7,7 +7,7 @@ in vec2 p;out vec2 s;void main(){s=p*.5+.5;gl_Position=vec4(p,0,1);}`;
 
 const FRAG = `#version 300 es
 precision highp float;in vec2 s;out vec4 o;
-uniform sampler2D film,filmB,flow,hi,deA,deB;uniform vec3 mv;uniform vec4 fit,turn,lens;uniform float hiA;
+uniform sampler2D film,filmB,flow,hi,deA,deB;uniform vec3 mv;uniform vec4 fit,turn,lens;uniform float hiA,blur;
 float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
 /* where a point of the picture goes when the visitor turns the watch: known from its depth. turn = yaw, pitch, depth scale of A and B */
 vec2 go(vec2 u){vec2 f=mv.y>0.?(texture(flow,u).rg*255.-128.)/127.*mv.y:vec2(0);
@@ -22,6 +22,10 @@ void main(){
  if(mv.y>0.){vec3 m=texture(flow,u).rgb*255.-128.;fl=m.rg/127.*mv.y;float o=clamp(m.b/100.,-1.,1.),q=mv.x*mv.x,r=1.-mv.x;r*=r;
   w+=max(-o,0.)*(q*q*mv.x-mv.x)+max(o,0.)*(1.-r*r*(1.-mv.x)-mv.x);}
  vec3 c=texture(film,u-mv.x*fl).rgb;if(mv.x>0.)c=mix(c,texture(filmB,u+(1.-mv.x)*fl).rgb,w);
+ /* an open shutter: what moves fast is drawn out along its way, as a film camera would see it */
+ if(blur>0.&&dot(fl,fl)*blur*blur>1e-6){float j=(h(gl_FragCoord.xy+7.)-.5)/6.;vec3 q=vec3(0);
+  for(int i=0;i<6;i++){vec2 d=((float(i)+.5)/6.-.5+j)*blur*fl;vec3 a=texture(film,u-mv.x*fl+d).rgb;if(mv.x>0.)a=mix(a,texture(filmB,u+(1.-mv.x)*fl+d).rgb,w);q+=a*a;}
+  c=sqrt(q/6.);}
  if(hiA>0.)c=mix(c,texture(hi,u).rgb,hiA);
  /* a trace of grain keeps the soft gradients of the set from banding */
  c+=(h(gl_FragCoord.xy)-.5)*.012;o=vec4(c,1);}`;
@@ -67,7 +71,7 @@ export function createGL(canvas) {
     g.uniform1i(loc(n), i);
   });
   const u = {};
-  ["mv", "fit", "hiA", "turn", "lens"].forEach((n) => (u[n] = loc(n)));
+  ["mv", "fit", "hiA", "turn", "lens", "blur"].forEach((n) => (u[n] = loc(n)));
 
   /* a few film frames stay on the graphics card; the least recently drawn one makes room */
   const slots = [...Array(7)].map(() => {
