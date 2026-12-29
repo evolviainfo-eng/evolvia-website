@@ -63,7 +63,7 @@ function need(n) {
   busy.add(n);
   open(n).then(() => {
     busy.delete(n); dirty = true;
-    if (bitmaps.size > (phone ? 22 : 30)) {
+    if (bitmaps.size > (phone ? 15 : 17)) {
       const far = [...bitmaps.keys()].reduce((a, q) => (away(q) > away(a) ? q : a));
       for (const m of [bitmaps, flows, depths]) { m.get(far)?.close(); m.delete(far); }
     }
@@ -120,7 +120,7 @@ function tick(t) {
     const i = at(p + 1e-6), dir = p >= pos || pos >= A0 ? 1 : -1; A = film[i]; B = film[i + 1]; f = B === undefined ? 0 : clamp((p - A) / (B - A));
     /* a picture made up between two frames tears at the rims when the parts move fast: there only real frames are shown */
     if (f && !flowScale[A]) { f = Math.round(f); p = f ? B : A; }
-    for (let k = 0; k < 11; k++) { need(film[i + k * dir + (dir < 0 ? 1 : 0)]); if (k < 3) need(film[i - k * dir]); }
+    for (let k = 0; k < 8; k++) { need(film[i + k * dir + (dir < 0 ? 1 : 0)]); if (k < 3) need(film[i - k * dir]); }
   }
   if (Math.abs(p - pos) > 1e-4) dirty = true;
   /* how much of the way to the next frame passes while the shutter is open (half of 1/60 s) */
