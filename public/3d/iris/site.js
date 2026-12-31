@@ -4,14 +4,14 @@ const root = document.documentElement, clamp = (x) => Math.min(1, Math.max(0, x)
 
 /* ---- the three choices ---- */
 const groups = {
-  dial: ["confDial", "dialNames", { green: "emerald", blue: "blue", silver: "silver" }],
-  case: ["confCase", "caseNames", { gold: "gold", steel: "steel" }],
-  strap: ["confStrap", "strapNames", { green: "green", black: "black", brown: "brown" }],
+  dial: ["confDial", "dialNames", { black: "black", blue: "blue", silver: "silver" }],
+  case: ["confCase", "caseNames", { steel: "steel", gold: "gold" }],
+  strap: ["confStrap", "strapNames", { black: "black", brown: "brown" }],
 };
-const pick = { dial: "green", case: "gold", strap: "green" }, show = $(".show");
+const pick = { dial: "black", case: "steel", strap: "black" }, show = $(".show");
 for (const [g, [, , o]] of Object.entries(groups))
   $(`[data-group=${g}]`).innerHTML = `<legend><span></span><b></b></legend><div class="sw">${Object.keys(o).map((k) => `<label><input type="radio" name="${g}" value="${k}"${pick[g] === k ? " checked" : ""}><img src="/3d/iris/ph/s_${g}_${k}.webp" width="124" height="124" alt=""></label>`).join("")}</div>`;
-const src = () => `/3d/iris/ph/n_${pick.dial}_${pick.case}_${pick.strap}.webp`, tint = { green: "#e2ebe4", blue: "#e2e8ee", silver: "#e9eae6" };
+const src = () => `/3d/iris/ph/n_${pick.dial}_${pick.case}_${pick.strap}.webp`, tint = { black: "#e4e5e7", blue: "#e2e8ee", silver: "#e9eae6" };
 let wanted = "";
 async function dress() {
   const s = (wanted = src());

@@ -15,6 +15,10 @@ vec2 go(vec2 u){vec2 f=mv.y>0.?(texture(flow,u).rg*255.-128.)/127.*mv.y:vec2(0);
  vec2 n=vec2(u.x*2.-1.,1.-u.y*2.),q=n/lens.xy;
  /* calmer towards the edge of the picture: there is nothing rendered beyond it */
  vec2 e=mix(vec2(lens.z),vec2(1),smoothstep(vec2(0),vec2(.36),min(u,1.-u)));return (r*turn.xy+q*dot(q,turn.xy))*lens.xy*vec2(.5,-.5)*e.x*e.y;}
+/* the black and silver look: green turns black, gold turns silver, the blue spiral and the rubies stay (film/tone.py does the same to the photographs) */
+vec3 tone(vec3 c){float m=max(c.r,max(c.g,c.b))+.004,k=clamp((c.g-max(c.r,c.b*.9))/(c.g+.02)*3.2,0.,1.),
+ n=min(1.,mix(dot(c,vec3(.3,.59,.11))*1.1,dot(c,vec3(.45,.35,.2))*.62,k)),
+ e=max(smoothstep(.12,.4,(c.b-max(c.r,c.g))/m),smoothstep(.25,.5,(c.r-c.g)/m)*smoothstep(-.1,.02,(c.b-c.g)/m));return mix(min(vec3(1),n*vec3(.985,.995,1.02)),c,e);}
 void main(){
  vec2 u=(vec2(s.x,1.-s.y)-.5)*fit.xy+fit.zw,fl=vec2(0);float w=mv.x;
  if(dot(turn.xy,turn.xy)>1e-9){vec2 t=u;for(int i=0;i<3;i++)u=t-go(u);}
@@ -28,7 +32,7 @@ void main(){
   c=sqrt(q/6.);}
  if(hiA>0.)c=mix(c,texture(hi,u).rgb,hiA);
  /* a trace of grain keeps the soft gradients of the set from banding */
- c+=(h(gl_FragCoord.xy)-.5)*.012;o=vec4(c,1);}`;
+ c=tone(c)+(h(gl_FragCoord.xy)-.5)*.012;o=vec4(c,1);}`;
 
 export function createGL(canvas) {
   const g = canvas.getContext("webgl2", { alpha: false, antialias: false, powerPreference: "high-performance" });

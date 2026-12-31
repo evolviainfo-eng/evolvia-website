@@ -25,7 +25,7 @@ export function irisMetadata(locale: Locale): Metadata {
   };
 }
 
-export const irisViewport: Viewport = { themeColor: "#000f0b", width: "device-width", initialScale: 1, viewportFit: "cover" };
+export const irisViewport: Viewport = { themeColor: "#050505", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export function IrisShell({ locale, children }: { locale: Locale; children: ReactNode }) {
   return (

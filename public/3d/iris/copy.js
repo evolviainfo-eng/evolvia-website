@@ -19,7 +19,7 @@ export default {
   "confCase": "Korpusas",
   "confStrap": "Dirželis",
   "dialNames": {
-   "emerald": "Smaragdo spalvos",
+   "black": "Juodas",
    "blue": "Mėlynas",
    "silver": "Sidabrinis"
   },
@@ -28,14 +28,13 @@ export default {
    "steel": "Plienas"
   },
   "strapNames": {
-   "green": "Žalias",
    "black": "Juodas",
    "brown": "Rudas"
   },
   "specs": [
    [
     "Korpusas",
-    "38 mm, geltonasis auksas arba plienas"
+    "38 mm, plienas arba geltonasis auksas"
    ],
    [
     "Storis",
@@ -43,7 +42,7 @@ export default {
    ],
    [
     "Ciferblatas",
-    "Smaragdo spalvos, mėlynas arba sidabrinis"
+    "Juodas, mėlynas arba sidabrinis"
    ],
    [
     "Mechanizmas",
@@ -51,11 +50,11 @@ export default {
    ],
    [
     "Karūnėlė",
-    "Smaragdo kabošonas"
+    "Juodo onikso kabošonas"
    ],
    [
     "Dirželis",
-    "Aligatoriaus oda, žalia, juoda arba ruda"
+    "Aligatoriaus oda, juoda arba ruda"
    ]
   ],
   "dimWidth": "38 mm",
@@ -66,7 +65,7 @@ export default {
   "endButton": "Parašyti",
   "footer": "Iris. Puslapį sukūrė „Evolvia“.",
   "name": "Iris",
-  "canvas": "Auksinis laikrodis smaragdiniu ciferblatu. Slenkant puslapį jis atsiveria, išsiskleidžia į dalis ir vėl susirenka.",
+  "canvas": "Sidabro spalvos laikrodis juodu ciferblatu. Slenkant puslapį jis atsiveria, išsiskleidžia į dalis ir vėl susirenka.",
   "menu": "Meniu",
   "lang": "EN",
   "contact": "https://www.evolvia.lt/kontaktai",
@@ -100,7 +99,7 @@ export default {
   "confCase": "Case",
   "confStrap": "Strap",
   "dialNames": {
-   "emerald": "Emerald",
+   "black": "Black",
    "blue": "Blue",
    "silver": "Silver"
   },
@@ -109,14 +108,13 @@ export default {
    "steel": "Steel"
   },
   "strapNames": {
-   "green": "Green",
    "black": "Black",
    "brown": "Brown"
   },
   "specs": [
    [
     "Case",
-    "38 mm, yellow gold or steel"
+    "38 mm, steel or yellow gold"
    ],
    [
     "Thickness",
@@ -124,7 +122,7 @@ export default {
    ],
    [
     "Dial",
-    "Emerald, blue or silver"
+    "Black, blue or silver"
    ],
    [
     "Movement",
@@ -132,11 +130,11 @@ export default {
    ],
    [
     "Crown",
-    "Emerald cabochon"
+    "Black onyx cabochon"
    ],
    [
     "Strap",
-    "Alligator, green, black or brown"
+    "Alligator, black or brown"
    ]
   ],
   "dimWidth": "38 mm",
@@ -147,7 +145,7 @@ export default {
   "endButton": "Contact",
   "footer": "Iris. Page by Evolvia.",
   "name": "Iris",
-  "canvas": "A gold watch with an emerald dial. As you scroll it opens, comes apart and closes again.",
+  "canvas": "A silver-coloured watch with a black dial. As you scroll it opens, comes apart and closes again.",
   "menu": "Menu",
   "lang": "LT",
   "contact": "https://evolviaweb.com/contact",
