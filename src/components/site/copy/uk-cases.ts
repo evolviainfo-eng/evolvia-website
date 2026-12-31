@@ -20,8 +20,7 @@ import { ltCases, moreCasesEn, moreCasesUs } from "./more-cases";
    Screenshots: public/site/cases/, captured from the live sites at
    1440x900 DPR 2 and 390x844 DPR 3, true downscale, no upscaling.
 
-   The US site has no American clients yet, so it shows the same two
-   projects (ukCasesUs, ukCasesCopyUs below): the same facts, in American
+   The US site leads with the same two projects (ukCasesUs, ukCasesCopyUs below): the same facts, in American
    spelling, with each place marked as England. The clients' own words (the
    search titles and descriptions) and the screenshots are shared, not
    retyped. ukCasesFor(locale) and ukCasesCopyFor(locale) pick the set. */

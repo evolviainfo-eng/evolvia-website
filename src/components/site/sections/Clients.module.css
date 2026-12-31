@@ -22,6 +22,12 @@
   min-width: 0;
 }
 
+@media (min-width: 720px) {
+  .big {
+    grid-column: span 2;
+  }
+}
+
 .tile {
   display: block;
   color: inherit;
@@ -119,6 +125,15 @@
   }
   .shot img {
     object-position: 50% var(--crop, 0);
+  }
+}
+@media (min-width: 720px) and (max-width: 1023px) {
+  .big .shot {
+    aspect-ratio: 1680 / 1015;
+    background-position: 50% 0;
+  }
+  .big .shot img {
+    object-position: 50% 0;
   }
 }
 

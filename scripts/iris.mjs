@@ -21,7 +21,8 @@ const at = (s) => s.replaceAll("page/", "/3d/iris/");
 mkdirSync(to, { recursive: true });
 for (const f of ["site.js", "player.js", "gl.js"]) writeFileSync(join(to, f), at(readFileSync(join(from, "page", f), "utf8")));
 for (const f of ["site.css", "copy.js", "labels.json", "logo.svg", "switzer.woff2"]) cpSync(join(from, "page", f), join(to, f));
-for (const d of ["ph", "m2"]) {
+rmSync(join(to, "m2"), { recursive: true, force: true });
+for (const d of ["ph", "m3"]) {
   rmSync(join(to, d), { recursive: true, force: true });
   cpSync(join(from, "page", d), join(to, d), { recursive: true });
 }

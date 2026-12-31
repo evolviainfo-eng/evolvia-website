@@ -6,10 +6,10 @@ import blur from "@/components/site/copy/blur.json";
 import s from "./Clients.module.css";
 
 /* Home, the rest of the clients: under the lead band (Minerda, or the two UK
-   clients), on the same ground, one grid of real home pages from Lithuania
-   and the UK. Each tile is the picture, the name and one line with the trade
-   and the place. Three across on the Lithuanian site (nine), four across on
-   the English-language ones (eight). Below 1024 px the pictures are the
+   clients), on the same ground, one grid of real home pages from Lithuania,
+   the UK and the USA. Each tile is the picture, the name and one line with the trade
+   and the place. Three across on the English-language sites (nine); on the
+   Lithuanian one (ten) two large ones, then four across. Below 1024 px the pictures are the
    phone pages, cropped to 4:5; on a phone two across, and an odd first tile
    takes the whole row with its desktop page.
 
@@ -40,9 +40,10 @@ export function Clients({ locale }: { locale: Locale }) {
           }
           b={c.titleB}
         />
-        <ul className={s.grid} data-cols={locale === "lt" ? 3 : 4}>
+        <ul className={s.grid} data-cols={locale === "lt" ? 4 : 3}>
           {tiles.map((t, i) => {
             const wide = odd && i === 0;
+            const big = locale === "lt" && i < 2;
             const link = t.casePath
               ? { href: localizePath(t.casePath, locale) }
               : { href: t.url, target: "_blank", rel: "noopener" };
@@ -52,11 +53,12 @@ export function Clients({ locale }: { locale: Locale }) {
               "--crop": t.crop,
             } as CSSProperties;
             return (
-              <li key={t.key} className={wide ? s.wide : undefined}>
+              <li key={t.key} className={wide ? s.wide : big ? s.big : undefined}>
                 <a className={s.tile} {...link}>
                   <span className={s.shot} style={vars}>
                     <picture>
                       {wide ? <source media="(max-width: 719px)" srcSet={t.desktop.src} /> : null}
+                      {big ? <source media="(min-width: 720px)" srcSet={t.desktop.src} /> : null}
                       <source media="(max-width: 1023px)" srcSet={t.phone.src} />
                       <img src={t.desktop.src} alt="" loading="lazy" decoding="async" />
                     </picture>

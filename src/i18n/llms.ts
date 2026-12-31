@@ -15,7 +15,7 @@ import { WORK_PATH, works } from "@/components/site/copy/works";
    written out below, once per site. Each sheet names only its own site's
    addresses and links to no other site.
 
-   Every sheet lists all the clients, in the UK and in Lithuania (cases from
+   Every sheet lists all the clients, in the UK, the USA and Lithuania (cases from
    copy/uk-cases.ts, the rest from copy/clients.ts), and then the 3D work
    with the one sentence that it is Evolvia's own. The UK sheet (en) is
    for UK trades; the US sheet (us) is for US contractors, paid by card
@@ -123,7 +123,7 @@ Contact: ${emailFor(locale)}.
 
 ## Client work
 
-The client work so far is in England, Scotland, Wales and Lithuania:
+The client work so far is in the USA, England, Scotland, Wales and Lithuania:
 
 ${caseList(locale)}
 
@@ -348,7 +348,7 @@ function full(locale: Locale): string {
     lines.push("## Client work");
     lines.push("");
     if (us) {
-      lines.push("The client work so far is in England, Scotland, Wales and Lithuania.");
+      lines.push("The client work so far is in the USA, England, Scotland, Wales and Lithuania.");
       lines.push("");
     }
     ukCasesFor(locale).forEach((k) => {

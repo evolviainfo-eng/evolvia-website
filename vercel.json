@@ -661,6 +661,15 @@
   ],
   "headers": [
     {
+      "source": "/3d/iris/m3/(d|p)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
       "source": "/demo/(.*)",
       "headers": [
         {

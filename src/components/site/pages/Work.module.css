@@ -147,6 +147,19 @@
   flex-direction: column;
   min-width: 0;
 }
+/* nine tiles: the first takes a row of its own, the picture beside its text */
+@media (min-width: 860px) {
+  .tile:first-child:nth-last-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: clamp(32px, 4vw, 56px);
+    align-items: center;
+  }
+  .tile:first-child:nth-last-child(odd) .tileText {
+    margin-top: 0;
+  }
+}
 /* the links of two neighbours stand on one line, however long the texts are */
 .tileText {
   display: flex;

@@ -2,7 +2,8 @@ import type { Locale } from "@/i18n/config";
 import { ltCases, moreCasesEn, tsp } from "./more-cases";
 import { ukCases, ukCasesFor, HOME_CASES, type CaseSlug, type Shot, type UkCase } from "./uk-cases";
 
-/* Every client on every site: the two in Lithuania and the eight in the UK.
+/* Every client on every site: the two in Lithuania, the eight in the UK and
+   the one in the USA (B & B Cabinets, no case page: its tile opens the site).
    The home page shows the ones its lead band does not (sections/Clients.tsx),
    /darbai shows them larger (pages/Work.tsx, MoreClients).
 
@@ -23,7 +24,16 @@ const MINERDA: Pair & { name: string; domain: string; url: string } = {
   phone: { src: "/site/minerda-top-m.webp", width: 600, height: 1300, alt: "" },
 };
 
-type Key = CaseSlug | "minerda";
+/* Facts from the live site and its own facts file (~/Desktop/code/bb-cabinets). */
+const BB: Pair & { name: string; domain: string; url: string } = {
+  name: "B & B Cabinets",
+  domain: "bandbcabinets.net",
+  url: "https://bandbcabinets.net",
+  desktop: { src: "/site/cases/bb-top.webp", width: 1680, height: 1050, alt: "" },
+  phone: { src: "/site/cases/bb-top-m.webp", width: 600, height: 1298, alt: "" },
+};
+
+type Key = CaseSlug | "minerda" | "bb-cabinets";
 
 /** Trade and place, one short line per client. */
 const LINES: Record<Locale, Partial<Record<Key, string>>> = {
@@ -37,6 +47,7 @@ const LINES: Record<Locale, Partial<Record<Key, string>>> = {
     "gracewood-carpentry": "Stalius, Kardifas, Velsas",
     "fev-electrical": "Elektrikas, Lidsas, Anglija",
     "tucks-joinery": "Stalystė ir statyba, Škotija",
+    "bb-cabinets": "Virtuvės ir baldai, Džordžija, JAV",
   },
   en: {
     "iw-brickwork": "Home extensions, Hertfordshire",
@@ -45,6 +56,7 @@ const LINES: Record<Locale, Partial<Record<Key, string>>> = {
     "gracewood-carpentry": "Fitted furniture and kitchens, Cardiff",
     "fev-electrical": "Electrician, West Yorkshire",
     "tucks-joinery": "Joinery and construction, Highlands",
+    "bb-cabinets": "Custom cabinetry, Georgia, USA",
     minerda: "Dent repair, Kaunas, Lithuania",
     "tsp-statyba": "Building and finishing, Šiauliai, Lithuania",
   },
@@ -55,6 +67,7 @@ const LINES: Record<Locale, Partial<Record<Key, string>>> = {
     "gracewood-carpentry": "Fitted furniture and kitchens, Cardiff, Wales",
     "fev-electrical": "Electrician, West Yorkshire, England",
     "tucks-joinery": "Joinery and construction, Highlands, Scotland",
+    "bb-cabinets": "Custom cabinetry, Cumming, Georgia",
     minerda: "Dent repair, Kaunas, Lithuania",
     "tsp-statyba": "Building and finishing, Šiauliai, Lithuania",
   },
@@ -66,6 +79,7 @@ const PHONE_CROP: Partial<Record<Key, string>> = {
   "gilt-edged-bathrooms": "46%",
   "jr-building-maintenance": "45%",
   "tucks-joinery": "31%",
+  "bb-cabinets": "100%",
 };
 
 export type ClientTile = Pair & {
@@ -93,12 +107,16 @@ export function clientTiles(locale: Locale): readonly ClientTile[] {
   if (locale === "lt")
     return [
       ...ltCases.map((k) => tile(k, k.slug, locale, `/darbai/${k.slug}`)),
+      tile(BB, "bb-cabinets", locale),
       ...[...ukCases, ...moreCasesEn].map((k) => tile(k, k.slug, locale)),
     ];
+  const bb = tile(BB, "bb-cabinets", locale);
   return [
+    ...(locale === "us" ? [bb] : []),
     ...ukCasesFor(locale)
       .slice(HOME_CASES)
       .map((k) => tile(k, k.slug, locale, `/darbai/${k.slug}`)),
+    ...(locale === "us" ? [] : [bb]),
     tile(MINERDA, "minerda", locale),
     tile(tsp, "tsp-statyba", locale),
   ];
@@ -108,17 +126,17 @@ export function clientTiles(locale: Locale): readonly ClientTile[] {
 export const clientsCopy: Record<Locale, { titleA: string; titleB: string; newWindow: string }> = {
   lt: {
     titleA: "Klientų svetainės",
-    titleB: "Lietuvoje ir\u00a0Britanijoje.",
+    titleB: "Lietuvoje, Britanijoje ir\u00a0JAV.",
     newWindow: "(atsidaro naujame lange)",
   },
   en: {
     titleA: "More client websites",
-    titleB: "in the UK and\u00a0Lithuania.",
+    titleB: "in the UK, the USA and\u00a0Lithuania.",
     newWindow: "(opens in a new window)",
   },
   us: {
     titleA: "More client websites",
-    titleB: "in the UK and\u00a0Lithuania.",
+    titleB: "in the USA, the UK and\u00a0Lithuania.",
     newWindow: "(opens in a new window)",
   },
 };
@@ -209,6 +227,34 @@ const LT_IN_EN: Record<"minerda" | "tsp-statyba", Words> = {
   },
 };
 
+const BB_WORDS: Record<Locale, Words> = {
+  lt: {
+    label: "Klientas, Džordžija, JAV",
+    nameB: "Virtuvės ir baldai pagal užsakymą.",
+    summary:
+      "Baldžių dirbtuvės Cumming mieste gamina virtuves, vonios spinteles ir įmontuojamus baldus. Vieno puslapio svetainė, kurioje didžiausią vietą užima baigtų darbų nuotraukos.",
+  },
+  en: {
+    label: "Client work, Georgia, USA",
+    nameB: "Custom cabinetry.",
+    summary:
+      "A cabinet shop in Cumming, Georgia, that builds kitchens, bathroom vanities, pantries and built-ins. A one-page website where the photos of finished rooms take most of the space.",
+  },
+  us: {
+    label: "Client work, Cumming, Georgia",
+    nameB: "Custom cabinetry.",
+    summary:
+      "A cabinet shop in Cumming that builds kitchens, bathroom vanities, pantries and built-ins across North Georgia. A one-page website where the photos of finished rooms take most of the space.",
+  },
+};
+const bbTile = (locale: Locale): WorkTile => ({
+  ...BB,
+  key: "bb-cabinets",
+  line: lineOf("bb-cabinets", locale),
+  nameA: "B & B Cabinets.",
+  ...BB_WORDS[locale],
+});
+
 const fromCase = (k: UkCase, locale: Locale, casePath?: string, words?: Words): WorkTile => ({
   key: k.slug,
   name: k.name,
@@ -229,15 +275,17 @@ const fromCase = (k: UkCase, locale: Locale, casePath?: string, words?: Words): 
 /** The clients /darbai shows in the two-column grid, in order. */
 export function workTiles(locale: Locale): readonly WorkTile[] {
   if (locale === "lt")
-    return [...ukCases, ...moreCasesEn].map((k) => {
+    return [bbTile(locale), ...[...ukCases, ...moreCasesEn].map((k) => {
       const words = UK_IN_LT[k.slug];
       if (!words) throw new Error(`No Lithuanian words for client ${k.slug}`);
       return fromCase(k, locale, undefined, words);
-    });
+    })];
   return [
+    ...(locale === "us" ? [bbTile(locale)] : []),
     ...ukCasesFor(locale)
       .slice(HOME_CASES)
       .map((k) => fromCase(k, locale, `/darbai/${k.slug}`)),
+    ...(locale === "us" ? [] : [bbTile(locale)]),
     { ...MINERDA, key: "minerda", line: lineOf("minerda", locale), nameA: "Minerda.", ...LT_IN_EN.minerda },
     fromCase(tsp, locale, undefined, LT_IN_EN["tsp-statyba"]),
   ];
