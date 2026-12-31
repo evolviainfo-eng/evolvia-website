@@ -33,7 +33,7 @@ type MinerdaWork = {
 const lt: WorkCopy = {
   metaTitle: "Darbai",
   metaDescription:
-    "Klientų svetainės Lietuvoje, Britanijoje ir JAV: Kauno kėbulo studija, Šiaulių statybos įmonė, mūrininkai, elektrikas, staliai. Ir 3D svetainė, kurioje daiktas juda slenkant.",
+    "Klientų svetainės Lietuvoje, Jungtinėje Karalystėje ir JAV: Kauno kėbulo studija, Šiaulių statybos įmonė, mūrininkai, elektrikas, staliai. Ir 3D svetainė, kurioje daiktas juda slenkant.",
   crumb: "Darbai",
   titleA: "Darbai.",
   titleB: "Klientų svetainės ir\u00a03D.",

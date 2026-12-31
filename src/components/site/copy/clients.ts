@@ -126,7 +126,7 @@ export function clientTiles(locale: Locale): readonly ClientTile[] {
 export const clientsCopy: Record<Locale, { titleA: string; titleB: string; newWindow: string }> = {
   lt: {
     titleA: "Klientų svetainės",
-    titleB: "Lietuvoje, Britanijoje ir\u00a0JAV.",
+    titleB: "Lietuvoje, Jungtinėje Karalystėje ir\u00a0JAV.",
     newWindow: "(atsidaro naujame lange)",
   },
   en: {
