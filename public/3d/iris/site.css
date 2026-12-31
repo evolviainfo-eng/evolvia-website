@@ -19,7 +19,7 @@ a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;backgroun
 .tools{justify-self:end;display:flex;gap:18px;align-items:center;font-size:15px}.burger{display:none}
 
 /* the same height the player gives it, so a reload finds its place */
-#track{position:relative;height:calc(849.6vh + 100svh)}
+#track{position:relative;height:calc(1259vh + 100svh)}
 #stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;background:var(--night)}
 canvas{display:block;width:100%;height:100%;opacity:0;transition:opacity 1.4s var(--ease)}
 [data-ready] canvas{opacity:1}
