@@ -64,7 +64,7 @@ addEventListener("keydown", (e) => e.key === "Escape" && menu(false));
 let goal = scrollY, at = scrollY, run = 0, last = 0;
 const calm = matchMedia("(prefers-reduced-motion: reduce)");
 const flow = (t) => {
-  const d = Math.min(0.05, (t - last) / 1000) || 1 / 60; last = t; at += (goal - at) * (1 - Math.exp(-7 * d));
+  const d = Math.min(0.05, (t - last) / 1000) || 1 / 60; last = t; at += (goal - at) * (1 - Math.exp(-9 * d));
   if (Math.abs(goal - at) < 0.4) { at = goal; run = 0; } scrollTo({ top: at, behavior: "instant" }); if (run) run = requestAnimationFrame(flow);
 };
 const glide = (y) => { if (!run) { at = scrollY; last = performance.now(); run = requestAnimationFrame(flow); } goal = Math.max(0, Math.min(root.scrollHeight - innerHeight, y)); };
