@@ -31,26 +31,40 @@ function spring(f, z, r) {
 const canvas = document.querySelector("canvas"), G = createGL(canvas);
 const blob = async (u) => { const r = await fetch(u); if (!r.ok) throw Error(u); return r.blob(); };
 const decode = (b) => createImageBitmap(b, { premultiplyAlpha: "none", colorSpaceConversion: "none" });
-const list = await (await fetch("/3d/iris/m2/list.json", { cache: "no-cache" })).json();
+const list = await (await fetch("/3d/iris/m3/list.json", { cache: "no-cache" })).json();
 const phone = innerWidth / innerHeight < 0.8 && list.p?.f.length > 0, K = phone ? "p" : "d", L = list[K];
+/* a browser too old for AVIF gets a shorter film in WebP: fewer pictures, the same journey */
+const avif = await new Promise((r) => { const i = new Image(); i.onload = () => r(i.width > 0); i.onerror = () => r(false); i.src = "/3d/iris/m3/probe.avif"; });
+if (!avif) { L.f = L.f.filter((_, i, a) => i % 5 === 0 || i === a.length - 1); L.w = {}; L.a = L.z = []; }
 const film = L.f, all = [...film, ...(L.a ?? []).map((n) => n + A0), ...(L.z ?? []).map((n) => n + Z0)];
 const nA = (L.a ?? []).length, nZ = (L.z ?? []).length, flowScale = L.w ?? {}, aspect = L.aspect, last = film[film.length - 1];
-const path = (n) => `/3d/iris/m2/${K}/${n >= Z0 ? "z" + pad(n - Z0) : n >= A0 ? "a" + pad(n - A0) : "f" + pad(n)}.webp`;
+const path = (n) => `/3d/iris/m3/${K}/${n >= Z0 ? "z" + pad(n - Z0) : n >= A0 ? "a" + pad(n - A0) : "f" + pad(n)}.${avif ? "avif" : "webp"}`;
 const files = new Map(), flows = new Map(), depths = new Map(), bitmaps = new Map(), busy = new Set();
 const nth = new Map(all.map((n, i) => [n, i]));
-const pr = (n) => (n >= Z0 ? 5 : n >= A0 ? 1 : nth.get(n) % 8 ? (nth.get(n) % 4 ? (nth.get(n) % 2 ? 4 : 3) : 2) : 0);
-const queue = [...all].sort((a, b) => pr(a) - pr(b) || a - b);
+/* what is fetched: the light strip, every 8th picture as a base, then what lies ahead of the visitor. Someone who never scrolls
+   gets only the beginning; the end strip comes when the end is near */
+const left = new Set(all), test = /[?&]test(&|$)/.test(location.search);
+function next() {
+  const p = pos >= Z0 ? last : pos >= A0 ? 0 : pos, i = at(p + 1e-6), started = test || scrollY > innerHeight * 0.12, over = !test && scrollY > (END + 1.2) * innerHeight;
+  if (over) return;
+  for (let k = 0; k < 14; k++) for (const j of [i + k, i - k]) if (left.has(film[j]) && (k < 5 || j > i)) return film[j];
+  if (!started || p < 60) for (let k = 0; k < nA; k++) if (left.has(A0 + L.a[k])) return A0 + L.a[k];
+  for (let k = 0; k < film.length; k += 8) { const n = film[(i + k) % film.length - ((i + k) % film.length) % 8]; if (left.has(n)) return n; }
+  if (p > last * 0.6) for (let k = 0; k < nZ; k++) if (left.has(Z0 + L.z[k])) return Z0 + L.z[k];
+  for (let j = i; j < (started ? film.length : 48); j++) if (left.has(film[j])) return film[j];
+  if (started) for (const n of left) return n;
+}
 let dirty = true;
 async function load(n) {
   try {
     const j = [blob(path(n))];
-    if (n < A0 && flowScale[n]) j.push(blob(`/3d/iris/m2/${K}/w${pad(n)}_${pad(flowScale[n][0])}.webp`).catch(() => null)); else j.push(null);
-    if (n < A0) j.push(blob(`/3d/iris/m2/${K}/t${pad(n)}.webp`).catch(() => null));
+    if (n < A0 && flowScale[n]) j.push(blob(`/3d/iris/m3/${K}/w${pad(n)}_${pad(flowScale[n][0])}.webp`).catch(() => null)); else j.push(null);
+    if (n < A0) j.push(blob(`/3d/iris/m3/${K}/t${pad(n)}.webp`).catch(() => null));
     files.set(n, await Promise.all(j));
     dirty = true;
   } catch {}
 }
-const pump = async () => { while (queue.length) await load(queue.shift()); };
+const pump = async () => { for (;;) { const n = next(); if (n === undefined) { if (!left.size) return; await new Promise((r) => setTimeout(r, 250)); } else { left.delete(n); await load(n); } } };
 const at = (n) => { let lo = 0, hi = film.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; film[m] <= n ? (lo = m) : (hi = m - 1); } return lo; };
 /* a frame is unpacked with its motion and its depth, and all three leave the memory together */
 const open = async (n) => {
@@ -151,7 +165,7 @@ function tick(t) {
 size();
 document.querySelector("#track").style.height = `calc(${END * 100}vh + 100svh)`;
 const first = nA && scrollY < 4 ? A0 : film[at(frameAt(scrollY / vh))];
-queue.splice(queue.indexOf(first), 1); await load(first);
+left.delete(first); await load(first);
 if (files.has(first)) await open(first);
 let width = innerWidth;
 addEventListener("resize", () => { if (innerWidth === width && "ontouchstart" in window) return; width = innerWidth; size(); });
