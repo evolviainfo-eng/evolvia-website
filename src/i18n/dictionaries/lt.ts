@@ -566,7 +566,7 @@ export const lt = {
     wantOne: "Noriu tokios svetainės",
     allExamples: "Visi pavyzdžiai",
     others: "Kitos demonstracinės svetainės",
-    credit: "© 2026 Evolvia · Nuotraukos: Unsplash",
+    credit: "© {year} Evolvia · Nuotraukos: Unsplash",
   },
 
   /** Structured data. Read by Google and answer engines, not by people,

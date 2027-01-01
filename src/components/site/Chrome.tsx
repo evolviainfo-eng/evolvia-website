@@ -6,6 +6,7 @@ import { anchors, localizePath } from "@/i18n/config";
 import { emailFor, phoneFor } from "@/content/site";
 import { chrome } from "./copy/chrome";
 import { WORK_PATH, works } from "./copy/works";
+import { YearText } from "@/components/YearText";
 
 /* Links are plain <a>: every page is a full load, so the page motion and
    reveals (Motion.tsx, mounted by the shell) start fresh on each page. */
@@ -142,7 +143,7 @@ export function Footer() {
         </div>
       </div>
       <div className="foot-legal wrap">
-        <span>{c.registration}</span>
+        <span><YearText text={c.registration} /></span>
         <a href={`${localizePath("/kontaktai", locale)}#${anchors.privacy[locale]}`}>{c.privacy}</a>
       </div>
     </footer>

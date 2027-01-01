@@ -303,7 +303,7 @@ export const skalsaLt = {
     contacts: "Pavyzdiniai kontaktai",
     workshop: "Dirbtuvė Vilniuje",
     hours: "I-V 10:00-17:00",
-    legal: "© 2026 Skalsa · Sojų vaškas, medvilninis dagtis, perdirbamas stiklas",
+    legal: "© {year} Skalsa · Sojų vaškas, medvilninis dagtis, perdirbamas stiklas",
     toTop: "Į viršų",
   },
 };

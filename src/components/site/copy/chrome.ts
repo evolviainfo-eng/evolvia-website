@@ -45,7 +45,7 @@ export const chrome = {
     footContact: "Contact",
     city: "Working with trades across the UK",
     privacy: "Privacy",
-    registration: "© 2026 Evolvia",
+    registration: "© {year} Evolvia",
     homeLabel: "Home",
   },
   us: {
@@ -68,7 +68,7 @@ export const chrome = {
     footContact: "Contact",
     city: "Working with contractors across the US",
     privacy: "Privacy",
-    registration: "© 2026 Evolvia",
+    registration: "© {year} Evolvia",
     homeLabel: "Home",
   },
 } as const;

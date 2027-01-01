@@ -1,3 +1,4 @@
+import { YearText } from "@/components/YearText";
 import type { Locale } from "@/i18n/config";
 import { getSkalsaCopy } from "./copy";
 
@@ -81,7 +82,7 @@ export function ShopFooter({ locale }: { locale: Locale }) {
 
       <div className="mt-16 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 lg:mt-24">
         <p className="min-w-0 text-[0.875rem] text-[rgba(242,239,234,0.68)]">
-          {t.legal}
+          <YearText text={t.legal} />
         </p>
         <a href="#virsus" className="sk-link shrink-0">
           {t.toTop}

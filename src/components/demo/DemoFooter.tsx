@@ -1,3 +1,4 @@
+import { YearText } from "@/components/YearText";
 import { demoBySlug, getDemos } from "@/content/demos";
 import { getDictionary } from "@/i18n";
 import { fill } from "@/i18n/fill";
@@ -75,7 +76,7 @@ export function DemoFooter({ locale, slug }: { locale: Locale; slug: string }) {
           </ul>
         </div>
 
-        <p className="mt-10 text-[0.8125rem] text-white/35">{t.credit}</p>
+        <p className="mt-10 text-[0.8125rem] text-white/35"><YearText text={t.credit} /></p>
       </div>
     </section>
   );

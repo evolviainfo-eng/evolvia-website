@@ -284,7 +284,7 @@ export const skalsaEn: SkalsaCopy = {
     contacts: "Sample contact details",
     workshop: "Workshop in Edinburgh",
     hours: "Mon-Fri 10am-5pm",
-    legal: "© 2026 Skalsa · Soy wax, cotton wick, recyclable glass",
+    legal: "© {year} Skalsa · Soy wax, cotton wick, recyclable glass",
     toTop: "Back to top",
   },
 };

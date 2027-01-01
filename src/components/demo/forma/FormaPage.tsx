@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import { Archivo, Instrument_Serif } from "next/font/google";
+import { YearText } from "@/components/YearText";
 import { DemoShell } from "@/components/demo/DemoShell";
 import type { Locale } from "@/i18n/config";
 import { FormaNav } from "@/components/demo/forma/Nav";
@@ -598,7 +599,7 @@ export function FormaPage({ locale }: { locale: Locale }) {
                 ))}
               </nav>
               <p className={T_SMALL} style={{ color: SAND_MUTED }}>
-                {t.hero.eyebrow} · © 2026
+                <YearText text={`${t.hero.eyebrow} · © {year}`} />
               </p>
             </div>
           </footer>

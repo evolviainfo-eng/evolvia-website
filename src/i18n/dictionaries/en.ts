@@ -542,7 +542,7 @@ export const en: Dictionary = {
     wantOne: "I want a site like this",
     allExamples: "All examples",
     others: "Other demo websites",
-    credit: "© 2026 Evolvia · Photos: Unsplash",
+    credit: "© {year} Evolvia · Photos: Unsplash",
   },
 
   schema: {
